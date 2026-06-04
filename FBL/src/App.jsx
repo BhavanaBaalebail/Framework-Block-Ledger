@@ -52,74 +52,60 @@ function Dashboard() {
   );
 }
 
-function Connectivity() {
-  const topology = useTopology();
+function Connectivity({ topology }) {
+
+  const mapNameText = getMapName({
+    showingManagement: topology.showingManagement,
+    showingIOCTRL: topology.showingIOCTRL,
+    showingNIC: topology.showingNIC,
+    showingPSU: topology.showingPSU,
+    showingDISK: topology.showingDISK,
+    showingRAM: topology.showingRAM,
+    showingGPU: topology.showingGPU,
+  });
+
+  const mapSubtitleText = getMapSubtitle({
+    showingManagement: topology.showingManagement,
+    showingIOCTRL: topology.showingIOCTRL,
+    showingNIC: topology.showingNIC,
+    showingPSU: topology.showingPSU,
+    showingDISK: topology.showingDISK,
+    showingRAM: topology.showingRAM,
+    showingGPU: topology.showingGPU,
+  });
 
   return (
     <div>
       <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div>
-          <h1
-            className="text-3xl font-bold tracking-[0.04em]"
-            style={{ color: theme.navy }}
-          >
-            {getMapName({
-              showingManagement: topology.showingManagement,
-              showingIOCTRL: topology.showingIOCTRL,
-              showingNIC: topology.showingNIC,
-              showingPSU: topology.showingPSU,
-              showingDISK: topology.showingDISK,
-              showingRAM: topology.showingRAM,
-              showingGPU: topology.showingGPU,
-            })} — Physical Connectivity Map
+          <h1 className="text-3xl font-bold tracking-[0.04em]" style={{ color: theme.navy }}>
+            {mapNameText} — Physical Connectivity Map
           </h1>
-          <p className="mt-1 text-sm font-medium" style={{ color: "#6d8196" }}>
-            Real-time architecture visualization
-          </p>
+          <p className="text-sm font-medium text-[#8ea3c8]">{mapSubtitleText}</p>
         </div>
-        <div className="flex flex-shrink-0 gap-2 self-start sm:mt-1">
+
+        <div className="flex gap-2">
           <span
-            className="rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-lg"
+            className="rounded-full px-3 py-1 text-xs font-semibold text-white"
             style={{
-              background: `linear-gradient(90deg, #4d9fff 0%, #2563b8 100%)`,
-              boxShadow: `0 0 20px rgba(77, 159, 255, 0.4), 0 4px 12px rgba(0, 0, 128, 0.2)`,
+              background: "linear-gradient(90deg, #00c853, #00e676)",
+              boxShadow: "0 0 16px rgba(0,230,118,0.35)",
             }}
           >
             Online
           </span>
           <span
-            className="rounded-full border-2 px-3 py-1.5 text-xs font-semibold shadow-md"
-            style={{
-              color: theme.navy,
-              background: "linear-gradient(180deg, #ffffff 0%, #e8f4fc 100%)",
-              borderColor: "rgba(11, 31, 94, 0.2)",
-              boxShadow: "0 2px 8px rgba(0, 0, 128, 0.08)",
-            }}
+            className="rounded-full px-3 py-1 text-xs font-semibold text-white"
+            style={{ backgroundColor: theme.electricBlue, boxShadow: "0 0 14px rgba(77,159,255,0.45)" }}
           >
-            7 Connections
+            {topology.links.length} Connections
           </span>
         </div>
       </div>
 
       <TopologyCanvas
-        mapName={getMapName({
-          showingManagement: topology.showingManagement,
-          showingIOCTRL: topology.showingIOCTRL,
-          showingNIC: topology.showingNIC,
-          showingPSU: topology.showingPSU,
-          showingDISK: topology.showingDISK,
-          showingRAM: topology.showingRAM,
-          showingGPU: topology.showingGPU,
-        })}
-        mapSubtitle={getMapSubtitle({
-          showingManagement: topology.showingManagement,
-          showingIOCTRL: topology.showingIOCTRL,
-          showingNIC: topology.showingNIC,
-          showingPSU: topology.showingPSU,
-          showingDISK: topology.showingDISK,
-          showingRAM: topology.showingRAM,
-          showingGPU: topology.showingGPU,
-        })}
+        mapName={mapNameText}
+        mapSubtitle={mapSubtitleText}
         centerNode={topology.centerNode}
         links={topology.links}
         showingCPU={topology.showingCPU}
@@ -218,7 +204,7 @@ function App() {
           style={{ background: theme.mainGradient }}
         >
           {activeTab === "Dashboard" && <Dashboard />}
-          {activeTab === "Connectivity" && <Connectivity />}
+          {activeTab === "Connectivity" && <Connectivity topology={topology} />}
           {activeTab === "Fault Detection" && (
             <FaultDetectionTab
               faults={faults}
