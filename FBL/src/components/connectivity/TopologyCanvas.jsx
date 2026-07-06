@@ -3,7 +3,11 @@
  * Renders the SVG-based topology/connectivity map visualization
  */
 
-import { busLineColor } from "../../utils/helpers";
+import {
+  resolveLinkStrokeColor,
+  getNodeStrokeColor,
+  getNodeFill,
+} from "../../utils/helpers";
 
 export function TopologyCanvas({
   mapName,
@@ -12,8 +16,18 @@ export function TopologyCanvas({
   links,
   showingCPU,
   showingRAM,
+  componentHealth,
 }) {
   const center = { x: 600, y: 360 };
+
+  const strokeForLink = (linkId) =>
+    resolveLinkStrokeColor(centerNode.label, linkId, componentHealth);
+
+  const strokeForNode = (componentId) =>
+    getNodeStrokeColor(componentId, componentHealth);
+
+  const fillForNode = (componentId, variant = "peripheral") =>
+    getNodeFill(componentId, componentHealth, variant);
 
   return (
     <section
@@ -181,7 +195,7 @@ export function TopologyCanvas({
                 y1={node.nodeY}
                 x2={node.ifaceX}
                 y2={node.ifaceY}
-                stroke={busLineColor(node.id)}
+                stroke={strokeForLink(node.id)}
                 strokeWidth="2"
                 strokeDasharray="8 6"
                 strokeLinecap="round"
@@ -192,7 +206,7 @@ export function TopologyCanvas({
                 y1={node.ifaceY}
                 x2={center.x}
                 y2={center.y}
-                stroke={busLineColor(node.id)}
+                stroke={strokeForLink(node.id)}
                 strokeWidth="2"
                 strokeDasharray="8 6"
                 strokeLinecap="round"
@@ -206,8 +220,8 @@ export function TopologyCanvas({
             width="240"
             height="110"
             rx="18"
-            fill="url(#centerNavyGrad)"
-            stroke="#4d9fff"
+            fill={fillForNode(centerNode.label, "center")}
+            stroke={strokeForNode(centerNode.label)}
             strokeWidth={showingCPU ? 3 : 2.5}
             filter={
               showingCPU ? "url(#centerNodeCpuHero)" : "url(#centerNodeStandard)"
@@ -241,8 +255,8 @@ export function TopologyCanvas({
                 width="190"
                 height="84"
                 rx="12"
-                fill="url(#peripheralCardGrad)"
-                stroke="#4d9fff"
+                fill={fillForNode(node.id)}
+                stroke={strokeForNode(node.id)}
                 strokeWidth="2"
                 filter="url(#unifiedNodeShadow)"
               />
@@ -277,7 +291,7 @@ export function TopologyCanvas({
                 height="60"
                 rx="10"
                 fill="url(#ifaceCardGrad)"
-                stroke="#4d9fff"
+                stroke={strokeForLink(node.id)}
                 strokeWidth="2"
                 filter="url(#unifiedNodeShadow)"
               />

@@ -16,6 +16,98 @@ export function busLineColor(linkId) {
   return viz.lineMajor;
 }
 
+const LEVEL_PRIORITY = {
+  critical: 3,
+  warning: 2,
+  healthy: 1,
+  unknown: 0,
+};
+
+const TOPOLOGY_TO_HEALTH = {
+  "IO Controller": "IO Control",
+};
+
+export const HEALTH_COLORS = {
+  healthy: "#4D9FFF",
+  warning: "#FF9800",
+  critical: "#B71C1C",
+  unknown: "#95A7C7",
+};
+
+function normalizeComponentKey(id) {
+  return TOPOLOGY_TO_HEALTH[id] || id;
+}
+
+export function getComponentHealthLevel(componentId, componentHealth) {
+  if (!componentHealth || Object.keys(componentHealth).length === 0) {
+    return "healthy";
+  }
+  const key = normalizeComponentKey(componentId);
+  return componentHealth[key] || "unknown";
+}
+
+/**
+ * Build a lookup map from buildHealthRows() output.
+ * @param {Array<{ name: string, level: string }>} healthRows
+ */
+export function buildComponentHealthMap(healthRows) {
+  const map = {};
+  (healthRows || []).forEach((row) => {
+    map[row.name] = row.level;
+  });
+  return map;
+}
+
+export function worstHealthLevel(...levels) {
+  return levels.reduce((worst, current) => {
+    const level = current || "unknown";
+    return (LEVEL_PRIORITY[level] ?? 0) > (LEVEL_PRIORITY[worst] ?? 0)
+      ? level
+      : worst;
+  }, "unknown");
+}
+
+export function getConnectionColor(level) {
+  return HEALTH_COLORS[level] || HEALTH_COLORS.unknown;
+}
+
+export function getNodeStrokeColor(componentId, componentHealth) {
+  return getConnectionColor(getComponentHealthLevel(componentId, componentHealth));
+}
+
+export function getNodeFill(componentId, componentHealth, variant = "peripheral") {
+  const level = getComponentHealthLevel(componentId, componentHealth);
+
+  if (level === "healthy") {
+    return variant === "center" ? "url(#centerNavyGrad)" : "url(#peripheralCardGrad)";
+  }
+  if (level === "unknown") {
+    return variant === "center" ? "url(#centerNavyGrad)" : "url(#peripheralCardGrad)";
+  }
+  if (level === "critical") {
+    return variant === "center" ? HEALTH_COLORS.critical : "#FDECEC";
+  }
+  if (level === "warning") {
+    return variant === "center" ? "#E65100" : "#FFF3E0";
+  }
+  return variant === "center" ? "url(#centerNavyGrad)" : "url(#peripheralCardGrad)";
+}
+
+/**
+ * Resolve SVG path stroke from center + peripheral component health.
+ * Priority: critical > warning > healthy > unknown.
+ */
+export function resolveLinkStrokeColor(centerComponentId, linkId, componentHealth) {
+  if (!componentHealth || Object.keys(componentHealth).length === 0) {
+    return busLineColor(linkId);
+  }
+  const centerKey = normalizeComponentKey(centerComponentId);
+  const linkKey = normalizeComponentKey(linkId);
+  const centerLevel = componentHealth[centerKey] || "unknown";
+  const linkLevel = componentHealth[linkKey] || "unknown";
+  return getConnectionColor(worstHealthLevel(centerLevel, linkLevel));
+}
+
 /**
  * Returns status pill styling based on status type
  * @param {string} status - The status value (ACTIVE, MONITOR, or CLEAR)

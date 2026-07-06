@@ -14,6 +14,8 @@ import {
 } from "recharts";
 
 export function SeverityChart({ data }) {
+  const maxValue = Math.max(1, ...data.map((d) => d.value));
+
   return (
     <article
       className="rounded-xl border p-5"
@@ -39,12 +41,11 @@ export function SeverityChart({ data }) {
               tickLine={{ stroke: "#1a3a7a" }}
             />
             <YAxis
-              domain={[0, 3]}
-              ticks={[0, 1, 2, 3]}
+              domain={[0, maxValue]}
+              allowDecimals={false}
               tick={{ fill: "#95a7c7", fontSize: 12 }}
               axisLine={{ stroke: "#1a3a7a" }}
               tickLine={{ stroke: "#1a3a7a" }}
-              allowDecimals={false}
             />
             <Tooltip
               cursor={{ fill: "rgba(255, 255, 255, 0.04)" }}

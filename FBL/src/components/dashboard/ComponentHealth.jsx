@@ -2,38 +2,56 @@
  * Component Health Status Component
  */
 
-export function ComponentHealthStatus({ healthRows }) {
+export function ComponentHealthStatus({ healthRows, stats }) {
+  const total = stats?.total ?? healthRows.length;
+  const healthyCount = stats?.healthyCount ?? 0;
+  const warningCount = stats?.warningCount ?? 0;
+  const criticalCount = stats?.criticalCount ?? 0;
+  const unknownCount = stats?.unknownCount ?? 0;
+  const healthyPct = stats?.healthyPct ?? 0;
+  const warningPct = stats?.warningPct ?? 0;
+  const criticalPct = stats?.criticalPct ?? 0;
+
   return (
     <article
       className="rounded-xl border p-5"
       style={{ backgroundColor: "#0f1e45", borderColor: "#1a3a7a" }}
     >
       <h2 className="text-xl font-bold text-white">Component Health</h2>
-      <p className="mt-1 text-sm text-[#95a7c7]">8 total hardware components</p>
+      <p className="mt-1 text-sm text-[#95a7c7]">
+        {total} total hardware components · live from Linux telemetry
+      </p>
 
       <div className="mt-5 flex h-7 overflow-hidden rounded-full text-xs font-bold text-white">
-        <div
-          className="flex items-center justify-center"
-          style={{ width: "62.5%", backgroundColor: "#00c853" }}
-        >
-          62.5%
-        </div>
-        <div
-          className="flex items-center justify-center"
-          style={{ width: "13%", backgroundColor: "#ff8c00" }}
-        >
-          13%
-        </div>
-        <div
-          className="flex items-center justify-center"
-          style={{ width: "24.5%", backgroundColor: "#ff4444" }}
-        >
-          25%
-        </div>
+        {healthyPct > 0 && (
+          <div
+            className="flex items-center justify-center"
+            style={{ width: `${healthyPct}%`, backgroundColor: "#00c853" }}
+          >
+            {healthyPct >= 12 ? `${healthyPct.toFixed(0)}%` : ""}
+          </div>
+        )}
+        {warningPct > 0 && (
+          <div
+            className="flex items-center justify-center"
+            style={{ width: `${warningPct}%`, backgroundColor: "#FF9800" }}
+          >
+            {warningPct >= 12 ? `${warningPct.toFixed(0)}%` : ""}
+          </div>
+        )}
+        {criticalPct > 0 && (
+          <div
+            className="flex items-center justify-center"
+            style={{ width: `${criticalPct}%`, backgroundColor: "#B71C1C" }}
+          >
+            {criticalPct >= 12 ? `${criticalPct.toFixed(0)}%` : ""}
+          </div>
+        )}
       </div>
 
       <div className="mt-3 text-sm text-[#c6d3ec]">
-        🟢 Healthy (5) &nbsp;&nbsp; 🟠 Warning (1) &nbsp;&nbsp; 🔴 Critical (2)
+        🟢 Healthy ({healthyCount}) &nbsp;&nbsp; 🟠 Warning ({warningCount}) &nbsp;&nbsp; 🔴 Critical ({criticalCount}) &nbsp;&nbsp;
+        {unknownCount > 0 ? ` ⚪ Unknown (${unknownCount})` : ""}
       </div>
 
       <div

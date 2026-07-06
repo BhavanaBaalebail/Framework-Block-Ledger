@@ -18,24 +18,67 @@ import {
   cardStatusTone,
   getMapName,
   getMapSubtitle,
+  buildComponentHealthMap,
 } from "./utils/helpers";
 import { useDashboard } from "./hooks/useDashboard";
 import { useTopology } from "./hooks/useTopology";
 import { useFaults } from "./hooks/useFaults";
-import { dashboardMetrics } from "./data/dashboardData";
-
 const tabs = ["Dashboard", "Connectivity", "Fault Detection"];
 
-function Dashboard() {
-  const { metrics, health, severity } = useDashboard();
+function Dashboard({
+  metrics,
+  health,
+  severity,
+  stats,
+  connected,
+  loading,
+  lastUpdated,
+  hostname,
+  error,
+}) {
+
+  const updatedLabel = lastUpdated
+    ? lastUpdated.toLocaleTimeString()
+    : loading
+      ? "Loading…"
+      : "—";
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-        <h1 className="text-4xl font-bold text-blue-900">Dashboard Overview</h1>
-        <p className="text-sm font-medium text-[#8ea3c8]">
-          Last updated: 14:23:07 UTC &nbsp; | &nbsp; 30-Day Window
-        </p>
+        <div>
+          <h1 className="text-4xl font-bold text-blue-900">Dashboard Overview</h1>
+          {hostname && (
+            <p className="mt-1 text-sm font-medium text-[#8ea3c8]">
+              {hostname} · auto-refresh every 5s
+            </p>
+          )}
+        </div>
+        <div className="flex flex-col items-start gap-1 sm:items-end">
+          <span
+            className="rounded-full px-3 py-1 text-xs font-semibold text-white"
+            style={{
+              backgroundColor: connected ? "#00c853" : "#ff4444",
+              boxShadow: connected
+                ? "0 0 14px rgba(0,200,83,0.35)"
+                : "0 0 14px rgba(255,68,68,0.35)",
+            }}
+          >
+            {connected ? "Linux Telemetry Connected" : "Disconnected"}
+          </span>
+          <p className="text-sm font-medium text-[#8ea3c8]">
+            Last updated: {updatedLabel}
+            {error ? ` · ${error}` : ""}
+          </p>
+          <a
+            href="http://localhost:8000/"
+            target="_blank"
+            rel="noreferrer"
+            className="text-xs font-medium text-[#4d9fff] hover:underline"
+          >
+            Open Hardware Monitor ↗
+          </a>
+        </div>
       </div>
 
       <section className="grid grid-cols-1 gap-4 xl:grid-cols-4">
@@ -46,13 +89,14 @@ function Dashboard() {
 
       <section className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <SeverityChart data={severity} />
-        <ComponentHealthStatus healthRows={health} />
+        <ComponentHealthStatus healthRows={health} stats={stats} />
       </section>
     </div>
   );
 }
 
-function Connectivity({ topology }) {
+function Connectivity({ topology, health }) {
+  const componentHealth = buildComponentHealthMap(health);
 
   const mapNameText = getMapName({
     showingManagement: topology.showingManagement,
@@ -110,13 +154,15 @@ function Connectivity({ topology }) {
         links={topology.links}
         showingCPU={topology.showingCPU}
         showingRAM={topology.showingRAM}
+        componentHealth={componentHealth}
       />
     </div>
   );
 }
 
 function App() {
-  const [activeTab, setActiveTab] = useState("Connectivity");
+  const [activeTab, setActiveTab] = useState("Dashboard");
+  const dashboard = useDashboard();
   const topology = useTopology();
   const faults = useFaults();
 
@@ -203,8 +249,10 @@ function App() {
           }`}
           style={{ background: theme.mainGradient }}
         >
-          {activeTab === "Dashboard" && <Dashboard />}
-          {activeTab === "Connectivity" && <Connectivity topology={topology} />}
+          {activeTab === "Dashboard" && <Dashboard {...dashboard} />}
+          {activeTab === "Connectivity" && (
+            <Connectivity topology={topology} health={dashboard.health} />
+          )}
           {activeTab === "Fault Detection" && (
             <FaultDetectionTab
               faults={faults}
