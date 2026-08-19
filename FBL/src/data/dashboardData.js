@@ -4,10 +4,12 @@
  */
 
 export const severityData = [
-  { name: "Critical", value: 2, color: "#ff4444" },
-  { name: "Warning", value: 1, color: "#ff8c00" },
-  { name: "Resolved", value: 2, color: "#00c853" },
-  { name: "Info", value: 0, color: "#4d9fff" },
+  { name: "CPU", value: 0, util: 0, share: 0, color: "#4d9fff" },
+  { name: "GPU", value: 0, util: 0, share: 0, color: "#22d3ee" },
+  { name: "RAM", value: 0, util: 0, share: 0, color: "#bb86fc" },
+  { name: "Disk", value: 0, util: 0, share: 0, color: "#f59e0b" },
+  { name: "NIC", value: 0, util: 0, share: 0, color: "#38bdf8" },
+  { name: "I/O Controller", value: 0, util: 0, share: 0, color: "#10b981" },
 ];
 
 export const healthRows = [
@@ -15,10 +17,8 @@ export const healthRows = [
   { name: "GPU", dot: "#ff8c00", status: "Warning — Thermal throttle", statusColor: "#ff8c00" },
   { name: "RAM", dot: "#00e676", status: "Healthy — ECC corrected", statusColor: "#ffffff" },
   { name: "DISK", dot: "#ff4444", status: "Critical — SMART alert", statusColor: "#ff4444" },
-  { name: "PSU", dot: "#ff4444", status: "Critical — Voltage drop", statusColor: "#ff4444" },
   { name: "NIC", dot: "#00e676", status: "Healthy — Link restored", statusColor: "#ffffff" },
   { name: "IO Control", dot: "#00e676", status: "Healthy", statusColor: "#ffffff" },
-  { name: "Management", dot: "#00e676", status: "Healthy", statusColor: "#ffffff" },
 ];
 
 export const dashboardMetrics = [
@@ -30,7 +30,7 @@ export const dashboardMetrics = [
     accent: "#ff4444",
   },
   {
-    value: "5 / 8",
+    value: "4 / 6",
     valueColor: "#00e676",
     label: "Components OK",
     subtitle: "Healthy Systems",

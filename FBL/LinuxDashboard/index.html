@@ -211,7 +211,7 @@ details.section-details pre {
   font-size: 12px;
   line-height: 1.55;
   overflow-x: auto;
-  color: #c9e6ff;
+  color: #c9e6ff; 
   margin: 0;
 }
 
@@ -241,9 +241,7 @@ details.section-details pre {
   <button class="tab-btn" data-tab="disk">Disk</button>
   <button class="tab-btn" data-tab="gpu">GPU</button>
   <button class="tab-btn" data-tab="nic">Network</button>
-  <button class="tab-btn" data-tab="psu">PSU</button>
   <button class="tab-btn" data-tab="io">IO Devices</button>
-  <button class="tab-btn" data-tab="management">Management</button>
   <button class="tab-btn" data-tab="linkhealth">Link Health</button>
   <button class="tab-btn" data-tab="kernelevents">Kernel Events</button>
 </nav>
@@ -270,6 +268,15 @@ details.section-details pre {
           <div class="progress-bar"><div id="cpu-usage-bar" class="progress-fill"></div></div>
         </div>
       </div>
+    </div>
+
+    <div class="card card-wide" style="margin-top:16px;">
+      <h2>Top CPU Processes</h2>
+      <table class="data-table" id="cpu-top-processes-table">
+        <thead><tr><th>PID</th><th>Process</th><th>User</th><th>CPU %</th><th>Memory %</th><th>Runtime</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty-note" id="cpu-top-processes-empty" style="display:none;">No active CPU processes found.</p>
     </div>
   </section>
 
@@ -326,28 +333,31 @@ details.section-details pre {
   <!-- GPU -->
   <section id="tab-gpu" class="tab-panel">
     <div class="card-grid" id="gpu-cards"></div>
+
+    <div class="card card-wide" style="margin-top:16px;">
+      <h2>GPU Processes</h2>
+      <table class="data-table" id="gpu-top-processes-table">
+        <thead><tr><th>PID</th><th>Process</th><th>Type</th><th>GPU Compute %</th><th>GPU Memory %</th><th>GPU Memory (MB)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty-note" id="gpu-top-processes-empty" style="display:none;">No active GPU processes found.</p>
+    </div>
   </section>
 
   <!-- NIC -->
   <section id="tab-nic" class="tab-panel">
+    <div class="card card-wide" style="margin-bottom:16px;">
+      <h2>NIC Health</h2>
+      <div class="metric-label">Overall Status</div>
+      <div class="metric-value" id="nic-overall-status">—</div>
+      <div class="metric-label" id="nic-overall-detail">Waiting for data</div>
+    </div>
     <div class="card card-wide">
       <h2>Network Interfaces</h2>
       <table class="data-table" id="nic-table">
         <thead><tr><th>Name</th><th>MAC</th><th>Driver</th><th>Speed</th><th>Link</th><th>RX</th><th>TX</th><th>Errors</th></tr></thead>
         <tbody></tbody>
       </table>
-    </div>
-  </section>
-
-  <!-- PSU -->
-  <section id="tab-psu" class="tab-panel">
-    <div class="card card-wide">
-      <h2>Power Supply</h2>
-      <table class="data-table" id="psu-table">
-        <thead><tr><th>Name</th><th>Reading</th><th>Status</th><th>Source</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <p id="psu-empty" class="empty-note" style="display:none;">No PSU telemetry available on this system.</p>
     </div>
   </section>
 
@@ -366,14 +376,6 @@ details.section-details pre {
         <thead><tr><th>Bus</th><th>Device</th><th>Vendor ID</th><th>Device ID</th><th>Description</th></tr></thead>
         <tbody></tbody>
       </table>
-    </div>
-  </section>
-
-  <!-- MANAGEMENT -->
-  <section id="tab-management" class="tab-panel">
-    <div class="card card-wide">
-      <h2>Management / BMC</h2>
-      <table class="kv-table" id="management-table"></table>
     </div>
   </section>
 
@@ -417,7 +419,7 @@ details.section-details pre {
 </main>
 
 <script>
-const LINUX_SERVER = "http://10.16.210.12:5000";
+const LINUX_SERVER = "http://10.17.28.162:5000";
 
 /* Hardware Monitor Dashboard - vanilla JS only */
 
@@ -473,7 +475,7 @@ function setProgressBar(elId, percent) {
   el.style.width = `${pct}%`;
   el.classList.remove("warn", "bad");
   if (pct >= 90) el.classList.add("bad");
-  else if (pct >= 70) el.classList.add("warn");
+  else if (pct >= 80) el.classList.add("warn");
 }
 
 // Maps a link_health style status string ("Healthy" / "Power Saving" /
@@ -618,6 +620,35 @@ function renderCpu() {
   ]);
 
   setProgressBar("cpu-usage-bar", m.usage_percent);
+
+  renderCpuTopProcesses();
+}
+
+// Populates the "Top CPU Processes" table on the CPU tab from
+// metrics.top_processes.cpu. Falls back to the empty-state note when no
+// process data is available.
+function renderCpuTopProcesses() {
+  const procs = (metricsData && metricsData.top_processes && metricsData.top_processes.cpu) || [];
+  const tbody = $("#cpu-top-processes-table tbody");
+  const emptyNote = $("#cpu-top-processes-empty");
+  clearTable(tbody);
+
+  if (!procs || procs.length === 0) {
+    emptyNote.style.display = "block";
+    return;
+  }
+  emptyNote.style.display = "none";
+
+  procs.forEach((p) => {
+    addRow(tbody, [
+      p.pid,
+      p.process,
+      p.user,
+      p.cpu_percent != null ? `${p.cpu_percent}%` : "—",
+      p.memory_percent != null ? `${p.memory_percent}%` : "—",
+      p.elapsed,
+    ]);
+  });
 }
 
 function renderMemory() {
@@ -687,33 +718,136 @@ function renderGpu() {
 
   if (!gpus || gpus.length === 0) {
     container.innerHTML = `<div class="card card-wide"><p class="empty-note">No GPU detected on this system.</p></div>`;
-    return;
+  } else {
+    gpus.forEach((g, idx) => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <h2>GPU ${idx} — ${g.model || "Unknown"}</h2>
+        <table class="kv-table">
+          <tr><td>Vendor</td><td>${fmt(g.vendor)}</td></tr>
+          <tr><td>Driver Version</td><td>${fmt(g.driver_version)}</td></tr>
+          <tr><td>CUDA Version</td><td>${fmt(g.cuda_version)}</td></tr>
+          <tr><td>PCI Bus ID</td><td>${fmt(g.pci_bus_id)}</td></tr>
+          <tr><td>VRAM Total</td><td>${fmt(g.vram_total_mb, " MB")}</td></tr>
+          <tr><td>Memory Used</td><td>${fmt(g.memory_used_mb, " MB")}</td></tr>
+          <tr><td>GPU Utilization</td><td>${fmt(g.gpu_utilization_percent, "%")}</td></tr>
+          <tr><td>Memory Utilization</td><td>${fmt(g.memory_utilization_percent, "%")}</td></tr>
+          <tr><td>Power Draw</td><td>${fmt(g.power_draw_watts, " W")}</td></tr>
+          <tr><td>Power Limit</td><td>${fmt(g.power_limit_watts, " W")}</td></tr>
+          <tr><td>Temperature</td><td>${fmt(g.temperature_celsius, "°C")}</td></tr>
+          <tr><td>Fan Speed</td><td>${fmt(g.fan_speed_percent, "%")}</td></tr>
+          <tr><td>Graphics Clock</td><td>${fmt(g.graphics_clock_mhz, " MHz")}</td></tr>
+          <tr><td>Memory Clock</td><td>${fmt(g.memory_clock_mhz, " MHz")}</td></tr>
+        </table>
+      `;
+      container.appendChild(div);
+    });
   }
 
-  gpus.forEach((g, idx) => {
-    const div = document.createElement("div");
-    div.className = "card";
-    div.innerHTML = `
-      <h2>GPU ${idx} — ${g.model || "Unknown"}</h2>
-      <table class="kv-table">
-        <tr><td>Vendor</td><td>${fmt(g.vendor)}</td></tr>
-        <tr><td>Driver Version</td><td>${fmt(g.driver_version)}</td></tr>
-        <tr><td>CUDA Version</td><td>${fmt(g.cuda_version)}</td></tr>
-        <tr><td>PCI Bus ID</td><td>${fmt(g.pci_bus_id)}</td></tr>
-        <tr><td>VRAM Total</td><td>${fmt(g.vram_total_mb, " MB")}</td></tr>
-        <tr><td>Memory Used</td><td>${fmt(g.memory_used_mb, " MB")}</td></tr>
-        <tr><td>GPU Utilization</td><td>${fmt(g.gpu_utilization_percent, "%")}</td></tr>
-        <tr><td>Memory Utilization</td><td>${fmt(g.memory_utilization_percent, "%")}</td></tr>
-        <tr><td>Power Draw</td><td>${fmt(g.power_draw_watts, " W")}</td></tr>
-        <tr><td>Power Limit</td><td>${fmt(g.power_limit_watts, " W")}</td></tr>
-        <tr><td>Temperature</td><td>${fmt(g.temperature_celsius, "°C")}</td></tr>
-        <tr><td>Fan Speed</td><td>${fmt(g.fan_speed_percent, "%")}</td></tr>
-        <tr><td>Graphics Clock</td><td>${fmt(g.graphics_clock_mhz, " MHz")}</td></tr>
-        <tr><td>Memory Clock</td><td>${fmt(g.memory_clock_mhz, " MHz")}</td></tr>
-      </table>
-    `;
-    container.appendChild(div);
+  renderGpuTopProcesses();
+}
+
+// Populates the "GPU Processes" table on the GPU tab from
+// metrics.top_processes.gpu. Falls back to the empty-state note when no
+// process data is available.
+function renderGpuTopProcesses() {
+  const procs = (metricsData && metricsData.top_processes && metricsData.top_processes.gpu) || [];
+  const tbody = $("#gpu-top-processes-table tbody");
+  const emptyNote = $("#gpu-top-processes-empty");
+  clearTable(tbody);
+
+  if (!procs || procs.length === 0) {
+    emptyNote.style.display = "block";
+    return;
+  }
+  emptyNote.style.display = "none";
+
+  procs.forEach((p) => {
+    addRow(tbody, [
+      p.pid,
+      p.name || p.process,
+      p.type,
+      p.gpu_compute_percent != null ? `${p.gpu_compute_percent}%` : "—",
+      p.gpu_memory_percent != null ? `${p.gpu_memory_percent}%` : "—",
+      p.gpu_memory_mb,
+    ]);
   });
+}
+
+// --------------------------------------------------
+// NIC health (aligned with FBL React app)
+// --------------------------------------------------
+
+const VIRTUAL_IFACE_PATTERNS = [
+  /^lo$/i, /^docker/i, /^virbr/i, /^veth/i, /^br[-_]/i, /^tun/i, /^tap/i,
+  /^wg/i, /^tailscale/i, /^zt/i, /^cni/i, /^flannel/i, /^kube/i, /^calico/i,
+  /^cali/i, /^dummy/i, /^cilium/i, /^ppp/i, /^vpn/i, /^utun/i, /^nm-/i,
+];
+
+function isVirtualOrIgnoredInterface(name) {
+  if (!name) return true;
+  return VIRTUAL_IFACE_PATTERNS.some((re) => re.test(String(name)));
+}
+
+function isWifiInterface(name) {
+  return /^(wlan|wlp|wlo|wl)/i.test(name || "");
+}
+
+function isNicLinkUp(iface) {
+  return String(iface?.link_state || "").toLowerCase() === "up";
+}
+
+function filterUsablePhysicalNics(interfaces) {
+  const physical = (interfaces || []).filter((n) => n.name && !isVirtualOrIgnoredInterface(n.name));
+  return physical.filter((iface) => {
+    if (iface.enabled === false || iface.unused === true) return false;
+    const admin = String(iface.admin_state || iface.adminState || "").toLowerCase();
+    if (admin === "down" || admin === "disabled") return false;
+    if (isWifiInterface(iface.name) && !isNicLinkUp(iface)) {
+      return !physical.some((n) => n.name !== iface.name && isNicLinkUp(n));
+    }
+    return true;
+  });
+}
+
+function evaluateNicHealthDashboard(linkHealth, metrics) {
+  const allNics = metrics?.nic || [];
+  const allPhysical = allNics.filter((n) => n.name && !isVirtualOrIgnoredInterface(n.name));
+  const usable = filterUsablePhysicalNics(allNics);
+  const up = usable.filter(isNicLinkUp);
+  const down = usable.filter((n) => !isNicLinkUp(n));
+  const system = metrics?.system || {};
+  let connected = up.length > 0;
+  if (system.network_connectivity === false || system.connectivity === false) connected = false;
+  if (system.gateway_reachable === false || system.internet_reachable === false) connected = false;
+
+  const usableNames = new Set(usable.map((n) => n.name));
+  const lhArr = Array.isArray(linkHealth?.nic) ? linkHealth.nic : [];
+  const lhErrors = lhArr.some((entry) => {
+    const name = entry.name || entry.interface;
+    if (name && usableNames.size && !usableNames.has(name)) return false;
+    const h = entry.health || {};
+    return Object.keys(h).some((k) => /crc|error|drop|overrun|collision/i.test(k) && (h[k] || 0) > 0);
+  });
+  const errOnUp = up.filter((n) => (n.rx_errors || 0) + (n.tx_errors || 0) > 0);
+
+  let level = "healthy";
+  if (allPhysical.length === 0) level = "unknown";
+  else if (usable.length === 0) level = "healthy";
+  else if (up.length === 0) level = "critical";
+  else if (!connected) level = "critical";
+  else if (errOnUp.length > 0 || lhErrors) level = "warning";
+
+  let status;
+  if (allPhysical.length === 0) status = "Unknown — no physical interfaces detected";
+  else if (up.length === 0 && usable.length > 0) status = `Critical — all usable interfaces down (${down.map((n) => n.name).join(", ")})`;
+  else if (!connected && up.length > 0) status = `Critical — connectivity lost (${up.map((n) => n.name).join(", ")} up)`;
+  else if (errOnUp.length > 0) status = `Warning — errors on ${errOnUp.map((n) => n.name).join(", ")}`;
+  else if (lhErrors) status = "Warning — link health counter errors";
+  else status = `Healthy — ${up.length} active (${up.map((n) => n.name).join(", ")})`;
+
+  return { level, status };
 }
 
 function renderNic() {
@@ -722,13 +856,27 @@ function renderNic() {
   const metricsByName = {};
   metrics.forEach((m) => { metricsByName[m.name] = m; });
 
+  const merged = inv.length > 0
+    ? inv.map((n) => ({ ...n, ...(metricsByName[n.name] || {}) }))
+    : metrics;
+  const nicHealth = evaluateNicHealthDashboard(linkHealthData, { nic: merged, system: metricsData?.system });
+
+  const statusEl = $("#nic-overall-status");
+  statusEl.textContent = nicHealth.level.charAt(0).toUpperCase() + nicHealth.level.slice(1);
+  statusEl.style.color =
+    nicHealth.level === "healthy" ? "var(--good)" :
+    nicHealth.level === "warning" ? "var(--warn)" :
+    nicHealth.level === "critical" ? "var(--bad)" : "var(--text)";
+  $("#nic-overall-detail").textContent = nicHealth.status;
+
   const tbody = $("#nic-table tbody");
   clearTable(tbody);
   inv.forEach((n) => {
     const m = metricsByName[n.name] || {};
     const errors = (m.rx_errors || 0) + (m.tx_errors || 0);
+    const ignored = isVirtualOrIgnoredInterface(n.name) ? " (virtual)" : "";
     addRow(tbody, [
-      n.name, n.mac, n.driver,
+      n.name + ignored, n.mac, n.driver,
       m.speed || n.negotiated_speed,
       m.link_state,
       m.rx_bytes != null ? `${(m.rx_bytes / (1024 ** 2)).toFixed(1)} MB` : "—",
@@ -736,22 +884,18 @@ function renderNic() {
       errors,
     ]);
   });
-}
 
-function renderPsu() {
-  const psus = (metricsData && metricsData.psu) || null;
-  const tbody = $("#psu-table tbody");
-  clearTable(tbody);
-  const emptyNote = $("#psu-empty");
-
-  if (!psus || psus.length === 0) {
-    emptyNote.style.display = "block";
-    return;
+  if (inv.length === 0) {
+    metrics.forEach((m) => {
+      const errors = (m.rx_errors || 0) + (m.tx_errors || 0);
+      addRow(tbody, [
+        m.name, "—", "—", m.speed, m.link_state,
+        m.rx_bytes != null ? `${(m.rx_bytes / (1024 ** 2)).toFixed(1)} MB` : "—",
+        m.tx_bytes != null ? `${(m.tx_bytes / (1024 ** 2)).toFixed(1)} MB` : "—",
+        errors,
+      ]);
+    });
   }
-  emptyNote.style.display = "none";
-  psus.forEach((p) => {
-    addRow(tbody, [p.name, p.reading, p.status, p.source]);
-  });
 }
 
 function renderIo() {
@@ -768,24 +912,6 @@ function renderIo() {
   (io.usb || []).forEach((d) => {
     addRow(usbBody, [d.bus, d.device, d.vendor_id, d.device_id, d.description]);
   });
-}
-
-function renderManagement() {
-  const m = (inventoryData && inventoryData.management) || {};
-  setKvTable($("#management-table"), [
-    ["BIOS Vendor", m.bios_vendor],
-    ["BIOS Version", m.bios_version],
-    ["BIOS Date", m.bios_date],
-    ["System Manufacturer", m.system_manufacturer],
-    ["System Product", m.system_product],
-    ["System UUID", m.system_uuid],
-    ["Serial Number", m.serial_number],
-    ["Asset Tag", m.asset_tag],
-    ["Chassis Type", m.chassis_type],
-    ["Chassis Manufacturer", m.chassis_manufacturer],
-    ["BMC Firmware", m.bmc_firmware],
-    ["BMC IP", m.bmc_ip],
-  ]);
 }
 
 // --------------------------------------------------
@@ -805,7 +931,6 @@ const LINK_HEALTH_SECTIONS = [
   ["nic", "NIC"],
   ["motherboard", "Motherboard"],
   ["bios", "BIOS"],
-  ["ipmi", "IPMI"],
   ["hwmon", "HWMON"],
   ["iommu", "IOMMU"],
 ];
@@ -915,9 +1040,8 @@ function sectionStatus(key, lh) {
     }
     case "cpu": {
       const h = data.health || {};
-      const throttle = (h.thermal_throttling_total_core_count || 0) + (h.thermal_throttling_total_package_count || 0);
       if ((h.fatal_errors || 0) > 0) return "Critical";
-      if ((h.corrected_errors || 0) > 0 || throttle > 0) return "Warning";
+      if ((h.corrected_errors || 0) > 0) return "Warning";
       return "Healthy";
     }
     case "memory": {
@@ -949,12 +1073,12 @@ function sectionStatus(key, lh) {
       return bad ? "Warning" : Object.keys(h).length ? "Healthy" : "Unknown";
     }
     case "nic": {
-      const arr = Array.isArray(data) ? data : [];
-      const bad = arr.some((n) => {
-        const h = n.health || {};
-        return Object.keys(h).some((k) => /crc|error|drop|overrun|collision/i.test(k) && (h[k] || 0) > 0);
-      });
-      return bad ? "Warning" : arr.length ? "Healthy" : "Unknown";
+      const merged = ((metricsData && metricsData.nic) || []).map((m) => ({ ...m }));
+      const evalResult = evaluateNicHealthDashboard(lh, { nic: merged, system: metricsData?.system });
+      if (evalResult.level === "critical") return "Critical";
+      if (evalResult.level === "warning") return "Warning";
+      if (evalResult.level === "unknown") return "Unknown";
+      return "Healthy";
     }
     case "motherboard": {
       const crit = (data.pcie_errors && data.pcie_errors.critical_links) || 0;
@@ -966,8 +1090,6 @@ function sectionStatus(key, lh) {
     }
     case "bios":
       return "Healthy";
-    case "ipmi":
-      return data.supported ? "Healthy" : "Unknown";
     case "hwmon":
       return Array.isArray(data) && data.length ? "Healthy" : "Unknown";
     case "iommu":
@@ -1018,9 +1140,7 @@ function renderAll() {
   renderDisk();
   renderGpu();
   renderNic();
-  renderPsu();
   renderIo();
-  renderManagement();
   renderLinkHealth();
   renderKernelEvents();
 
@@ -1032,11 +1152,63 @@ function renderAll() {
 // Data fetching
 // --------------------------------------------------
 
+function isCpuThermalThrottlingNonFaultText(text) {
+  const lower = String(text || "").toLowerCase();
+  if (/cpu thermal throttling active/i.test(lower)) return true;
+  if (/threshold-cpu-thermal-throttle/i.test(lower)) return true;
+  if (/thermal throttling detected/i.test(lower) && /\bcpu\b/i.test(lower)) return true;
+  if (/throttl/i.test(lower) && /\bcpu\b/i.test(lower) && !/gpu|nvidia|junction/i.test(lower)) {
+    return true;
+  }
+  return false;
+}
+
+function isRemovedTelemetryText(text) {
+  const lower = String(text || "").toLowerCase();
+  return (
+    lower.includes("psu") ||
+    lower.includes("vrm") ||
+    lower.includes("power supply") ||
+    lower.includes("bmc") ||
+    lower.includes("ipmi") ||
+    lower.includes("management") ||
+    isCpuThermalThrottlingNonFaultText(text)
+  );
+}
+
+function stripRemovedTelemetry(data) {
+  if (!data) return data;
+  if (data.management) delete data.management;
+  if (data.psu) delete data.psu;
+  if (data.power_supply) delete data.power_supply;
+  if (data.ipmi) delete data.ipmi;
+  if (data.health_summary) {
+    if (data.health_summary.critical_alerts) {
+      data.health_summary.critical_alerts = data.health_summary.critical_alerts.filter(
+        (msg) => !isRemovedTelemetryText(msg)
+      );
+    }
+    if (data.health_summary.warnings) {
+      data.health_summary.warnings = data.health_summary.warnings.filter(
+        (msg) => !isRemovedTelemetryText(msg)
+      );
+    }
+  }
+  if (data.kernel_events) {
+    Object.keys(data.kernel_events).forEach((cat) => {
+      data.kernel_events[cat] = data.kernel_events[cat].filter(
+        (ev) => !isRemovedTelemetryText(`${ev.message || ""} ${ev.category || ""} ${ev.device || ""}`)
+      );
+    });
+  }
+  return data;
+}
+
 async function fetchInventory() {
   try {
     const res = await fetch(`${LINUX_SERVER}/inventory`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    inventoryData = await res.json();
+    inventoryData = stripRemovedTelemetry(await res.json());
   } catch (error) {
     console.error("Inventory fetch failed", error);
   }
@@ -1046,7 +1218,7 @@ async function fetchMetrics() {
   try {
     const res = await fetch(`${LINUX_SERVER}/metrics`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    metricsData = await res.json();
+    metricsData = stripRemovedTelemetry(await res.json());
     setStatus("ok", "Connected");
     $("#last-updated").textContent = `Updated ${new Date().toLocaleTimeString()}`;
   } catch (error) {
@@ -1059,7 +1231,7 @@ async function fetchLinkHealth() {
   try {
     const res = await fetch(`${LINUX_SERVER}/link_health`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    linkHealthData = await res.json();
+    linkHealthData = stripRemovedTelemetry(await res.json());
   } catch (error) {
     console.error("Link health fetch failed", error);
   }

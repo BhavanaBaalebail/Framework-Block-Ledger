@@ -11,6 +11,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "docx": "^9.7.1",
+    "docx-preview": "^0.4.0",
+    "jspdf": "^4.2.1",
+    "pdfjs-dist": "^6.1.200",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "recharts": "^3.8.1"

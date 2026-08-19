@@ -1,6 +1,33 @@
 /**
- * Component Health Status Component
+ * Component Health Status — motherboard health bus overview
  */
+
+import { HardwareModule } from "../ui/HardwareModule";
+import { HardwareIcon, getComponentIcon } from "../ui/HardwareIcon";
+import { StatusBadge } from "../ui/HardwareModule";
+import { theme } from "../../utils/theme";
+
+function HealthIndicator({ level }) {
+  const colors = {
+    healthy: theme.healthy,
+    warning: theme.warning,
+    critical: theme.critical,
+    unknown: theme.unknown,
+  };
+  const glowClass =
+    level === "critical"
+      ? "status-dot-glow-critical"
+      : level === "warning"
+        ? "status-dot-glow-warning"
+        : "status-dot-glow-healthy";
+
+  return (
+    <span
+      className={`status-dot-glow ${glowClass}`}
+      style={level === "unknown" ? { background: theme.unknown, boxShadow: "none" } : {}}
+    />
+  );
+}
 
 export function ComponentHealthStatus({ healthRows, stats }) {
   const total = stats?.total ?? healthRows.length;
@@ -13,73 +40,109 @@ export function ComponentHealthStatus({ healthRows, stats }) {
   const criticalPct = stats?.criticalPct ?? 0;
 
   return (
-    <article
-      className="rounded-xl border p-5"
-      style={{ backgroundColor: "#0f1e45", borderColor: "#1a3a7a" }}
+    <HardwareModule
+      icon="motherboard"
+      title="Component Health Bus"
+      subtitle={`${total} hardware modules · live telemetry feed`}
+      headerRight={
+        <div className="flex flex-wrap gap-1.5">
+          {criticalCount > 0 && (
+            <StatusBadge status="critical" label={`${criticalCount} Critical`} />
+          )}
+          {warningCount > 0 && (
+            <StatusBadge status="warning" label={`${warningCount} Warning`} />
+          )}
+          {healthyCount > 0 && criticalCount === 0 && warningCount === 0 && (
+            <StatusBadge status="healthy" label="All Nominal" />
+          )}
+        </div>
+      }
     >
-      <h2 className="text-xl font-bold text-white">Component Health</h2>
-      <p className="mt-1 text-sm text-[#95a7c7]">
-        {total} total hardware components · live from Linux telemetry
-      </p>
-
-      <div className="mt-5 flex h-7 overflow-hidden rounded-full text-xs font-bold text-white">
+      <div
+        className="flex h-2 overflow-hidden rounded-full"
+        style={{
+          background: "rgba(10, 14, 20, 0.8)",
+          border: "1px solid rgba(34, 211, 238, 0.1)",
+        }}
+      >
         {healthyPct > 0 && (
           <div
-            className="flex items-center justify-center"
-            style={{ width: `${healthyPct}%`, backgroundColor: "#00c853" }}
-          >
-            {healthyPct >= 12 ? `${healthyPct.toFixed(0)}%` : ""}
-          </div>
+            className="transition-all duration-500"
+            style={{
+              width: `${healthyPct}%`,
+              background: `linear-gradient(90deg, ${theme.healthy}, rgba(16,185,129,0.7))`,
+              boxShadow: `0 0 8px ${theme.healthyGlow}`,
+            }}
+          />
         )}
         {warningPct > 0 && (
           <div
-            className="flex items-center justify-center"
-            style={{ width: `${warningPct}%`, backgroundColor: "#FF9800" }}
-          >
-            {warningPct >= 12 ? `${warningPct.toFixed(0)}%` : ""}
-          </div>
+            className="transition-all duration-500"
+            style={{
+              width: `${warningPct}%`,
+              background: `linear-gradient(90deg, ${theme.warning}, rgba(245,158,11,0.7))`,
+              boxShadow: `0 0 8px ${theme.warningGlow}`,
+            }}
+          />
         )}
         {criticalPct > 0 && (
           <div
-            className="flex items-center justify-center"
-            style={{ width: `${criticalPct}%`, backgroundColor: "#B71C1C" }}
-          >
-            {criticalPct >= 12 ? `${criticalPct.toFixed(0)}%` : ""}
-          </div>
+            className="transition-all duration-500"
+            style={{
+              width: `${criticalPct}%`,
+              background: `linear-gradient(90deg, ${theme.critical}, rgba(239,68,68,0.7))`,
+              boxShadow: `0 0 8px ${theme.criticalGlow}`,
+            }}
+          />
         )}
       </div>
 
-      <div className="mt-3 text-sm text-[#c6d3ec]">
-        🟢 Healthy ({healthyCount}) &nbsp;&nbsp; 🟠 Warning ({warningCount}) &nbsp;&nbsp; 🔴 Critical ({criticalCount}) &nbsp;&nbsp;
-        {unknownCount > 0 ? ` ⚪ Unknown (${unknownCount})` : ""}
+      <div className="mt-3 flex flex-wrap gap-3 text-xs text-[#94a3b8]">
+        <span className="flex items-center gap-1.5">
+          <HealthIndicator level="healthy" /> Healthy ({healthyCount})
+        </span>
+        <span className="flex items-center gap-1.5">
+          <HealthIndicator level="warning" /> Warning ({warningCount})
+        </span>
+        <span className="flex items-center gap-1.5">
+          <HealthIndicator level="critical" /> Critical ({criticalCount})
+        </span>
+        {unknownCount > 0 && (
+          <span className="flex items-center gap-1.5">
+            <HealthIndicator level="unknown" /> Unknown ({unknownCount})
+          </span>
+        )}
       </div>
 
-      <div
-        className="mt-4 overflow-hidden rounded-lg border"
-        style={{ borderColor: "#1a3a7a" }}
-      >
+      <div className="hw-table-wrap mt-4">
         {healthRows.map((row, idx) => (
           <div
             key={row.name}
-            className="flex items-center justify-between px-3 py-2 text-sm"
+            className="flex items-center justify-between px-3 py-2.5 text-sm transition-colors hover:bg-[rgba(34,211,238,0.04)]"
             style={{
-              backgroundColor:
-                idx % 2 === 0 ? "rgba(0, 102, 255, 0.04)" : "transparent",
               borderBottom:
-                idx === healthRows.length - 1 ? "none" : "1px solid #1a3a7a",
+                idx === healthRows.length - 1 ? "none" : "1px solid rgba(34,211,238,0.06)",
             }}
           >
-            <div className="flex items-center gap-2">
-              <span
-                className="inline-block h-2.5 w-2.5 rounded-full"
-                style={{ backgroundColor: row.dot }}
-              />
-              <span className="font-medium text-white">{row.name}</span>
+            <div className="flex items-center gap-2.5">
+              <HardwareIcon name={getComponentIcon(row.name)} size={14} style={{ opacity: 0.7 }} />
+              <HealthIndicator level={row.level} />
+              <span className="font-medium text-[#f1f5f9]">{row.name}</span>
             </div>
-            <span style={{ color: row.statusColor }}>{row.status}</span>
+            <span
+              className={`text-right text-xs leading-snug ${
+                row.name === "GPU" || row.name === "NIC" || row.name === "IO Control"
+                  ? "max-w-[62%] whitespace-normal"
+                  : "max-w-[55%] truncate"
+              }`}
+              style={{ color: row.statusColor }}
+              title={row.status}
+            >
+              {row.status}
+            </span>
           </div>
         ))}
       </div>
-    </article>
+    </HardwareModule>
   );
 }

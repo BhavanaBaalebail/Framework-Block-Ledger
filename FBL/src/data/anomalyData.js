@@ -37,17 +37,7 @@ export const anomalyCategoryCards = [
       { dot: "#00c853", faultName: "Thermal throttle", status: "CLEAR", subtitle: "48°C nominal" },
     ],
   },
-  {
-    component: "PSU",
-    interfaceType: "VRM Rail",
-    overallStatus: "CRITICAL",
-    rows: [
-      { dot: "#ff4444", faultName: "Voltage fluctuation", status: "ACTIVE", subtitle: "12V Rail @ 11.4V" },
-      { dot: "#ff8c00", faultName: "VRM thermal", status: "MONITOR", subtitle: "VRM temp 91°C" },
-      { dot: "#ff8c00", faultName: "Current imbalance", status: "MONITOR", subtitle: "Rail B +8%" },
-      { dot: "#00c853", faultName: "Efficiency drop", status: "CLEAR", subtitle: "89% (nominal)" },
-    ],
-  },
+
   {
     component: "NIC",
     interfaceType: "PCIe x8",
@@ -70,15 +60,5 @@ export const anomalyCategoryCards = [
       { dot: "#ff8c00", faultName: "Latency injection", status: "MONITOR", subtitle: "Spike +0.3ms" },
     ],
   },
-  {
-    component: "Management",
-    interfaceType: "SMBus",
-    overallStatus: "CLEAR",
-    rows: [
-      { dot: "#00c853", faultName: "Sensor read fail", status: "CLEAR", subtitle: "All sensors OK" },
-      { dot: "#00c853", faultName: "Watchdog timeout", status: "CLEAR", subtitle: "Heartbeat OK" },
-      { dot: "#00c853", faultName: "Firmware comm err", status: "CLEAR", subtitle: "IPMI responsive" },
-      { dot: "#00c853", faultName: "Fan control anomaly", status: "CLEAR", subtitle: "PWM normal" },
-    ],
-  },
+
 ];

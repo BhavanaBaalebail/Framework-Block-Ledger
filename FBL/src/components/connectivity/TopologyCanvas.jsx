@@ -8,6 +8,14 @@ import {
   getNodeStrokeColor,
   getNodeFill,
 } from "../../utils/helpers";
+import {
+  TOPOLOGY_CENTER,
+  centerEdgeToward,
+  peripheralEdgeTowardCenter,
+  INTERFACE_HALF_W,
+  INTERFACE_HALF_H,
+  rectInsetAlongRay
+} from "../../data/topologyData";
 
 export function TopologyCanvas({
   mapName,
@@ -15,10 +23,9 @@ export function TopologyCanvas({
   centerNode,
   links,
   showingCPU,
-  showingRAM,
   componentHealth,
 }) {
-  const center = { x: 600, y: 360 };
+  const center = TOPOLOGY_CENTER;
 
   const strokeForLink = (linkId) =>
     resolveLinkStrokeColor(centerNode.label, linkId, componentHealth);
@@ -30,27 +37,12 @@ export function TopologyCanvas({
     getNodeFill(componentId, componentHealth, variant);
 
   return (
-    <section
-      className="relative overflow-hidden rounded-xl border bg-white/95 p-6 shadow-lg backdrop-blur-sm"
-      style={{
-        borderColor: "rgba(11, 31, 94, 0.12)",
-        boxShadow:
-          "0 8px 32px rgba(0, 0, 128, 0.1), 0 2px 8px rgba(77, 159, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
-      }}
-    >
+    <section className="hw-module relative overflow-hidden !p-6">
       <div
-        className="absolute left-0 right-0 top-0 h-1 rounded-t-xl"
+        className="absolute left-0 right-0 top-0 h-0.5"
         style={{
-          background:
-            "linear-gradient(90deg, #000080 0%, #4d9fff 50%, #000080 100%)",
-          boxShadow: "0 0 12px rgba(77, 159, 255, 0.35)",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute left-6 right-6 top-1 h-px opacity-70"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent, #7fb8ff, transparent)",
+          background: "linear-gradient(90deg, transparent, #22d3ee, transparent)",
+          opacity: 0.5,
         }}
       />
       <div className="mx-auto max-w-[1200px] pt-1">
@@ -58,106 +50,43 @@ export function TopologyCanvas({
           viewBox="0 0 1200 700"
           className="h-auto w-full"
           preserveAspectRatio="xMidYMid meet"
+          style={{ background: "rgba(8, 12, 18, 0.4)", borderRadius: 8 }}
         >
           <defs>
-            <linearGradient
-              id="peripheralCardGrad"
-              x1="0%"
-              y1="0%"
-              x2="100%"
-              y2="100%"
-              gradientUnits="objectBoundingBox"
-            >
-              <stop offset="0%" stopColor="#f8fbfd" />
-              <stop offset="100%" stopColor="#dceeff" />
+            <linearGradient id="peripheralCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#161c24" />
+              <stop offset="100%" stopColor="#0c121c" />
             </linearGradient>
-            <linearGradient
-              id="ifaceCardGrad"
-              x1="0%"
-              y1="0%"
-              x2="100%"
-              y2="100%"
-              gradientUnits="objectBoundingBox"
-            >
-              <stop offset="0%" stopColor="#ffffff" />
-              <stop offset="100%" stopColor="#eff6ff" />
+            <linearGradient id="ifaceCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#1a2332" />
+              <stop offset="100%" stopColor="#0f1419" />
             </linearGradient>
-            <linearGradient
-              id="centerNavyGrad"
-              x1="0%"
-              y1="0%"
-              x2="100%"
-              y2="100%"
-              gradientUnits="objectBoundingBox"
-            >
-              <stop offset="0%" stopColor="#000080" />
-              <stop offset="100%" stopColor="#0b1f5e" />
+            <linearGradient id="centerNavyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#0c121c" />
+              <stop offset="100%" stopColor="#161c24" />
             </linearGradient>
-            <filter
-              id="unifiedNodeShadow"
-              x="-18%"
-              y="-18%"
-              width="136%"
-              height="136%"
-            >
-              <feDropShadow
-                dx="0"
-                dy="2"
-                stdDeviation="4"
-                floodColor="#4d9fff"
-                floodOpacity="0.18"
-                result="glowDrop"
-              />
-              <feDropShadow
-                in="SourceGraphic"
-                dx="0"
-                dy="5"
-                stdDeviation="8"
-                floodColor="#000080"
-                floodOpacity="0.1"
-                result="depthDrop"
-              />
+            <filter id="unifiedNodeShadow" x="-18%" y="-18%" width="136%" height="136%">
+              <feDropShadow dx="0" dy="2" stdDeviation="4" floodColor="#22d3ee" floodOpacity="0.2" result="glowDrop" />
+              <feDropShadow dx="0" dy="5" stdDeviation="8" floodColor="#000000" floodOpacity="0.4" result="depthDrop" />
               <feMerge>
                 <feMergeNode in="glowDrop" />
                 <feMergeNode in="depthDrop" />
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
-            <filter
-              id="centerNodeStandard"
-              x="-35%"
-              y="-35%"
-              width="170%"
-              height="170%"
-            >
+            <filter id="centerNodeStandard" x="-35%" y="-35%" width="170%" height="170%">
               <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur" />
-              <feFlood floodColor="#4d9fff" floodOpacity="0.2" result="flood" />
-              <feComposite
-                in="flood"
-                in2="blur"
-                operator="in"
-                result="glow"
-              />
+              <feFlood floodColor="#22d3ee" floodOpacity="0.25" result="flood" />
+              <feComposite in="flood" in2="blur" operator="in" result="glow" />
               <feMerge>
                 <feMergeNode in="glow" />
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
-            <filter
-              id="centerNodeCpuHero"
-              x="-55%"
-              y="-55%"
-              width="210%"
-              height="210%"
-            >
+            <filter id="centerNodeCpuHero" x="-55%" y="-55%" width="210%" height="210%">
               <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="blur" />
-              <feFlood floodColor="#4d9fff" floodOpacity="0.45" result="flood" />
-              <feComposite
-                in="flood"
-                in2="blur"
-                operator="in"
-                result="glow"
-              />
+              <feFlood floodColor="#22d3ee" floodOpacity="0.5" result="flood" />
+              <feComposite in="flood" in2="blur" operator="in" result="glow" />
               <feGaussianBlur in="glow" stdDeviation="10" result="glowSoft" />
               <feMerge>
                 <feMergeNode in="glowSoft" />
@@ -166,53 +95,57 @@ export function TopologyCanvas({
             </filter>
           </defs>
 
-          <text
-            x="600"
-            y="50"
-            fill="#000080"
-            fontSize="30"
-            fontWeight="800"
-            letterSpacing="2.2"
-            textAnchor="middle"
-          >
-            {mapName} — CONNECTIVITY MAP
-          </text>
-          <text
-            x="600"
-            y="80"
-            fill="#6d8196"
-            fontSize="13"
-            textAnchor="middle"
-          >
-            {mapSubtitle}
-          </text>
+          {links.map((node) => {
+            const hubEdge = centerEdgeToward(node.nodeX, node.nodeY, center);
+            const periphEdge = peripheralEdgeTowardCenter(node.nodeX, node.nodeY, center);
 
-          {links.map((node) => (
-            <g key={`${node.id}-line`}>
-              <line
-                className="dash-flow"
-                x1={node.nodeX}
-                y1={node.nodeY}
-                x2={node.ifaceX}
-                y2={node.ifaceY}
-                stroke={strokeForLink(node.id)}
-                strokeWidth="2"
-                strokeDasharray="8 6"
-                strokeLinecap="round"
-              />
-              <line
-                className="dash-flow"
-                x1={node.ifaceX}
-                y1={node.ifaceY}
-                x2={center.x}
-                y2={center.y}
-                stroke={strokeForLink(node.id)}
-                strokeWidth="2"
-                strokeDasharray="8 6"
-                strokeLinecap="round"
-              />
-            </g>
-          ))}
+            // chord vector and unit
+            const dx = periphEdge.x - hubEdge.x;
+            const dy = periphEdge.y - hubEdge.y;
+            const length = Math.hypot(dx, dy) || 1;
+            const nx = dx / length;
+            const ny = dy / length;
+
+            // interface half-extent along chord (so lines terminate at the rect edge)
+            const ifaceHalf = rectInsetAlongRay(INTERFACE_HALF_W, INTERFACE_HALF_H, nx, ny);
+
+            const ifaceInner = {
+              x: Math.round(node.ifaceX - nx * ifaceHalf),
+              y: Math.round(node.ifaceY - ny * ifaceHalf),
+            };
+
+            const ifaceOuter = {
+              x: Math.round(node.ifaceX + nx * ifaceHalf),
+              y: Math.round(node.ifaceY + ny * ifaceHalf),
+            };
+
+            return (
+              <g key={`${node.id}-line`}>
+                <line
+                  className="dash-flow"
+                  x1={hubEdge.x}
+                  y1={hubEdge.y}
+                  x2={ifaceInner.x}
+                  y2={ifaceInner.y}
+                  stroke={strokeForLink(node.id)}
+                  strokeWidth="2"
+                  strokeDasharray="8 6"
+                  strokeLinecap="round"
+                />
+                <line
+                  className="dash-flow"
+                  x1={ifaceOuter.x}
+                  y1={ifaceOuter.y}
+                  x2={periphEdge.x}
+                  y2={periphEdge.y}
+                  stroke={strokeForLink(node.id)}
+                  strokeWidth="2"
+                  strokeDasharray="8 6"
+                  strokeLinecap="round"
+                />
+              </g>
+            );
+          })}
 
           <rect
             x={center.x - 120}
@@ -230,7 +163,7 @@ export function TopologyCanvas({
           <text
             x={center.x}
             y={center.y - 8}
-            fill="#ffffff"
+            fill="#f1f5f9"
             fontSize="34"
             fontWeight="800"
             textAnchor="middle"
@@ -240,47 +173,12 @@ export function TopologyCanvas({
           <text
             x={center.x}
             y={center.y + 20}
-            fill="#add8e6"
+            fill="#64748b"
             fontSize="12"
             textAnchor="middle"
           >
             {centerNode.subtitle}
           </text>
-
-          {links.map((node) => (
-            <g key={`${node.id}-peripheral`}>
-              <rect
-                x={node.nodeX - 95}
-                y={node.nodeY - 42}
-                width="190"
-                height="84"
-                rx="12"
-                fill={fillForNode(node.id)}
-                stroke={strokeForNode(node.id)}
-                strokeWidth="2"
-                filter="url(#unifiedNodeShadow)"
-              />
-              <text
-                x={node.nodeX}
-                y={node.nodeY - 8}
-                fill="#000080"
-                fontSize="24"
-                fontWeight="800"
-                textAnchor="middle"
-              >
-                {node.title}
-              </text>
-              <text
-                x={node.nodeX}
-                y={node.nodeY + 16}
-                fill="#6d8196"
-                fontSize="12"
-                textAnchor="middle"
-              >
-                {node.subtitle}
-              </text>
-            </g>
-          ))}
 
           {links.map((node) => (
             <g key={`${node.id}-iface`}>
@@ -298,7 +196,7 @@ export function TopologyCanvas({
               <text
                 x={node.ifaceX}
                 y={node.ifaceY - 9}
-                fill="#000080"
+                fill="#f1f5f9"
                 fontSize="13"
                 fontWeight="800"
                 textAnchor="middle"
@@ -308,7 +206,7 @@ export function TopologyCanvas({
               <text
                 x={node.ifaceX}
                 y={node.ifaceY + 5}
-                fill="#6d8196"
+                fill="#64748b"
                 fontSize="10"
                 textAnchor="middle"
               >
@@ -317,7 +215,7 @@ export function TopologyCanvas({
               <text
                 x={node.ifaceX}
                 y={node.ifaceY + 18}
-                fill="#2563eb"
+                fill="#38bdf8"
                 fontSize="10"
                 fontWeight="800"
                 textAnchor="middle"
@@ -327,19 +225,44 @@ export function TopologyCanvas({
             </g>
           ))}
 
-          <text
-            x="600"
-            y="690"
-            fill="#6d8196"
-            fontSize="12"
-            textAnchor="middle"
-          >
-            <tspan>
-              - - - - Dotted Line = Physical Bus |{" "}
-            </tspan>
-            <tspan fill="#2563eb" fontWeight="700">
-              Blue text
-            </tspan>
+          {links.map((node) => (
+            <g key={`${node.id}-peripheral`}>
+              <rect
+                x={node.nodeX - 95}
+                y={node.nodeY - 42}
+                width="190"
+                height="84"
+                rx="12"
+                fill={fillForNode(node.id)}
+                stroke={strokeForNode(node.id)}
+                strokeWidth="2"
+                filter="url(#unifiedNodeShadow)"
+              />
+              <text
+                x={node.nodeX}
+                y={node.nodeY - 8}
+                fill="#f1f5f9"
+                fontSize="24"
+                fontWeight="800"
+                textAnchor="middle"
+              >
+                {node.title}
+              </text>
+              <text
+                x={node.nodeX}
+                y={node.nodeY + 16}
+                fill="#64748b"
+                fontSize="12"
+                textAnchor="middle"
+              >
+                {node.subtitle}
+              </text>
+            </g>
+          ))}
+
+          <text x="600" y="690" fill="#64748b" fontSize="12" textAnchor="middle">
+            <tspan>- - - - Physical Bus (PCIe/DMI) | </tspan>
+            <tspan fill="#38bdf8" fontWeight="700">Cyan text</tspan>
             <tspan> = port / channel detail</tspan>
           </text>
         </svg>

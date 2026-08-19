@@ -9,7 +9,7 @@ import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-LINUX_INVENTORY_URL = "http://10.16.210.12:5000/inventory"
+LINUX_INVENTORY_URL = "http://10.16.210.13:5000/inventory"
 PORT = 8080
 ROOT = Path(__file__).resolve().parent
 

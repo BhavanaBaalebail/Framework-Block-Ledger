@@ -4,17 +4,7 @@
  */
 
 export const faultLogRows = [
-  {
-    severity: "Critical",
-    component: "PSU",
-    componentDot: "#ff00ff",
-    faultDescription:
-      "Power supply unit voltage fluctuation detected on 12V main rail - output dropping below 11.4V threshold under load. VRM telemetry shows intermittent spikes.",
-    affectedPath: "PSU → VRM → CPU, GPU, DISK",
-    detected: "2 min ago",
-    status: "Active",
-    action: "View →",
-  },
+
   {
     severity: "Critical",
     component: "DISK",
@@ -62,58 +52,7 @@ export const faultLogRows = [
 ];
 
 export const faultActionPlans = {
-  PSU: {
-    interfaceSubtitle: "VRM Rail",
-    priority: "P1 - CRITICAL",
-    priorityColor: "#ff4444",
-    title: "12V Rail Voltage Drop - Output below 11.4V threshold",
-    steps: [
-      "Check PSU load distribution and verify wattage capacity vs current draw",
-      "Measure VRM output voltage with multimeter (expected: 11.8V-12.2V range)",
-      "If redundant PSU available, initiate failover and isolate faulty unit",
-      "Schedule hot-swap PSU replacement - part number and vendor RMA",
-    ],
-    estResolution: "15-30 min (hot-swap) | 2-4 hrs (RMA)",
-    connectivity: "PSU → VRM → CPU EPS 8-pin | PSU → 12VHPWR → GPU | PSU → SATA → DISK",
-    impact: "CPU (Vcore), GPU (12VHPWR), DISK (SATA power), IO Controller (ATX rail)",
-    impactTone: "#ff8c00",
-    selfHealingPhases: [
-      {
-        component: "PSU",
-        interfaceLabel: "Phase 1 - Detection & Redundancy Switch | VRM Controller",
-        status: "AUTO-HEALED",
-        statusBg: "#00c853",
-        borderColor: "#ff00ff",
-        title: "Voltage Drop Detected on 12V Rail - Redundant PSU failover initiated",
-        steps: [
-          "VRM controller detects rail voltage below 11.4V threshold via PMBus telemetry",
-          "BMC triggers PSU redundancy failover - switches load to secondary PSU unit",
-          "IPMI logs fault event and sends SNMP/Redfish alert to management console",
-          "Primary PSU isolated - system continues on secondary with full load capacity",
-        ],
-        autoResolution: "< 2 sec (failover) | No downtime if redundant PSU present",
-        connectivity: "PSU → PMBus → BMC/MGMT | PSU → VRM → CPU Vcore",
-        impact: "CPU (Vcore stable), GPU (power restored), DISK (no interruption)",
-      },
-      {
-        component: "VRM Controller",
-        interfaceLabel: "Phase 2 - Sustained Recovery | ATX Power Bus",
-        status: "FAILOVER",
-        statusBg: "#0066ff",
-        borderColor: "#0066ff",
-        title: "Persistent Voltage Instability - Hardware-level power isolation sequence",
-        steps: [
-          "BMC initiates graceful workload migration off affected power domain",
-          "BIOS/UEFI logs correctable power event (CPE) in system event log (SEL)",
-          "Fan controller increases airflow to prevent thermal cascade from PSU heat",
-          "System flags PSU for physical replacement - maintenance ticket auto-generated",
-        ],
-        autoResolution: "5-15 sec (isolation) | Manual PSU swap required",
-        connectivity: "PSU → SEL Log → MGMT | PSU → ATX Bus → IO Controller",
-        impact: "IO Controller (ATX rail monitor), MGMT (inventory update)",
-      },
-    ],
-  },
+
   DISK: {
     interfaceSubtitle: "NVMe",
     priority: "P1 - CRITICAL",
@@ -126,7 +65,7 @@ export const faultActionPlans = {
       "Replace NVMe SSD in M.2 Slot 1 (Gen4 x4) - initiate RAID rebuild if applicable",
     ],
     estResolution: "30-60 min (backup + swap) | 2-8 hrs (RAID rebuild)",
-    connectivity: "DISK → M.2 NVMe → CPU PCIe | DISK → DMA → RAM Page Cache | DISK → SMART → MGMT",
+    connectivity: "DISK → M.2 NVMe → CPU PCIe | DISK → DMA → RAM Page Cache",
     impact: "CPU (PCIe lane reallocation), RAM (page cache flush), IO Controller (NVMe queue)",
     impactTone: "#ff4444",
     selfHealingPhases: [
@@ -140,11 +79,11 @@ export const faultActionPlans = {
         steps: [
           "NVMe controller detects reallocated sector count exceeding SMART threshold",
           "OS kernel marks drive as degraded - new writes redirected to healthy sectors",
-          "MGMT controller logs SMART event and triggers predictive failure alert",
+          "Storage controller logs SMART event and triggers predictive failure alert",
           "Automatic snapshot initiated via storage manager before drive fully degrades",
         ],
         autoResolution: "< 1 sec (write protection) | 5-30 min (snapshot)",
-        connectivity: "DISK → SMART → MGMT | DISK → NVMe → CPU PCIe",
+        connectivity: "DISK → NVMe → CPU PCIe",
         impact: "RAM (page cache flush), CPU (PCIe reallocation)",
       },
       {
@@ -157,7 +96,7 @@ export const faultActionPlans = {
         steps: [
           "RAID controller switches array to degraded mode - read performance maintained",
           "Hot-spare drive activated automatically if configured in RAID group",
-          "Full RAID rebuild initiated - progress logged to MGMT every 60 seconds",
+          "Full RAID rebuild initiated - progress logged to system event log every 60 seconds",
           "Admin notified via SNMP/email - physical drive replacement flagged urgent",
         ],
         autoResolution: "2-8 hrs (RAID rebuild) | Zero data loss if RAID-1/5/6",
@@ -172,14 +111,14 @@ export const faultActionPlans = {
     priorityColor: "#ff8c00",
     title: "Thermal Throttling at 89°C - Clock speed reduced 15%",
     steps: [
-      "Check GPU fan RPM curve and verify fans are operational (ipmitool sensor list)",
+      "Check GPU fan RPM curve and verify fans are operational via driver/sysfs interface",
       "Inspect chassis airflow - ensure no cable obstructions in GPU cooling path",
       "Clean heatsink fins and verify thermal paste condition (schedule if >2 years old)",
       "Reduce GPU workload or add supplemental cooling (spot cooler / fan upgrade)",
     ],
     estResolution: "10-15 min (fan fix) | 1-2 hrs (thermal paste reapply)",
-    connectivity: "GPU → PCIe x16 → CPU | GPU → 12VHPWR → PSU | GPU → I2C 0x4C → MGMT",
-    impact: "CPU (increased PCIe error rate at high temp), PSU (thermal runaway risk)",
+    connectivity: "GPU → PCIe x16 → CPU",
+    impact: "CPU (increased PCIe error rate at high temp)",
     impactTone: "#ff8c00",
     selfHealingPhases: [
       {
@@ -193,11 +132,11 @@ export const faultActionPlans = {
           "GPU thermal sensor detects junction temp exceeding 85°C TjMax threshold",
           "Driver reduces core clock by 15% and memory clock by 10% automatically",
           "Fan controller ramps all GPU fans to 95% RPM via PWM signal",
-          "I2C thermal monitor logs event to BMC - alert sent to MGMT dashboard",
+          "GPU driver logs thermal event to system log",
         ],
         autoResolution: "< 500ms (throttle) | 2-5 min (temp stabilization)",
-        connectivity: "GPU → I2C 0x4C → MGMT | GPU → PCIe x16 → CPU",
-        impact: "CPU (reduced PCIe throughput), PSU (fan power increase)",
+        connectivity: "GPU → PCIe x16 → CPU",
+        impact: "CPU (reduced PCIe throughput)",
       },
       {
         component: "Thermal Controller",
@@ -208,13 +147,13 @@ export const faultActionPlans = {
         title: "Persistent Thermal Pressure - Workload migration + cooling escalation",
         steps: [
           "GPU scheduler migrates non-critical compute tasks to CPU or secondary GPU",
-          "BMC escalates chassis fan curve - all system fans increase to maximum RPM",
+          "System controller escalates chassis fan curve - all system fans increase to maximum RPM",
           "If temp exceeds 95°C, GPU initiates emergency shutdown to prevent damage",
           "Maintenance alert generated - physical inspection and thermal paste replacement flagged",
         ],
         autoResolution: "10-30 sec (workload shift) | Manual thermal maintenance required",
-        connectivity: "GPU → 12VHPWR → PSU | GPU → I2C → BMC/MGMT",
-        impact: "PSU (thermal load increase), IO Controller (PCIe bandwidth drop)",
+        connectivity: "GPU → PCIe x16 → CPU",
+        impact: "IO Controller (PCIe bandwidth drop)",
       },
     ],
   },
