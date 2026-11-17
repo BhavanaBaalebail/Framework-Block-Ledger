@@ -90,6 +90,23 @@ function formatRun(record, raw) {
       lines.push("", "Detected Conditions:");
       parsed.evidence.forEach((item) => lines.push(`✓ ${item}`));
     }
+    const stress = parsed.stress_source_analysis;
+    if (stress) {
+      lines.push("", "Stress Source:", ` ${stress.stress_source || "INSUFFICIENT_EVIDENCE"}`);
+      if (stress.infrastructure_score != null) lines.push(` Infrastructure Stress: ${stress.infrastructure_score}/100`);
+      if (stress.process_score != null) lines.push(` Process Stress: ${stress.process_score}/100`);
+      if (stress.process_contribution != null) {
+        lines.push(` Process Contribution: ${stress.process_contribution}%`);
+      } else if (stress.process_share != null) {
+        lines.push(` Process Contribution: ${Math.round(stress.process_share * 1000) / 10}%`);
+      }
+      if (stress.dominant_process) lines.push(` Dominant Process: ${stress.dominant_process}`);
+      if (stress.correlation != null) {
+        const strength = stress.correlation_strength || "unknown";
+        lines.push(` Correlation: ${stress.correlation} (${strength})`);
+      }
+      if (stress.explanation) lines.push(` ${stress.explanation}`);
+    }
     lines.push("", "Raw Output:", raw || "(empty)", "", "────────────────────────────────────────────");
   } else {
     lines.push(raw || "(no stdout)", "", "────────────────────────────────────────────");
@@ -106,6 +123,9 @@ function formatRun(record, raw) {
 async function dispatch(tokens, incidentId) {
   const cmd = (tokens[0] || "").toLowerCase();
   if (!cmd || cmd === "help" || cmd === "--help" || cmd === "-h") return HELP;
+  if ((cmd === "run" || cmd === "stall") && !incidentId) {
+    return "FAILED\nOpen this CLI from an Active Fault so runs are bound to that incident.";
+  }
 
   if (cmd === "list") {
     const res = await incidentAnalysisApi.utilities();

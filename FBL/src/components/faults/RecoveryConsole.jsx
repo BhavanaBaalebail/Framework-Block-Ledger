@@ -22,9 +22,9 @@ import {
 } from "../../recovery/recoveryProcessDomain";
 
 const PANEL = {
-  bg: "rgba(12, 18, 28, 0.95)",
+  bg: "rgba(16, 41, 68, 0.96)",
   border: "rgba(34, 211, 238, 0.15)",
-  inner: "rgba(8, 12, 18, 0.8)",
+  inner: "rgba(13, 34, 61, 0.86)",
 };
 
 function SectionHeader({ title, subtitle }) {

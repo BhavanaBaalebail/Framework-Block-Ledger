@@ -198,7 +198,7 @@ export function DataTable({ columns, rows, dense = true, highlightStatus = true 
       style={{ borderColor: "rgba(34, 211, 238, 0.12)" }}
     >
       <table className={`w-full min-w-[24rem] text-left ${dense ? "text-[11px]" : "text-xs"}`}>
-        <thead style={{ background: "rgba(12, 18, 28, 0.95)" }}>
+        <thead style={{ background: "rgba(16, 41, 68, 0.96)" }}>
           <tr>
             {visibleCols.map((c) => (
               <th

@@ -260,8 +260,16 @@ def is_safe_output_path(path: Path) -> bool:
     return False
 
 
-def _exec_dir(execution_id: str) -> Path:
-    directory = _OUTPUT_ROOT / "fbl_incident" / execution_id
+def _safe_incident_dir_name(incident_id: Optional[str]) -> str:
+    raw = (incident_id or "unscoped").strip() or "unscoped"
+    cleaned = re.sub(r"[^A-Za-z0-9._:-]+", "_", raw)
+    return (cleaned[:180] or "unscoped")
+
+
+def _exec_dir(execution_id: str, incident_id: Optional[str] = None) -> Path:
+    directory = (
+        _OUTPUT_ROOT / "fbl_incidents" / _safe_incident_dir_name(incident_id) / execution_id
+    )
     directory.mkdir(parents=True, exist_ok=True)
     return directory
 
@@ -420,15 +428,30 @@ def extract_mentioned_paths(text: str) -> list[str]:
 
 
 def detect_html_report(search_roots: list[Path], mentioned: list[str]) -> Optional[str]:
+    """Find an HTML report only under this execution's roots — never the newest /tmp file."""
     candidates: list[Path] = []
+    allowed_roots = [Path(p).resolve() for p in search_roots if p]
+
+    def _under_allowed(path: Path) -> bool:
+        try:
+            resolved = path.resolve()
+        except OSError:
+            return False
+        text = str(resolved)
+        for root in allowed_roots:
+            root_s = str(root)
+            if text == root_s or text.startswith(root_s + os.sep):
+                return is_safe_output_path(resolved)
+        return False
+
     for raw in mentioned:
         path = Path(raw)
-        if path.is_file() and path.suffix.lower() == ".html" and is_safe_output_path(path):
+        if path.is_file() and path.suffix.lower() == ".html" and _under_allowed(path):
             candidates.append(path)
-        elif path.is_dir() and is_safe_output_path(path):
+        elif path.is_dir() and _under_allowed(path):
             candidates.extend(Path(p) for p in glob.glob(str(path / "*.html")))
             candidates.extend(Path(p) for p in glob.glob(str(path / "**/*.html"), recursive=True))
-    for root in search_roots:
+    for root in allowed_roots:
         if not root.exists() or not is_safe_output_path(root):
             continue
         if root.is_file() and root.suffix.lower() == ".html":
@@ -437,12 +460,11 @@ def detect_html_report(search_roots: list[Path], mentioned: list[str]) -> Option
         if root.is_dir():
             candidates.extend(Path(p) for p in glob.glob(str(root / "*.html")))
             candidates.extend(Path(p) for p in glob.glob(str(root / "**/*.html"), recursive=True))
-            for pattern in ("/tmp/telecom_health_*", str(_OUTPUT_ROOT / "telecom_health_*")):
-                for folder in glob.glob(pattern):
-                    folder_p = Path(folder)
-                    if is_safe_output_path(folder_p):
-                        candidates.extend(Path(p) for p in glob.glob(str(folder_p / "*.html")))
-    html_files = [p.resolve() for p in candidates if p.is_file() and p.suffix.lower() == ".html" and is_safe_output_path(p)]
+    html_files = [
+        p.resolve()
+        for p in candidates
+        if p.is_file() and p.suffix.lower() == ".html" and _under_allowed(p)
+    ]
     if not html_files:
         return None
     html_files.sort(key=lambda p: p.stat().st_mtime, reverse=True)
@@ -543,8 +565,17 @@ def _fail_reason(stderr: str, returncode: Optional[int], timeout: bool, missing:
     )
 
 
-def _run_argv(argv: list[str], timeout: int, cwd: Optional[Path] = None) -> dict[str, Any]:
+def _run_argv(
+    argv: list[str],
+    timeout: int,
+    cwd: Optional[Path] = None,
+    extra_env: Optional[dict[str, str]] = None,
+) -> dict[str, Any]:
     import subprocess
+
+    env = {**os.environ, **(extra_env or {})}
+    if cwd is not None and "FBL_INCIDENT_OUTPUT" not in env:
+        env["FBL_INCIDENT_OUTPUT"] = str(cwd)
 
     try:
         completed = subprocess.run(
@@ -555,7 +586,7 @@ def _run_argv(argv: list[str], timeout: int, cwd: Optional[Path] = None) -> dict
             timeout=timeout,
             check=False,
             cwd=str(cwd) if cwd else None,
-            env={**os.environ, "FBL_INCIDENT_OUTPUT": str(_OUTPUT_ROOT)},
+            env=env,
         )
         return {
             "timeout": False,
@@ -595,7 +626,7 @@ def _write_demo_bundle(utility_id: str, execution_id: str, work: Path) -> dict[s
             "Filesystem: XFS writeback delay (simulated)\n"
         )
     elif utility_id == "health":
-        folder = Path("/tmp") / f"telecom_health_{stamp}"
+        folder = work / f"telecom_health_{stamp}"
         folder.mkdir(parents=True, exist_ok=True)
         txt = folder / "health_report.txt"
         html = folder / "health_report.html"
@@ -665,7 +696,13 @@ def _write_demo_bundle(utility_id: str, execution_id: str, work: Path) -> dict[s
     }
 
 
-def _interpret(utility_id: str, combined: str, extra_files: list[str], html_hint: Optional[str]) -> dict[str, Any]:
+def _interpret(
+    utility_id: str,
+    combined: str,
+    extra_files: list[str],
+    html_hint: Optional[str],
+    search_root: Optional[Path] = None,
+) -> dict[str, Any]:
     parsed: dict[str, Any] = {}
     findings: list[str] = []
     summary = "Completed"
@@ -676,6 +713,15 @@ def _interpret(utility_id: str, combined: str, extra_files: list[str], html_hint
         else:
             summary = f"Primary root cause: {parsed.get('primary_root_cause')}"
         findings = parsed.get("evidence") or []
+        try:
+            import fbl_stress_source
+
+            parsed["stress_source_analysis"] = fbl_stress_source.analyze_from_storage()
+            extra = (parsed["stress_source_analysis"] or {}).get("explanation")
+            if extra:
+                findings = list(findings) + [extra]
+        except Exception:
+            logger.exception("Stress-source evidence skipped (RCA unchanged)")
     elif utility_id == "pid500":
         parsed = parse_pid500(combined, extra_files)
         if parsed["occurrences"]:
@@ -700,7 +746,8 @@ def _interpret(utility_id: str, combined: str, extra_files: list[str], html_hint
         findings = parsed.get("evidence") or summarize_analyze(combined)
     mentioned = extract_mentioned_paths(combined)
     roots = [Path(p) for p in extra_files if p]
-    roots.append(_OUTPUT_ROOT)
+    if search_root is not None:
+        roots.append(Path(search_root))
     html = html_hint
     if not html:
         html = detect_html_report(roots, mentioned)
@@ -751,7 +798,7 @@ def execute_utility(
     def _worker() -> None:
         record["status"] = "RUNNING"
         persist_execution(record)
-        work = _exec_dir(execution_id)
+        work = _exec_dir(execution_id, incident_id)
         script = resolve_analyze_stall() if utility_id == "stall_analyze" else resolve_script_path(utility_id)
         implicit_demo = allow_implicit_demo and _demo_forced() and (
             script is None or not os.access(script, os.X_OK)
@@ -793,7 +840,12 @@ def execute_utility(
             ):
                 argv = ["sudo", "-n", *argv]
             timeout = int(UTILITY_META[utility_id]["timeout_sec"])
-            run = _run_argv(argv, timeout, cwd=work)
+            run_env = {
+                "FBL_INCIDENT_OUTPUT": str(work),
+                "FBL_INCIDENT_ID": incident_id or "",
+                "FBL_EXECUTION_ID": execution_id,
+            }
+            run = _run_argv(argv, timeout, cwd=work, extra_env=run_env)
             stdout = run.get("stdout") or ""
             stderr = run.get("stderr") or ""
             if (
@@ -807,7 +859,7 @@ def execute_utility(
                     companion_argv = [str(companion)]
                     if not os.access(companion, os.X_OK):
                         companion_argv = ["bash", str(companion)]
-                    second = _run_argv(companion_argv, timeout, cwd=work)
+                    second = _run_argv(companion_argv, timeout, cwd=work, extra_env=run_env)
                     stdout += "\n--- analyze_stall.sh ---\n" + (second.get("stdout") or "")
                     stderr += "\n" + (second.get("stderr") or "")
                     if second.get("timeout"):
@@ -843,10 +895,14 @@ def execute_utility(
                 bool(result.get("missing")),
             )
             record.update({"error": reason, "recommended_action": action, "summary": "Analysis Failed"})
-            parsed_pack = _interpret(utility_id, combined, result.get("extra_files") or [], result.get("html_path"))
+            parsed_pack = _interpret(
+                utility_id, combined, result.get("extra_files") or [], result.get("html_path"), work
+            )
         else:
             status = "COMPLETED"
-            parsed_pack = _interpret(utility_id, combined, result.get("extra_files") or [], result.get("html_path"))
+            parsed_pack = _interpret(
+                utility_id, combined, result.get("extra_files") or [], result.get("html_path"), work
+            )
             record["summary"] = parsed_pack["summary"]
 
         ended = time.time()
@@ -967,7 +1023,7 @@ def register_incident_analysis_routes(
                 "utilities": items,
                 "demo_mode": _demo_forced(),
                 "scripts_dir": str(_scripts_dir()),
-                "output_root": str(_OUTPUT_ROOT),
+                "output_root": str(_OUTPUT_ROOT / "fbl_incidents"),
             }
         )
 
@@ -1020,6 +1076,8 @@ def register_incident_analysis_routes(
     @app.route("/incident-analysis/history", methods=["GET"])
     def incident_analysis_history():
         incident_id = (request.args.get("incident_id") or request.args.get("fault_id") or "").strip() or None
+        if not incident_id:
+            return jsonify({"history": [], "incident_id": None})
         rows = []
         if _telemetry_db is not None:
             try:
@@ -1028,12 +1086,12 @@ def register_incident_analysis_routes(
                 rows = []
         if not rows:
             with _EXEC_LOCK:
-                rows = list(_IN_MEMORY.values())
-                if incident_id:
-                    rows = [r for r in rows if r.get("incident_id") == incident_id]
+                rows = [r for r in _IN_MEMORY.values() if r.get("incident_id") == incident_id]
         public = []
         for row in rows:
             payload = row.get("payload") if isinstance(row.get("payload"), dict) else row
+            if payload.get("incident_id") != incident_id:
+                continue
             public.append(_public_record(payload))
         return jsonify({"history": public, "incident_id": incident_id})
 

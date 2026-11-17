@@ -18,6 +18,7 @@ import {
 import { StatusBadge } from "../ui/HardwareModule";
 import { PREDICTIVE_DISCLAIMER } from "../../services/predictiveMaintenance";
 import { viz, theme } from "../../utils/theme";
+import { DeviceAgingSection } from "./DeviceAgingSection";
 
 function riskTone(risk) {
   if (risk === "HIGH") return "critical";
@@ -285,6 +286,9 @@ export function PredictiveMaintenanceDetail({
   data,
   loading,
   error,
+  aging = null,
+  agingLoading = false,
+  agingError = null,
   onClose,
   onRefresh,
 }) {
@@ -355,6 +359,13 @@ export function PredictiveMaintenanceDetail({
         {error && (
           <p className="mb-3 text-sm text-[#f87171]">{error}</p>
         )}
+        <div className="mb-4">
+          <DeviceAgingSection
+            aging={aging}
+            loading={agingLoading}
+            error={agingError}
+          />
+        </div>
         {loading && !predictions.length ? (
           <p className="text-sm text-[#64748b]">Loading SQLite history…</p>
         ) : (

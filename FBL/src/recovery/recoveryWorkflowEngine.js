@@ -2,7 +2,7 @@
  * Recovery Workflow Engine — analyze → approve → POST /recovery/execute → verify.
  */
 
-import { fetchLinuxTelemetry } from "../services/linuxMetricsService";
+import { fetchLinuxTelemetry, LINUX_SERVER } from "../services/linuxMetricsService";
 import { buildThresholdFaults } from "../services/linkHealthService";
 import { readMetricValue, snapshotMetrics } from "./recoveryEvidence";
 import { buildRecoveryAnalysis } from "./recoveryRecommendationEngine";
@@ -118,12 +118,26 @@ export async function analyzeRecovery(fault) {
     };
   }
 
+  let samples = [];
+  try {
+    const hist = await fetch(`${LINUX_SERVER}/db/telemetry_history?range=15m&limit=180`, {
+      headers: { Accept: "application/json" },
+    });
+    if (hist.ok) {
+      const data = await hist.json();
+      samples = Array.isArray(data.samples) ? data.samples : [];
+    }
+  } catch {
+    samples = [];
+  }
+
   const analysis = buildRecoveryAnalysis(
     fault,
     inventory || {},
     metrics || {},
     linkHealth || {},
-    capabilities
+    capabilities,
+    samples
   );
   const timeline = [
     createTimelineEvent("fault_detected", `${fault.component} fault under analysis`),
@@ -248,13 +262,18 @@ export async function executeApprovedRecovery(fault, recommendation, confirmatio
         .join("\n") || null
     );
 
-    const processVerified =
-      commandResult.verified === true ||
-      (commandResult.verified == null && commandResult.success === true);
-    const actionOk =
-      Boolean(commandResult.success) &&
-      processVerified &&
-      commandResult.verified !== false;
+    const isTerminate = /kill|terminate/.test(String(recommendation.backendAction || recommendation.actionId || ""));
+    const afterState = commandResult.processStateAfter;
+    const stillLive = afterState != null && afterState !== "Z";
+    const processVerified = isTerminate
+      ? commandResult.verified === true ||
+        (commandResult.verified === false && !stillLive) ||
+        (commandResult.verified == null && commandResult.success === true)
+      : commandResult.verified === true ||
+        (commandResult.verified == null && commandResult.success === true);
+    const actionOk = isTerminate
+      ? processVerified
+      : Boolean(commandResult.success) && processVerified && commandResult.verified !== false;
 
     if (!actionOk) {
       throw new Error(

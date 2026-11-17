@@ -2,7 +2,8 @@
 # FBL Health_Assess.sh — writes TXT + HTML under /tmp/telecom_health_<date>_<time>/
 set -uo pipefail
 STAMP="$(date +%Y%m%d_%H%M%S)"
-DIR="/tmp/telecom_health_${STAMP}"
+OUT_ROOT="${FBL_INCIDENT_OUTPUT:-/tmp}"
+DIR="${OUT_ROOT}/telecom_health_${STAMP}"
 mkdir -p "${DIR}"
 TXT="${DIR}/health_report.txt"
 HTML="${DIR}/health_report.html"

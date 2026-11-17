@@ -17,9 +17,10 @@ import {
   isCpuThermalThrottlingNonFaultText,
 } from "./linkHealthService";
 import { enrichMetricsGpu } from "./gpuMetricsSupplement";
+import { attachIncidentIdentity } from "./incidentIdentity";
 
 const LINUX_SERVER =
-  import.meta.env.VITE_LINUX_SERVER || "http://10.17.28.162:5000";
+  import.meta.env.VITE_LINUX_SERVER || "http://10.16.210.34:5000";
 
 const REFRESH_MS = 5000;
 
@@ -315,7 +316,7 @@ export function buildTelemetrySnapshot(inventory, metrics, linkHealth) {
   syncCpuThrottlePoll(linkHealth);
   const health = buildHealthRows(inventory, metrics, linkHealth);
   const anomalyCategories = buildAnomalyCategories(linkHealth, inventory, metrics);
-  const faults = buildFaultLog(linkHealth, inventory, metrics);
+  const faults = attachIncidentIdentity(buildFaultLog(linkHealth, inventory, metrics));
 
   return {
     health,

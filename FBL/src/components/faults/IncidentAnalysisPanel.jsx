@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { incidentAnalysisApi } from "../../services/incidentAnalysisApi";
 import { StatusBadge } from "../ui/HardwareModule";
 import { IncidentDiagnosticCli } from "./IncidentDiagnosticCli";
+import { StressSourcePanel } from "./StressSourcePanel";
 
 const SURFACE = {
   panel: "rgba(12, 18, 28, 0.92)",
@@ -29,7 +30,7 @@ function formatWhen(value) {
 }
 
 function UtilityCard({ meta, result, busy, onRun, compact }) {
-  const status = result?.status || (meta?.script_configured ? "Ready" : "Ready");
+  const status = result?.status || "Not Run Yet";
   const parsed = result?.parsed || {};
   const isRca = meta?.id === "rca";
   const isPid = meta?.id === "pid500";
@@ -61,7 +62,7 @@ function UtilityCard({ meta, result, busy, onRun, compact }) {
         {status === "RUNNING" || status === "QUEUED" ? "Running..." : "Run Analysis"}
       </button>
 
-      {result ? (
+          {result ? (
         <div className="mt-3 space-y-2 border-t pt-2" style={{ borderColor: "rgba(34,211,238,0.08)" }}>
           {result.demo ? (
             <div className="rounded-md border border-[rgba(245,158,11,0.35)] bg-[rgba(245,158,11,0.08)] px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#fbbf24]">
@@ -114,6 +115,9 @@ function UtilityCard({ meta, result, busy, onRun, compact }) {
           {isRca && parsed.insufficient ? (
             <p className="text-xs text-[#94a3b8]">Insufficient evidence to determine primary root cause.</p>
           ) : null}
+          {isRca && parsed.stress_source_analysis ? (
+            <StressSourcePanel stress={parsed.stress_source_analysis} />
+          ) : null}
 
           {isPid && (parsed.processes || []).length > 0 ? (
             <ul className="space-y-1.5 text-xs text-[#e2e8f0]">
@@ -159,7 +163,7 @@ function UtilityCard({ meta, result, busy, onRun, compact }) {
           </div>
         </div>
       ) : (
-        <p className="mt-3 text-[11px] text-[#64748b]">Latest result: none yet for this incident.</p>
+        <p className="mt-3 text-[11px] text-[#64748b]">Not Run Yet</p>
       )}
     </article>
   );
@@ -185,11 +189,14 @@ export function IncidentAnalysisPanel({ incidentId, compact = false }) {
   }, []);
 
   const loadHistory = useCallback(async () => {
+    setResults({});
+    setStory(null);
     if (!incidentId) return;
     const res = await incidentAnalysisApi.history(incidentId);
     if (!res.ok) return;
     const next = {};
     for (const row of res.data.history || []) {
+      if (row.incident_id && row.incident_id !== incidentId) continue;
       const uid = row.utility_id;
       if (!uid) continue;
       if (!next[uid] || String(row.started_at || "") > String(next[uid].started_at || "")) {
@@ -198,7 +205,9 @@ export function IncidentAnalysisPanel({ incidentId, compact = false }) {
     }
     setResults(next);
     const sum = await incidentAnalysisApi.summary(incidentId);
-    if (sum.ok) setStory(sum.data);
+    if (sum.ok && sum.data?.incident_id === incidentId && (sum.data.evidence || []).length > 0) {
+      setStory(sum.data);
+    }
   }, [incidentId]);
 
   useEffect(() => {
@@ -213,6 +222,7 @@ export function IncidentAnalysisPanel({ incidentId, compact = false }) {
       for (const row of running) {
         const res = await incidentAnalysisApi.status(row.execution_id);
         if (res.ok && res.data?.execution_id) {
+          if (res.data.incident_id && res.data.incident_id !== incidentId) continue;
           setResults((prev) => ({ ...prev, [res.data.utility_id]: res.data }));
         }
       }
@@ -225,6 +235,10 @@ export function IncidentAnalysisPanel({ incidentId, compact = false }) {
   }, [results, incidentId]);
 
   const onRun = async (utilityId) => {
+    if (!incidentId) {
+      setError("Open Incident Analysis from an Active Fault so the run is bound to that incident.");
+      return;
+    }
     setBusyId(utilityId);
     const res = await incidentAnalysisApi.run(utilityId, { incident_id: incidentId, fault_id: incidentId });
     setBusyId(null);

@@ -49,9 +49,8 @@ function topNicProcess(list) {
   };
 }
 
-function topProcess(list) {
-  if (!Array.isArray(list) || list.length === 0) return null;
-  const p = list[0];
+function mapProcessRow(p) {
+  if (!p || typeof p !== "object") return null;
   return {
     pid: p.pid ?? p.PID ?? null,
     name: p.process ?? p.name ?? p.command ?? null,
@@ -60,6 +59,27 @@ function topProcess(list) {
     gpuCompute: p.gpu_compute_percent ?? p["GPU%"] ?? null,
     gpuMemory: p.gpu_memory_percent ?? null,
   };
+}
+
+function topProcess(list) {
+  if (!Array.isArray(list) || list.length === 0) return null;
+  return mapProcessRow(list[0]);
+}
+
+/**
+ * Highest per-process GPU compute (nvidia-smi SM%), not list order / VRAM / CPU.
+ * Matches Recovery Actions ranking by gpu_compute_percent.
+ * @param {object[]} list
+ * @returns {object|null}
+ */
+export function selectTopGpuComputeProcess(list) {
+  if (!Array.isArray(list) || list.length === 0) return null;
+  const ranked = list
+    .map((p) => mapProcessRow(p))
+    .filter((p) => p && p.gpuCompute != null && Number.isFinite(Number(p.gpuCompute)));
+  if (!ranked.length) return null;
+  ranked.sort((a, b) => Number(b.gpuCompute) - Number(a.gpuCompute));
+  return ranked[0];
 }
 
 /**
@@ -71,7 +91,7 @@ export function getTopProcessForFault(fault, metrics) {
   const id = fault?.id || "";
   const component = fault?.component || "";
   if (component === "GPU" || id.includes("gpu")) {
-    return topProcess(metrics?.top_processes?.gpu);
+    return selectTopGpuComputeProcess(metrics?.top_processes?.gpu);
   }
   if (
     /threshold-io-(busy|queue|latency|throughput)-/.test(id) ||
@@ -165,7 +185,8 @@ export function collectEvidence(fault, inventory, metrics, linkHealth) {
   const sys = metrics?.system || {};
   const nics = metrics?.nic || [];
   const topCpu = topProcess(metrics?.top_processes?.cpu);
-  const topGpu = topProcess(metrics?.top_processes?.gpu);
+  const topGpu = selectTopGpuComputeProcess(metrics?.top_processes?.gpu);
+  const gpuProcessList = metrics?.top_processes?.gpu;
 
   if (fault.metricName) {
     items.push({ label: fault.metricName, value: fault.currentValue || null });
@@ -225,11 +246,17 @@ export function collectEvidence(fault, inventory, metrics, linkHealth) {
     if (gpuLh?.health?.link_status) {
       items.push({ label: "Link Health Status", value: gpuLh.health.link_status });
     }
-    if (topGpu?.pid) {
-      const parts = [`PID ${topGpu.pid}`, topGpu.name || "unknown"];
+    if (topGpu?.pid != null || topGpu?.name) {
+      const parts = [];
+      if (topGpu.pid != null) parts.push(`PID ${topGpu.pid}`);
+      parts.push(topGpu.name || "unknown");
       if (topGpu.gpuCompute != null) parts.push(`${topGpu.gpuCompute}% compute`);
-      if (topGpu.gpuMemory != null) parts.push(`${topGpu.gpuMemory}% VRAM`);
       items.push({ label: "Top GPU Process", value: parts.join(" · ") });
+    } else if (Array.isArray(gpuProcessList) && gpuProcessList.length > 0) {
+      items.push({
+        label: "Top GPU Process",
+        value: "Per-process GPU attribution is insufficient to identify a dominant process.",
+      });
     }
     raw.gpu = gpu;
   }

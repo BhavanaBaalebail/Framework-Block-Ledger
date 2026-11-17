@@ -5,19 +5,19 @@
 @tailwind utilities;
 
 :root {
-  --hw-void: #040608;
-  --hw-graphite: #0a0e14;
-  --hw-panel: rgba(12, 18, 28, 0.72);
-  --hw-cyan: #22d3ee;
+  --hw-void: #071426;
+  --hw-graphite: #0a1b31;
+  --hw-panel: rgba(16, 41, 68, 0.82);
+  --hw-cyan: #00d9ff;
   --hw-cyan-dim: #0891b2;
-  --hw-blue: #38bdf8;
+  --hw-blue: #22e3ff;
   --hw-healthy: #10b981;
   --hw-warning: #f59e0b;
   --hw-critical: #ef4444;
-  --hw-text: #f1f5f9;
-  --hw-text-muted: #94a3b8;
-  --hw-border: rgba(34, 211, 238, 0.18);
-  --hw-glass: rgba(14, 22, 34, 0.55);
+  --hw-text: #eaf6ff;
+  --hw-text-muted: #9bb3c7;
+  --hw-border: rgba(29, 66, 96, 0.78);
+  --hw-glass: rgba(13, 34, 61, 0.72);
   --font-sans: "IBM Plex Sans", "Inter", system-ui, sans-serif;
   --font-display: "Inter", "IBM Plex Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
@@ -44,7 +44,7 @@
 
 body {
   font-family: var(--font-sans);
-  background: var(--hw-void);
+  background: linear-gradient(145deg, #071426 0%, #0a1b31 52%, #0d223d 100%);
   color: var(--hw-text);
   -webkit-font-smoothing: antialiased;
 }
@@ -137,12 +137,12 @@ body {
   border-radius: 12px;
   background: linear-gradient(
     145deg,
-    rgba(14, 22, 34, 0.75) 0%,
-    rgba(10, 14, 20, 0.85) 100%
+    rgba(16, 41, 68, 0.86) 0%,
+    rgba(13, 34, 61, 0.92) 100%
   );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(34, 211, 238, 0.14);
+  border: 1px solid rgba(29, 66, 96, 0.82);
   box-shadow:
     0 0 0 1px rgba(0, 0, 0, 0.4) inset,
     0 4px 24px rgba(0, 0, 0, 0.35),
@@ -382,7 +382,7 @@ body {
   text-transform: uppercase;
   color: var(--hw-text-muted);
   border-bottom: 1px solid rgba(34, 211, 238, 0.1);
-  background: rgba(10, 14, 20, 0.5);
+  background: rgba(10, 27, 49, 0.72);
 }
 
 .hw-table td {
@@ -404,13 +404,13 @@ body {
   border-radius: 8px;
   border: 1px solid rgba(34, 211, 238, 0.1);
   overflow: hidden;
-  background: rgba(8, 12, 18, 0.5);
+  background: rgba(13, 34, 61, 0.72);
 }
 
 .hw-table-wrap-scroll {
   border-radius: 8px;
   border: 1px solid rgba(34, 211, 238, 0.1);
-  background: rgba(8, 12, 18, 0.5);
+  background: rgba(13, 34, 61, 0.72);
   overflow-x: auto;
   overflow-y: visible;
   -webkit-overflow-scrolling: touch;
@@ -426,13 +426,13 @@ body {
   position: sticky;
   right: 0;
   z-index: 2;
-  background: rgba(8, 12, 18, 0.98);
+  background: rgba(10, 27, 49, 0.98);
   box-shadow: -8px 0 12px rgba(0, 0, 0, 0.35);
   min-width: 11rem;
 }
 
 .hw-table-sticky-actions thead th:last-child {
-  background: rgba(12, 18, 28, 0.98);
+  background: rgba(16, 41, 68, 0.98);
 }
 
 /* ── Sidebar rows ── */

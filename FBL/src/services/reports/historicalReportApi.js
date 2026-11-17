@@ -13,6 +13,7 @@ export const REPORT_INTERVALS = {
   "24h": { label: "Last 24 Hours", ms: 24 * 60 * 60 * 1000, range: "24h" },
   "7d": { label: "Last 7 Days", ms: 7 * 24 * 60 * 60 * 1000, range: "7d" },
   "30d": { label: "Last 30 Days", ms: 30 * 24 * 60 * 60 * 1000, range: "30d" },
+  "6mo": { label: "Last 6 Months", ms: 180 * 24 * 60 * 60 * 1000, range: "6mo" },
   custom: { label: "Custom Time Range", ms: null, range: null },
 };
 

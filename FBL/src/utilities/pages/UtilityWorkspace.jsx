@@ -1062,6 +1062,7 @@ function DailyReportPanel({ onOpenReports }) {
               <option value="24h">Last 24 Hours</option>
               <option value="7d">Last 7 Days</option>
               <option value="30d">Last 30 Days</option>
+              <option value="6mo">Last 6 Months</option>
             </SelectInput>
           </Field>
           <Field label="Format">

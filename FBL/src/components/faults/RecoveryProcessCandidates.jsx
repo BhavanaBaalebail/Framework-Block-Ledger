@@ -29,6 +29,26 @@ const PANEL = {
   border: "rgba(34, 211, 238, 0.15)",
 };
 
+function processGoneText(text) {
+  return /no such process|does not exist|already gone|no longer exists|confirmed terminated/i.test(
+    String(text || "")
+  );
+}
+
+/** Termination command outcome only — not GPU/CPU health recovery. */
+function terminationSucceeded(result) {
+  if (!result) return false;
+  const after = result.processStateAfter;
+  const stillLive = after != null && after !== "Z";
+  if (result.verified === true) return true;
+  if (result.verified === false && stillLive) return false;
+  if (result.verified === false && !stillLive) return true;
+  if (processGoneText(`${result.verification || ""} ${result.message || ""} ${result.stderr || ""}`)) {
+    return true;
+  }
+  return result.success === true && result.verified !== false;
+}
+
 function buildPendingRecommendation(actionKey, candidate, domain) {
   const action = getActionByBackendKey(actionKey);
   const isKill = actionKey.includes("kill") || actionKey.includes("terminate");
@@ -39,7 +59,7 @@ function buildPendingRecommendation(actionKey, candidate, domain) {
     label =
       domain === "disk" || domain === "io" || domain === "gpu" || domain === "nic"
         ? "Terminate Process"
-        : "Kill Process";
+        : "Terminate Process";
 
   return {
     actionId: action?.id || actionKey,
@@ -204,25 +224,18 @@ export function RecoveryProcessCandidates({
         },
       });
 
-      let processVerified =
-        result.verified === true ||
-        (result.verified == null && result.success === true);
-      let actionOk = Boolean(result.success) && processVerified && result.verified !== false;
-      let detail =
+      const processVerified = isKill
+        ? terminationSucceeded(result)
+        : result.verified === true || (result.verified == null && result.success === true);
+      let actionOk = isKill
+        ? processVerified
+        : Boolean(result.success) && processVerified && result.verified !== false;
+      const detail =
         result.verification ||
         result.message ||
         (actionOk ? "Process action completed on host." : "Process action failed on host.");
 
-      const refreshed = await refresh();
-      if (
-        isKill &&
-        actionOk &&
-        refreshed?.candidates?.some((c) => c.pid === selectedPid)
-      ) {
-        actionOk = false;
-        detail = `Process ${selectedPid} is still running on the host after kill.`;
-        processVerified = false;
-      }
+      await refresh();
 
       setActionStatus(
         actionOk ? RECOVERY_STATUS.VERIFYING : RECOVERY_STATUS.ACTION_FAILED
@@ -268,7 +281,7 @@ export function RecoveryProcessCandidates({
         commandOutput: result,
         processStateBefore: result.processStateBefore ?? null,
         processStateAfter: result.processStateAfter ?? null,
-        processVerified: result.verified ?? processVerified,
+        processVerified,
         verificationOutcome: actionOk
           ? "Process terminated (or action completed). Verifying component health against live telemetry."
           : detail,
@@ -287,8 +300,60 @@ export function RecoveryProcessCandidates({
         navigateToFaultDetection: Boolean(isKill && actionOk),
       });
     } catch (err) {
-      setActionStatus(RECOVERY_STATUS.ACTION_FAILED);
-      setActionMessage(err.message || "Recovery request failed.");
+      const msg = err.message || "Recovery request failed.";
+      if (
+        isKill &&
+        /does not exist|no such process|already gone/i.test(msg)
+      ) {
+        setActionStatus(RECOVERY_STATUS.VERIFYING);
+        setActionMessage(
+          `Process ${selectedPid} is already gone. Waiting for monitoring to confirm component health.`
+        );
+        recordRecoveryExecution({
+          faultId: fault.id,
+          component: fault.component,
+          metricName: fault.metricName,
+          pid: selectedPid,
+          action: recommendation.backendAction,
+          actionStatus: RECOVERY_STATUS.ACTION_SUCCESS,
+          recoveryStatus: RECOVERY_STATUS.VERIFYING,
+          result: "pending_verification",
+          selectedAction: {
+            actionId: recommendation.actionId,
+            label: recommendation.label,
+            level: recommendation.level,
+          },
+          params: recommendation.params,
+          faultSnapshot: {
+            id: fault.id,
+            component: fault.component,
+            severity: fault.severity,
+            metricName: fault.metricName,
+            currentValue: fault.currentValue,
+            thresholdCrossed: fault.thresholdCrossed,
+            faultDescription: fault.faultDescription,
+            detected: fault.detected,
+          },
+          confirmationGiven: true,
+          commandExecuted: recommendation.backendAction,
+          processVerified: true,
+          verificationOutcome:
+            "Process no longer exists. Verifying component health against live telemetry.",
+          reason: "VERIFYING — component health not yet confirmed.",
+          timestamp: new Date().toISOString(),
+        });
+        onActionComplete?.({
+          success: true,
+          actionSuccess: true,
+          recovered: false,
+          verified: true,
+          message: msg,
+          navigateToFaultDetection: true,
+        });
+      } else {
+        setActionStatus(RECOVERY_STATUS.ACTION_FAILED);
+        setActionMessage(msg);
+      }
     } finally {
       setExecutingPid(null);
     }
@@ -318,7 +383,7 @@ export function RecoveryProcessCandidates({
   const terminateLabel =
     domain === "disk" || domain === "io" || domain === "gpu" || domain === "nic"
       ? "Terminate"
-      : "Kill";
+      : "Terminate";
 
   return (
     <>

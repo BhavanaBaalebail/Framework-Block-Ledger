@@ -86,7 +86,42 @@ class ApiTests(unittest.TestCase):
             self.assertIn(payload["status"], ("COMPLETED", "FAILED", "TIMEOUT"))
             self.assertEqual(payload["incident_id"], "fault-test-1")
 
-    def test_html_report_path_rejected_if_unsafe(self):
+    def test_history_is_incident_scoped(self):
+        with mock.patch.object(ia, "_telemetry_db", None):
+            cpu = ia.execute_utility(
+                "rca",
+                incident_id="threshold-cpu-usage::cpu1",
+                operator="pytest",
+                wait=True,
+                force_demo=True,
+            )
+            gpu_res = self.client.get(
+                "/incident-analysis/history?incident_id=threshold-gpu-utilization::gpu1"
+            )
+            self.assertEqual(gpu_res.status_code, 200)
+            history = gpu_res.get_json()["history"]
+            self.assertEqual(history, [])
+            cpu_res = self.client.get(
+                f"/incident-analysis/history?incident_id={cpu['incident_id']}"
+            )
+            self.assertEqual(len(cpu_res.get_json()["history"]), 1)
+            self.assertEqual(cpu_res.get_json()["history"][0]["incident_id"], cpu["incident_id"])
+
+    def test_history_without_incident_id_is_empty(self):
+        res = self.client.get("/incident-analysis/history")
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.get_json()["history"], [])
+
+    def test_html_report_stays_in_execution_dir(self):
+        work = Path("/tmp/fbl_incidents/gpu-inc/exec-gpu")
+        other = Path("/tmp/fbl_incidents/cpu-inc/exec-cpu")
+        work.mkdir(parents=True, exist_ok=True)
+        other.mkdir(parents=True, exist_ok=True)
+        (other / "health_report.html").write_text("<html>CPU</html>", encoding="utf-8")
+        gpu_html = work / "health_report.html"
+        gpu_html.write_text("<html>GPU</html>", encoding="utf-8")
+        found = ia.detect_html_report([work], [])
+        self.assertEqual(Path(found).resolve(), gpu_html.resolve())
         record = {
             "execution_id": "incident-analysis-test-html",
             "incident_id": "x",

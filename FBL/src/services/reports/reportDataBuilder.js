@@ -283,7 +283,7 @@ function buildCoverageSection(api, intervalKey, customRange) {
     faultEventCount: cov.faultEventCount ?? api.fault_count ?? 0,
     recoveryEventCount: cov.recoveryEventCount ?? api.recovery_count ?? 0,
     digitalTwinCount: cov.digitalTwinCount ?? api.digital_twin_count ?? 0,
-    retentionDays: cov.retentionDays ?? 30,
+    retentionDays: cov.retentionDays ?? 180,
     incomplete: cov.status === "PARTIAL",
     empty: cov.status === "EMPTY" || !(api.telemetry?.length),
   };

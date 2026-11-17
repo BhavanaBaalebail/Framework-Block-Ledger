@@ -5,35 +5,35 @@
 
 export const theme = {
   /* Core surfaces */
-  void: "#040608",
-  graphite: "#0a0e14",
-  graphiteMid: "#0f1419",
-  graphiteLight: "#161c24",
-  panel: "rgba(12, 18, 28, 0.72)",
-  panelSolid: "#0c121c",
-  glass: "rgba(14, 22, 34, 0.55)",
-  glassBorder: "rgba(56, 189, 248, 0.18)",
+  void: "#071426",
+  graphite: "#0a1b31",
+  graphiteMid: "#0d223d",
+  graphiteLight: "#102944",
+  panel: "rgba(16, 41, 68, 0.82)",
+  panelSolid: "#102944",
+  glass: "rgba(13, 34, 61, 0.72)",
+  glassBorder: "rgba(29, 66, 96, 0.78)",
   glassHighlight: "rgba(255, 255, 255, 0.04)",
 
   /* Accents */
-  cyan: "#22d3ee",
+  cyan: "#00d9ff",
   cyanDim: "#0891b2",
   cyanGlow: "rgba(34, 211, 238, 0.35)",
-  blue: "#38bdf8",
-  blueDeep: "#0ea5e9",
-  electricBlue: "#38bdf8",
+  blue: "#22e3ff",
+  blueDeep: "#0891b2",
+  electricBlue: "#22e3ff",
   icyBlue: "#7dd3fc",
   trace: "rgba(34, 211, 238, 0.12)",
 
   /* Legacy aliases (used by services/charts) */
   snow: "#e2e8f0",
   navy: "#0c121c",
-  shellNavy: "#0a0e14",
-  shellMid: "#0a0e14",
-  shellDeep: "#0f1419",
-  shellSlate: "#161c24",
-  shellBorder: "rgba(34, 211, 238, 0.22)",
-  cyanGlowLegacy: "#22d3ee",
+  shellNavy: "#0a1b31",
+  shellMid: "#0a1b31",
+  shellDeep: "#0d223d",
+  shellSlate: "#102944",
+  shellBorder: "rgba(29, 66, 96, 0.78)",
+  cyanGlowLegacy: "#00d9ff",
 
   /* Status */
   healthy: "#10b981",
@@ -45,16 +45,16 @@ export const theme = {
   unknown: "#64748b",
 
   /* Text */
-  textPrimary: "#f1f5f9",
-  textSecondary: "#94a3b8",
+  textPrimary: "#eaf6ff",
+  textSecondary: "#9bb3c7",
   textMuted: "#64748b",
-  textAccent: "#38bdf8",
+  textAccent: "#22e3ff",
 
   /* Gradients */
   headerGradient:
-    "linear-gradient(180deg, rgba(10,14,20,0.98) 0%, rgba(12,18,28,0.95) 100%)",
+    "linear-gradient(180deg, rgba(7,20,38,0.98) 0%, rgba(16,41,68,0.95) 100%)",
   sidebarGradient:
-    "linear-gradient(195deg, rgba(10,14,20,0.95) 0%, rgba(15,20,25,0.92) 100%)",
+    "linear-gradient(195deg, rgba(10,27,49,0.96) 0%, rgba(13,34,61,0.94) 100%)",
   mainGradient: "transparent",
   metallicBorder:
     "linear-gradient(135deg, rgba(34,211,238,0.35) 0%, rgba(100,116,139,0.15) 40%, rgba(34,211,238,0.25) 100%)",

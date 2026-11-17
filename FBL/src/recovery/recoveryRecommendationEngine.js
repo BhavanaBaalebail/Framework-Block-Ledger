@@ -7,6 +7,7 @@ import { getRecommendationCatalogForFault } from "./recoveryRecommendationCatalo
 import { isActionSupported } from "./recoveryApiService";
 import { collectEvidence, getRecoveryTarget } from "./recoveryEvidence";
 import { generateRootCauseAnalysis } from "./recoveryRca.js";
+import { analyzeStressSource } from "./stressSourceAnalysis";
 import { computeRecoveryConfidence } from "./recoveryConfidence.js";
 import { isDiskHardwareFault, isDiskWorkloadFault, mountForFault } from "./diskRecoveryHelpers";
 
@@ -317,10 +318,21 @@ export function generateRecommendations(fault, inventory, metrics, linkHealth, c
  * @param {object} linkHealth
  * @param {{ available: boolean, actions: object[] }} capabilities
  */
-export function buildRecoveryAnalysis(fault, inventory, metrics, linkHealth, capabilities) {
+export function buildRecoveryAnalysis(fault, inventory, metrics, linkHealth, capabilities, samples = []) {
   const catalog = getRecommendationCatalogForFault(fault);
   const evidence = collectEvidence(fault, inventory, metrics, linkHealth);
   const rca = generateRootCauseAnalysis(fault, evidence, metrics, linkHealth);
+  const stressSource = analyzeStressSource({ metrics, samples, fault });
+  if (stressSource?.explanation) {
+    const idx = rca.findIndex((line) =>
+      /utilization|usage|stress|load detected/i.test(line)
+    );
+    if (idx >= 0) {
+      rca[idx] = `${rca[idx]} ${stressSource.explanation}`;
+    } else if (!rca.includes(stressSource.explanation)) {
+      rca.push(stressSource.explanation);
+    }
+  }
   const target = getRecoveryTarget(fault, metrics, inventory, linkHealth);
   const recommendations = generateRecommendations(
     fault,
@@ -335,6 +347,7 @@ export function buildRecoveryAnalysis(fault, inventory, metrics, linkHealth, cap
     catalog,
     evidence,
     rca,
+    stressSource,
     target,
     recommendations,
     confidence,

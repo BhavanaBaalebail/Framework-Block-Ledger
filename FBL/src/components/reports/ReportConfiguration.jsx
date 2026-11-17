@@ -12,6 +12,7 @@ const REPORT_TYPES = [
   { key: "24h", label: "Last 24 Hours" },
   { key: "7d", label: "Last 7 Days" },
   { key: "30d", label: "Last 30 Days" },
+  { key: "6mo", label: "Last 6 Months" },
   { key: "custom", label: "Custom Time Range" },
 ];
 

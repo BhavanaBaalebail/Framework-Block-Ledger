@@ -20,13 +20,15 @@ import { faultShowsProcessCandidates } from "../../recovery/recoveryProcessDomai
 import { StatusBadge } from "../ui/HardwareModule";
 import { RecoveryConsole } from "./RecoveryConsole";
 import { IncidentAnalysisPanel } from "./IncidentAnalysisPanel";
+import { StressSourcePanel } from "./StressSourcePanel";
+import { getIncidentId } from "../../services/incidentIdentity";
 import { theme } from "../../utils/theme";
 
 const SURFACE = {
   bg: "rgba(10, 14, 22, 0.98)",
-  panel: "rgba(12, 18, 28, 0.92)",
+  panel: "rgba(16, 41, 68, 0.94)",
   border: "rgba(34, 211, 238, 0.14)",
-  inner: "rgba(8, 12, 18, 0.85)",
+  inner: "rgba(13, 34, 61, 0.88)",
 };
 
 const PRIORITY_METRIC_LABELS = new Set([
@@ -421,6 +423,7 @@ export function FaultModal({
   });
 
   const faultId = faultForView?.id || faultForView?.faultId || null;
+  const incidentId = getIncidentId(faultForView) || faultId;
 
   useEffect(() => {
     const html = document.documentElement;
@@ -677,6 +680,11 @@ export function FaultModal({
                       </li>
                     ))}
                   </ul>
+                  {analysis?.stressSource ? (
+                    <div className="mt-3">
+                      <StressSourcePanel stress={analysis.stressSource} />
+                    </div>
+                  ) : null}
                 </PanelCard>
               ) : analysisLoading ? (
                 <PanelCard title="Root Cause">
@@ -711,8 +719,8 @@ export function FaultModal({
           </AccordionSection>
 
           <AccordionSection id="incident-analysis" title="Incident Analysis Utilities">
-            {hasMeaningful(faultId) ? (
-              <IncidentAnalysisPanel incidentId={String(faultId)} compact />
+            {hasMeaningful(incidentId) ? (
+              <IncidentAnalysisPanel key={String(incidentId)} incidentId={String(incidentId)} compact />
             ) : (
               <p className="text-sm text-[#94a3b8]">No incident analysis has been run yet.</p>
             )}

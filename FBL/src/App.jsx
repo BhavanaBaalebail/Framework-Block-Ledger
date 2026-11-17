@@ -33,6 +33,100 @@ import { useTopology } from "./hooks/useTopology";
 import { useFaults } from "./hooks/useFaults";
 
 const tabs = ["Dashboard", "Connectivity", "Fault Detection", "Utilities", "Reports"];
+const USER_TABS = ["Dashboard", "Connectivity", "Reports"];
+const ROLE_STORAGE_KEY = "fbl-role";
+
+function LoginScreen({ onLogin }) {
+  const [showLeaderLogin, setShowLeaderLogin] = useState(false);
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleLeaderLogin = (event) => {
+    event.preventDefault();
+    if (password !== "adminacess") {
+      setError("Invalid Team Leader password.");
+      return;
+    }
+    onLogin("team-leader");
+  };
+
+  return (
+    <div
+      className="relative flex min-h-screen items-center justify-center overflow-hidden p-6"
+      style={{ backgroundColor: theme.void, fontFamily: theme.fonts?.sans || "IBM Plex Sans, sans-serif" }}
+    >
+      <PcbBackground />
+      <section
+        className="relative z-10 w-full max-w-md rounded-xl border p-8 shadow-2xl"
+        style={{ background: theme.headerGradient, borderColor: "rgba(34, 211, 238, 0.22)" }}
+      >
+        <div className="mb-8 text-center">
+          <div className="mb-4 flex justify-center">
+            <HardwareIcon name="motherboard" size={34} />
+          </div>
+          <h1 className="font-display text-2xl font-bold tracking-[0.08em] text-[#f1f5f9]">
+            FBL Login
+          </h1>
+          <p className="mt-2 text-sm text-[#94a3b8]">AI Hardware Monitoring Platform</p>
+        </div>
+
+        {!showLeaderLogin ? (
+          <div className="space-y-3">
+            <button
+              type="button"
+              onClick={() => onLogin("user")}
+              className="hw-nav-tab hw-nav-tab-active w-full justify-center py-3"
+            >
+              Continue as User
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowLeaderLogin(true)}
+              className="hw-nav-tab w-full justify-center py-3"
+            >
+              Team Leader
+            </button>
+          </div>
+        ) : (
+          <form className="space-y-4" onSubmit={handleLeaderLogin}>
+            <label className="block text-sm text-[#cbd5e1]" htmlFor="team-leader-password">
+              Team Leader Password
+              <input
+                id="team-leader-password"
+                type="password"
+                value={password}
+                onChange={(event) => {
+                  setPassword(event.target.value);
+                  setError("");
+                }}
+                autoFocus
+                className="mt-2 w-full rounded-lg border bg-[#071426] px-3 py-2.5 text-[#f1f5f9] outline-none transition focus:border-cyan-400"
+              />
+            </label>
+            {error && <p className="text-sm text-red-300">{error}</p>}
+            <button
+              type="submit"
+              className="hw-nav-tab hw-nav-tab-active w-full justify-center py-3"
+            >
+              Login
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setShowLeaderLogin(false);
+                setPassword("");
+                setError("");
+              }}
+              className="w-full py-2 text-sm text-[#94a3b8] hover:text-[#f1f5f9]"
+            >
+              Back
+            </button>
+          </form>
+        )}
+      </section>
+    </div>
+  );
+}
 
 function Dashboard({
   metrics,
@@ -46,6 +140,7 @@ function Dashboard({
   linkHealthSummary,
   faults,
   onViewFault,
+  showRecovery,
 }) {
   const updatedLabel = lastUpdated
     ? lastUpdated.toLocaleTimeString()
@@ -98,11 +193,13 @@ function Dashboard({
 
       <BusConnector />
 
-      <DashboardRecoverableFaults
-        faults={faults}
-        connected={connected}
-        onViewFault={onViewFault}
-      />
+      {showRecovery && (
+        <DashboardRecoverableFaults
+          faults={faults}
+          connected={connected}
+          onViewFault={onViewFault}
+        />
+      )}
 
       <section className="grid grid-cols-1 gap-4 xl:grid-cols-4">
         {metrics.map((metric) => (
@@ -204,18 +301,22 @@ function Connectivity({ topology, health, connected }) {
   );
 }
 
-function App() {
+function AuthenticatedApp({ role, onLogout }) {
   const [activeTab, setActiveTab] = useState("Dashboard");
   const [dashboardFaultModal, setDashboardFaultModal] = useState(null);
   const telemetry = useTelemetry();
   const topology = useTopology(telemetry.topologyContext);
   const faults = useFaults(telemetry.faults, { connected: telemetry.connected });
+  const visibleTabs = role === "team-leader" ? tabs : USER_TABS;
+  const navigateToTab = (tab) => {
+    if (visibleTabs.includes(tab)) setActiveTab(tab);
+  };
 
   const handleRecoveryComplete = (outcome) => {
     telemetry.refreshNow();
     if (outcome?.navigateToFaultDetection) {
       setDashboardFaultModal(null);
-      setActiveTab("Fault Detection");
+      navigateToTab("Fault Detection");
     }
   };
 
@@ -233,6 +334,7 @@ function App() {
     linkHealthSummary: telemetry.linkHealthSummary,
     faults: faults.faults,
     onViewFault: (fault) => setDashboardFaultModal(fault),
+    showRecovery: role === "team-leader",
   };
 
   return (
@@ -243,7 +345,13 @@ function App() {
       <PcbBackground />
 
       <div className="relative z-10 flex h-full flex-col">
-        <Header activeTab={activeTab} setActiveTab={setActiveTab} tabs={tabs} />
+        <Header
+          activeTab={activeTab}
+          setActiveTab={navigateToTab}
+          tabs={visibleTabs}
+          role={role}
+          onLogout={onLogout}
+        />
 
         <div className="flex min-h-0 flex-1">
           {activeTab === "Connectivity" && (
@@ -287,7 +395,7 @@ function App() {
               />
             )}
             {activeTab === "Utilities" && (
-              <UtilitiesPage onOpenReports={() => setActiveTab("Reports")} />
+              <UtilitiesPage onOpenReports={() => navigateToTab("Reports")} />
             )}
             {activeTab === "Reports" && (
               <div className="flex min-h-0 flex-1 flex-col overflow-hidden p-4 lg:p-5">
@@ -298,7 +406,7 @@ function App() {
         </div>
       </div>
 
-      <ChatWidget />
+      {role === "team-leader" && <ChatWidget />}
 
       {dashboardFaultRow && activeTab === "Dashboard" && (
         <FaultModal
@@ -313,6 +421,26 @@ function App() {
       )}
     </div>
   );
+}
+
+function App() {
+  const [role, setRole] = useState(() => {
+    const storedRole = window.localStorage.getItem(ROLE_STORAGE_KEY);
+    return storedRole === "user" || storedRole === "team-leader" ? storedRole : null;
+  });
+
+  const handleLogin = (nextRole) => {
+    window.localStorage.setItem(ROLE_STORAGE_KEY, nextRole);
+    setRole(nextRole);
+  };
+
+  const handleLogout = () => {
+    window.localStorage.removeItem(ROLE_STORAGE_KEY);
+    setRole(null);
+  };
+
+  if (!role) return <LoginScreen onLogin={handleLogin} />;
+  return <AuthenticatedApp role={role} onLogout={handleLogout} />;
 }
 
 export default App;

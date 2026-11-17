@@ -54,16 +54,16 @@ export function TopologyCanvas({
         >
           <defs>
             <linearGradient id="peripheralCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#161c24" />
-              <stop offset="100%" stopColor="#0c121c" />
+              <stop offset="0%" stopColor="#102944" />
+              <stop offset="100%" stopColor="#0d223d" />
             </linearGradient>
             <linearGradient id="ifaceCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#1a2332" />
-              <stop offset="100%" stopColor="#0f1419" />
+              <stop offset="0%" stopColor="#132f4c" />
+              <stop offset="100%" stopColor="#0a1b31" />
             </linearGradient>
             <linearGradient id="centerNavyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#0c121c" />
-              <stop offset="100%" stopColor="#161c24" />
+              <stop offset="0%" stopColor="#0d223d" />
+              <stop offset="100%" stopColor="#102944" />
             </linearGradient>
             <filter id="unifiedNodeShadow" x="-18%" y="-18%" width="136%" height="136%">
               <feDropShadow dx="0" dy="2" stdDeviation="4" floodColor="#22d3ee" floodOpacity="0.2" result="glowDrop" />

@@ -64,7 +64,20 @@ export async function executeRecoveryAction(payload) {
   }
 
   if (!res.ok && res.status !== 409) {
-    const err = new Error(body.message || body.error || `Recovery HTTP ${res.status}`);
+    const errText = body.message || body.error || `Recovery HTTP ${res.status}`;
+    const isKill = payload?.action?.includes("kill") || payload?.action?.includes("terminate");
+    if (isKill && /does not exist|no such process|already gone/i.test(errText)) {
+      return {
+        ...body,
+        success: true,
+        verified: true,
+        verification: errText,
+        message: errText,
+        processStateAfter: null,
+        command: body.command || payload.action,
+      };
+    }
+    const err = new Error(errText);
     err.status = res.status;
     err.body = body;
     throw err;

@@ -28,7 +28,7 @@ logger = logging.getLogger("hardware-monitor.telemetry_db")
 _DEFAULT_DB = Path(__file__).resolve().parent / "telemetry_history.db"
 TELEMETRY_DB_PATH = Path(os.environ.get("TELEMETRY_DB_PATH", str(_DEFAULT_DB))).expanduser()
 
-RETENTION_SECONDS = 30 * 24 * 60 * 60  # 30 days
+RETENTION_SECONDS = 180 * 24 * 60 * 60  # 180 days
 CLEANUP_INTERVAL_SECONDS = 60 * 60  # run prune at most once per hour
 
 RANGE_SECONDS = {
@@ -38,6 +38,7 @@ RANGE_SECONDS = {
     "24h": 24 * 60 * 60,
     "7d": 7 * 24 * 60 * 60,
     "30d": 30 * 24 * 60 * 60,
+    "6mo": 180 * 24 * 60 * 60,
     "snapshot": 15 * 60,
 }
 
@@ -50,6 +51,7 @@ AGGREGATION_BUCKETS = {
     "24h": 15 * 60,  # 15 minutes
     "7d": 60 * 60,  # 1 hour
     "30d": 4 * 60 * 60,  # 4 hours
+    "6mo": 24 * 60 * 60,  # 1 day
 }
 
 _db_lock = threading.Lock()
@@ -265,6 +267,41 @@ CREATE TABLE IF NOT EXISTS incident_analysis_executions (
 );
 """
 
+AGING_STATE_DDL = """
+CREATE TABLE IF NOT EXISTS aging_state (
+    component TEXT PRIMARY KEY,
+    operating_hours REAL NOT NULL DEFAULT 0,
+    workload_hours REAL NOT NULL DEFAULT 0,
+    thermal_hours REAL NOT NULL DEFAULT 0,
+    observation_hours REAL NOT NULL DEFAULT 0,
+    last_sample_at REAL,
+    thermal_available INTEGER NOT NULL DEFAULT 0,
+    workload_available INTEGER NOT NULL DEFAULT 0,
+    operating_source TEXT,
+    smart_power_on_hours REAL,
+    updated_at REAL NOT NULL,
+    extras_json TEXT
+);
+"""
+
+AGING_SNAPSHOTS_DDL = """
+CREATE TABLE IF NOT EXISTS aging_snapshots (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    collected_at REAL NOT NULL,
+    component TEXT NOT NULL,
+    operating_hours REAL,
+    workload_hours REAL,
+    thermal_hours REAL,
+    observation_hours REAL,
+    operating_exposure REAL,
+    workload_exposure REAL,
+    thermal_exposure REAL,
+    aging_score REAL,
+    status TEXT,
+    payload TEXT
+);
+"""
+
 # Columns that may be missing on older DBs — added via ALTER TABLE.
 _TELEMETRY_EXTRA_COLUMNS = [
     ("timestamp", "TEXT"),
@@ -379,6 +416,8 @@ def init_db() -> None:
             conn.execute(NOTIFICATION_OPEN_ALERTS_DDL)
             conn.execute(NOTIFICATION_SEVERITY_STATE_DDL)
             conn.execute(INCIDENT_ANALYSIS_DDL)
+            conn.execute(AGING_STATE_DDL)
+            conn.execute(AGING_SNAPSHOTS_DDL)
             _migrate_notification_severity_state(conn)
 
             _ensure_columns(conn, "telemetry_samples", _TELEMETRY_EXTRA_COLUMNS)
@@ -440,6 +479,14 @@ def init_db() -> None:
             conn.execute(
                 "CREATE INDEX IF NOT EXISTS idx_notification_fault_id "
                 "ON notification_events(fault_id)"
+            )
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_aging_snapshots_collected_at "
+                "ON aging_snapshots(collected_at)"
+            )
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_aging_snapshots_component "
+                "ON aging_snapshots(component)"
             )
             conn.commit()
             _load_seen_fault_ids(conn)
@@ -813,6 +860,15 @@ def persist_poll_cycle(
 
     maybe_cleanup()
 
+    # Device Aging (optional): accumulate real poll elapsed time. Never break telemetry.
+    try:
+        import fbl_aging
+
+        if getattr(fbl_aging, "AGING_ENABLED", False):
+            fbl_aging.update_from_poll(metrics, collected_at)
+    except Exception:
+        logger.exception("Device Aging update failed (telemetry sample already stored)")
+
     critical_faults = [
         f for f in fault_rows if str(f.get("severity") or "").lower() == "critical"
     ]
@@ -828,6 +884,118 @@ def persist_poll_cycle(
         "alert_faults": alert_faults,
         "fault_count": len(fault_rows),
     }
+
+
+def get_aging_states() -> dict[str, dict[str, Any]]:
+    """Return aging_state rows keyed by component."""
+    with _db_lock:
+        conn = _connect()
+        try:
+            rows = conn.execute("SELECT * FROM aging_state").fetchall()
+            out: dict[str, dict[str, Any]] = {}
+            for row in rows:
+                item = dict(row)
+                out[str(item.get("component"))] = item
+            return out
+        except sqlite3.Error:
+            logger.exception("Failed to read aging_state")
+            return {}
+        finally:
+            conn.close()
+
+
+def upsert_aging_state(row: dict[str, Any]) -> None:
+    """Insert or replace one aging_state component row."""
+    params = {
+        "component": row.get("component"),
+        "operating_hours": float(row.get("operating_hours") or 0.0),
+        "workload_hours": float(row.get("workload_hours") or 0.0),
+        "thermal_hours": float(row.get("thermal_hours") or 0.0),
+        "observation_hours": float(row.get("observation_hours") or 0.0),
+        "last_sample_at": row.get("last_sample_at"),
+        "thermal_available": 1 if row.get("thermal_available") else 0,
+        "workload_available": 1 if row.get("workload_available") else 0,
+        "operating_source": row.get("operating_source"),
+        "smart_power_on_hours": row.get("smart_power_on_hours"),
+        "updated_at": float(row.get("updated_at") or time.time()),
+        "extras_json": row.get("extras_json"),
+    }
+    with _db_lock:
+        conn = _connect()
+        try:
+            conn.execute(
+                """
+                INSERT INTO aging_state (
+                    component, operating_hours, workload_hours, thermal_hours,
+                    observation_hours, last_sample_at, thermal_available,
+                    workload_available, operating_source, smart_power_on_hours,
+                    updated_at, extras_json
+                ) VALUES (
+                    :component, :operating_hours, :workload_hours, :thermal_hours,
+                    :observation_hours, :last_sample_at, :thermal_available,
+                    :workload_available, :operating_source, :smart_power_on_hours,
+                    :updated_at, :extras_json
+                )
+                ON CONFLICT(component) DO UPDATE SET
+                    operating_hours = excluded.operating_hours,
+                    workload_hours = excluded.workload_hours,
+                    thermal_hours = excluded.thermal_hours,
+                    observation_hours = excluded.observation_hours,
+                    last_sample_at = excluded.last_sample_at,
+                    thermal_available = excluded.thermal_available,
+                    workload_available = excluded.workload_available,
+                    operating_source = excluded.operating_source,
+                    smart_power_on_hours = excluded.smart_power_on_hours,
+                    updated_at = excluded.updated_at,
+                    extras_json = excluded.extras_json
+                """,
+                params,
+            )
+            conn.commit()
+        finally:
+            conn.close()
+
+
+def insert_aging_snapshot(row: dict[str, Any]) -> None:
+    """Persist one aging score snapshot (device or component)."""
+    payload = row.get("payload")
+    payload_text = (
+        json.dumps(payload, default=str) if isinstance(payload, (dict, list)) else payload
+    )
+    params = {
+        "collected_at": float(row.get("collected_at") or time.time()),
+        "component": row.get("component") or "device",
+        "operating_hours": row.get("operating_hours"),
+        "workload_hours": row.get("workload_hours"),
+        "thermal_hours": row.get("thermal_hours"),
+        "observation_hours": row.get("observation_hours"),
+        "operating_exposure": row.get("operating_exposure"),
+        "workload_exposure": row.get("workload_exposure"),
+        "thermal_exposure": row.get("thermal_exposure"),
+        "aging_score": row.get("aging_score"),
+        "status": row.get("status"),
+        "payload": payload_text,
+    }
+    with _db_lock:
+        conn = _connect()
+        try:
+            conn.execute(
+                """
+                INSERT INTO aging_snapshots (
+                    collected_at, component, operating_hours, workload_hours,
+                    thermal_hours, observation_hours, operating_exposure,
+                    workload_exposure, thermal_exposure, aging_score, status, payload
+                ) VALUES (
+                    :collected_at, :component, :operating_hours, :workload_hours,
+                    :thermal_hours, :observation_hours, :operating_exposure,
+                    :workload_exposure, :thermal_exposure, :aging_score, :status, :payload
+                )
+                """,
+                params,
+            )
+            conn.commit()
+        finally:
+            conn.close()
 
 
 def insert_recovery_execution(entry: dict[str, Any]) -> None:
@@ -1586,6 +1754,73 @@ def query_telemetry_history(
             conn.close()
 
 
+def query_telemetry_history_aggregated(
+    start: Optional[str] = None,
+    end: Optional[str] = None,
+    range_key: Optional[str] = None,
+    bucket_seconds: int = 86400,
+    limit: int = 5000,
+) -> tuple[list[dict[str, Any]], int]:
+    """Aggregate telemetry in SQLite before rows cross into Python."""
+    start_ts, end_ts, _ = resolve_time_window(start, end, range_key)
+    bucket_seconds = max(1, int(bucket_seconds))
+    limit = max(1, min(limit, 50000))
+
+    clauses: list[str] = []
+    params: list[Any] = [bucket_seconds, bucket_seconds, bucket_seconds]
+    if start_ts is not None:
+        clauses.append("collected_at >= ?")
+        params.append(start_ts)
+    if end_ts is not None:
+        clauses.append("collected_at <= ?")
+        params.append(end_ts)
+    where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+
+    metric_columns = [
+        "cpu_usage_percent", "cpu_temperature_celsius", "cpu_load_1min",
+        "memory_usage_percent", "memory_swap_usage_percent", "memory_available_gb",
+        "gpu_utilization_percent", "gpu_memory_utilization_percent",
+        "gpu_temperature_celsius", "nic_utilization_percent", "nic_rx_mbps",
+        "nic_tx_mbps", "nic_error_count", "io_busy_percent", "io_read_iops",
+        "io_write_iops", "io_total_iops", "io_read_mb_per_sec",
+        "io_write_mb_per_sec", "io_total_mb_per_sec", "io_queue_depth",
+        "io_avg_latency_ms", "lh_score",
+    ]
+    select_metrics = ",\n                ".join(
+        f"AVG({column}) AS {column}" for column in metric_columns
+    )
+    sql = f"""
+        SELECT
+            CAST(collected_at / ? AS INTEGER) * ? AS collected_at,
+            COUNT(*) AS sample_count,
+            1 AS aggregated,
+            ? AS bucket_seconds,
+            MAX(hostname) AS hostname,
+            MAX(io_device) AS io_device,
+            MAX(gpu_model) AS gpu_model,
+            MAX(lh_overall_health) AS lh_overall_health,
+            MAX(payload) AS payload,
+            MAX(metrics_json) AS metrics_json,
+            {select_metrics}
+        FROM telemetry_samples
+        {where}
+        GROUP BY CAST(collected_at / ? AS INTEGER)
+        ORDER BY collected_at ASC
+        LIMIT ?
+    """
+    params.extend([bucket_seconds, limit])
+
+    count_sql = f"SELECT COUNT(*) FROM telemetry_samples {where}"
+    with _db_lock:
+        conn = _connect()
+        try:
+            rows = conn.execute(sql, params).fetchall()
+            raw_count = int(conn.execute(count_sql, params[3:-2]).fetchone()[0])
+            return [_row_to_dict(row) for row in rows], raw_count
+        finally:
+            conn.close()
+
+
 def query_fault_history(
     start: Optional[str] = None,
     end: Optional[str] = None,
@@ -1860,13 +2095,24 @@ def query_report_data(
     if key == "snapshot":
         start_ts, end_ts, key = resolve_time_window(None, None, "snapshot")
 
-    samples = query_telemetry_history(
-        start=str(start_ts) if start_ts is not None else None,
-        end=str(end_ts) if end_ts is not None else None,
-        limit=limit,
-    )
     bucket = AGGREGATION_BUCKETS.get(key or "", 0) if aggregate else 0
-    telemetry = _aggregate_samples(samples, bucket) if bucket else samples
+    if key == "6mo" and bucket:
+        telemetry, raw_sample_count = query_telemetry_history_aggregated(
+            start=str(start_ts) if start_ts is not None else None,
+            end=str(end_ts) if end_ts is not None else None,
+            range_key=key,
+            bucket_seconds=bucket,
+            limit=limit,
+        )
+        samples = telemetry
+    else:
+        samples = query_telemetry_history(
+            start=str(start_ts) if start_ts is not None else None,
+            end=str(end_ts) if end_ts is not None else None,
+            limit=limit,
+        )
+        raw_sample_count = len(samples)
+        telemetry = _aggregate_samples(samples, bucket) if bucket else samples
 
     faults = query_fault_history(
         start=str(start_ts) if start_ts is not None else None,
@@ -1915,7 +2161,7 @@ def query_report_data(
         "aggregated": bool(bucket),
         "bucket_seconds": bucket or None,
         "telemetry": telemetry,
-        "telemetry_raw_count": len(samples),
+        "telemetry_raw_count": raw_sample_count,
         "telemetry_count": len(telemetry),
         "faults": faults,
         "fault_count": len(faults),

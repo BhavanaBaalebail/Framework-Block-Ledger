@@ -13,7 +13,7 @@ const TAB_ICONS = {
   Reports: "report",
 };
 
-export function Header({ activeTab, setActiveTab, tabs }) {
+export function Header({ activeTab, setActiveTab, tabs, role, onLogout }) {
   return (
     <header
       className="relative z-20 flex h-[56px] items-center justify-between border-b px-6"
@@ -76,10 +76,7 @@ export function Header({ activeTab, setActiveTab, tabs }) {
             System Online
           </span>
         </div>
-        <button
-          type="button"
-          className="flex items-center gap-2 rounded-lg px-2 py-1.5 transition-colors hover:bg-white/5"
-        >
+        <div className="flex items-center gap-3">
           <span
             className="flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-bold text-[#f1f5f9]"
             style={{
@@ -87,10 +84,19 @@ export function Header({ activeTab, setActiveTab, tabs }) {
               border: "1px solid rgba(34, 211, 238, 0.3)",
             }}
           >
-            AD
+            {role === "team-leader" ? "TL" : "U"}
           </span>
-          <span className="text-xs font-medium text-[#94a3b8]">Admin</span>
-        </button>
+          <span className="text-xs font-medium text-[#94a3b8]">
+            Role: {role === "team-leader" ? "Team Leader" : "User"}
+          </span>
+          <button
+            type="button"
+            onClick={onLogout}
+            className="rounded-lg border border-cyan-400/20 px-2.5 py-1.5 text-xs font-medium text-[#cbd5e1] transition-colors hover:bg-white/5 hover:text-white"
+          >
+            Logout
+          </button>
+        </div>
       </div>
     </header>
   );

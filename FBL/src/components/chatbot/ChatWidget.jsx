@@ -317,7 +317,7 @@ export function ChatWidget() {
           style={{
             height: 540,
             maxHeight: "calc(100vh - 140px)",
-            background: "rgba(10, 14, 20, 0.95)",
+            background: "rgba(10, 27, 49, 0.96)",
             border: "1px solid rgba(34, 211, 238, 0.2)",
             boxShadow: "0 16px 48px rgba(0, 0, 0, 0.5), 0 0 40px rgba(34, 211, 238, 0.08)",
             backdropFilter: "blur(12px)",
