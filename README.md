@@ -47,7 +47,7 @@ The project consists mainly of a **React frontend** and a **Python/Flask backend
 
 # Nokia Mentor
 
-**Varun Gupta & Vaibhav Hole**
+**Varun Gupta **
 
 # Nokia UC Point of contact
 
@@ -55,7 +55,7 @@ The project consists mainly of a **React frontend** and a **Python/Flask backend
 
 # College Mentor
 
-**Dr. Sathya D**
+**Dr. Vidya MJ**
 
 # Students
 
