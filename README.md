@@ -47,7 +47,7 @@ The project consists mainly of a **React frontend** and a **Python/Flask backend
 
 # Nokia Mentor
 
-**Varun Gupta **
+**Varun Gupta**
 
 # Nokia UC Point of contact
 
