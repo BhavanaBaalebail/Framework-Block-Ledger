@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+chatbot-venv/
+
+# Generated/local Python packages
+.pypdf_lib/
+
+# Generated reports
+.report_review/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Node
+node_modules/
+dist/
+
+# Environment files and secrets
+.env
+.env.*
+*.env
+email.env
+
+# macOS
+.DS_Store

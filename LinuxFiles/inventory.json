@@ -1,0 +1,2364 @@
+{
+  "inventory": {
+    "system": {
+      "hostname": "rvu-ThinkStation-P2-Tower",
+      "os": "Linux",
+      "os_release": "Ubuntu 24.04.2 LTS",
+      "kernel": "7.0.0-31-generic",
+      "architecture": "x86_64",
+      "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+      "uname": "Linux rvu-ThinkStation-P2-Tower 7.0.0-31-generic #31~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon Aug 10 09:38:02 UTC 2 x86_64 x86_64 x86_64 GNU/Linux",
+      "manufacturer": "LENOVO",
+      "model": "30FRS02N00",
+      "serial_number": "PG04SFBZ",
+      "uuid": "a2e09d00-c16d-11ef-bc67-8643857f2b00",
+      "timezone": "Asia/Kolkata"
+    },
+    "cpu": {
+      "vendor": "GenuineIntel",
+      "model": "Intel(R) Core(TM) i7-14700",
+      "architecture": "x86_64",
+      "sockets": 1,
+      "physical_cores": 20,
+      "logical_processors": 28,
+      "threads_per_core": 2,
+      "numa_nodes": 1,
+      "max_mhz": 5400.0,
+      "min_mhz": 800.0,
+      "cache_l1d": "768 KiB (20 instances)",
+      "cache_l1i": "1 MiB (20 instances)",
+      "cache_l2": "28 MiB (11 instances)",
+      "cache_l3": "33 MiB (1 instance)",
+      "virtualization": "VT-x",
+      "instruction_sets": [
+        "avx",
+        "avx2",
+        "sse",
+        "sse2",
+        "sse4_1",
+        "sse4_2"
+      ]
+    },
+    "memory": {
+      "dimms": [
+        {
+          "locator": "Controller0-ChannelA-DIMM1",
+          "size": "16 GB",
+          "type": "DDR5",
+          "speed": "5600 MT/s",
+          "configured_speed": "4400 MT/s",
+          "configured_voltage": "1.1 V",
+          "manufacturer": "SK Hynix",
+          "part_number": "HMCG78AGBUA081N",
+          "serial": "98319CB2"
+        }
+      ]
+    },
+    "disk": [
+      {
+        "name": "nvme0n1",
+        "model": "SAMSUNG MZVL21T0HDLU-00BLL",
+        "serial": "S75YNE0X300019",
+        "wwn": "eui.002538b341006243",
+        "transport": "nvme",
+        "type": "SSD",
+        "logical_sector_size": 512,
+        "physical_sector_size": 512,
+        "size": "953.9G",
+        "partitions": [
+          {
+            "name": "nvme0n1p1",
+            "size": "100M",
+            "fstype": "vfat",
+            "mountpoint": "/boot/efi"
+          },
+          {
+            "name": "nvme0n1p2",
+            "size": "16M"
+          },
+          {
+            "name": "nvme0n1p3",
+            "size": "456.7G",
+            "fstype": "ntfs"
+          },
+          {
+            "name": "nvme0n1p4",
+            "size": "196.5G",
+            "fstype": "ntfs"
+          },
+          {
+            "name": "nvme0n1p5",
+            "size": "642M",
+            "fstype": "ntfs"
+          },
+          {
+            "name": "nvme0n1p6",
+            "size": "300G",
+            "fstype": "ext4",
+            "mountpoint": "/"
+          }
+        ]
+      }
+    ],
+    "gpu": [
+      {
+        "vendor": "NVIDIA",
+        "model": "NVIDIA GeForce RTX 4060",
+        "driver_version": "595.84",
+        "cuda_version": "13.2",
+        "pci_bus_id": "00000000:01:00.0",
+        "vram_total_mb": 8188.0,
+        "memory_used_mb": 186.0,
+        "memory_free_mb": 7614.0,
+        "gpu_utilization_percent": 0.0,
+        "memory_utilization_percent": 39.0,
+        "power_limit_watts": 115.0,
+        "temperature_celsius": 40.0,
+        "fan_speed_percent": 0.0,
+        "graphics_clock_mhz": 210.0,
+        "memory_clock_mhz": 405.0
+      }
+    ],
+    "nic": [
+      {
+        "name": "eno1",
+        "mac": "d8:43:ae:e1:8b:24",
+        "driver": "e1000e",
+        "firmware_version": "2.6-4",
+        "supported_speeds": [
+          "1000baseT/Full",
+          "100baseT/Full",
+          "100baseT/Half",
+          "10baseT/Full",
+          "10baseT/Half"
+        ],
+        "negotiated_speed": "1000Mb/s",
+        "mtu": 1500,
+        "pci_slot": "0000:00:1f.6"
+      },
+      {
+        "name": "wlp3s0",
+        "mac": "44:fa:66:77:39:4d",
+        "driver": "rtw89_8852be",
+        "firmware_version": "N/A",
+        "mtu": 1500,
+        "pci_slot": "0000:03:00.0"
+      },
+      {
+        "name": "ztdiyrjs6s",
+        "mac": "92:1f:23:e1:95:0f",
+        "driver": "tun",
+        "firmware_version": "expansion-rom-version:",
+        "negotiated_speed": "10000Mb/s",
+        "mtu": 2800,
+        "pci_slot": "tap"
+      }
+    ],
+    "io": {
+      "pci": [
+        {
+          "slot": "00:00.0",
+          "class": "Host bridge",
+          "vendor": "Intel Corporation",
+          "device": "Device a740",
+          "description": "Intel Corporation Device a740"
+        },
+        {
+          "slot": "00:01.0",
+          "class": "PCI bridge",
+          "vendor": "Intel Corporation",
+          "device": "Device a70d",
+          "description": "Intel Corporation Device a70d"
+        },
+        {
+          "slot": "00:04.0",
+          "class": "Signal processing controller",
+          "vendor": "Intel Corporation",
+          "device": "Raptor Lake Dynamic Platform and Thermal Framework Processor Participant",
+          "description": "Intel Corporation Raptor Lake Dynamic Platform and Thermal Framework Processor Participant"
+        },
+        {
+          "slot": "00:14.0",
+          "class": "USB controller",
+          "vendor": "Intel Corporation",
+          "device": "Alder Lake-S PCH USB 3.2 Gen 2x2 XHCI Controller",
+          "description": "Intel Corporation Alder Lake-S PCH USB 3.2 Gen 2x2 XHCI Controller"
+        },
+        {
+          "slot": "00:14.2",
+          "class": "RAM memory",
+          "vendor": "Intel Corporation",
+          "device": "Alder Lake-S PCH Shared SRAM",
+          "description": "Intel Corporation Alder Lake-S PCH Shared SRAM"
+        },
+        {
+          "slot": "00:16.0",
+          "class": "Communication controller",
+          "vendor": "Intel Corporation",
+          "device": "Alder Lake-S PCH HECI Controller #1",
+          "description": "Intel Corporation Alder Lake-S PCH HECI Controller #1"
+        },
+        {
+          "slot": "00:16.3",
+          "class": "Serial controller",
+          "vendor": "Intel Corporation",
+          "device": "Device 7aeb",
+          "description": "Intel Corporation Device 7aeb"
+        },
+        {
+          "slot": "00:17.0",
+          "class": "SATA controller",
+          "vendor": "Intel Corporation",
+          "device": "Alder Lake-S PCH SATA Controller [AHCI Mode]",
+          "description": "Intel Corporation Alder Lake-S PCH SATA Controller [AHCI Mode]"
+        },
+        {
+          "slot": "00:1a.0",
+          "class": "PCI bridge",
+          "vendor": "Intel Corporation",
+          "device": "Alder Lake-S PCH PCI Express Root Port #25",
+          "description": "Intel Corporation Alder Lake-S PCH PCI Express Root Port #25"
+        },
+        {
+          "slot": "00:1c.0",
+          "class": "PCI bridge",
+          "vendor": "Intel Corporation",
+          "device": "Alder Lake-S PCH PCI Express Root Port #8",
+          "description": "Intel Corporation Alder Lake-S PCH PCI Express Root Port #8"
+        },
+        {
+          "slot": "00:1f.0",
+          "class": "ISA bridge",
+          "vendor": "Intel Corporation",
+          "device": "Device 7a88",
+          "description": "Intel Corporation Device 7a88"
+        },
+        {
+          "slot": "00:1f.3",
+          "class": "Audio device",
+          "vendor": "Intel Corporation",
+          "device": "Alder Lake-S HD Audio Controller",
+          "description": "Intel Corporation Alder Lake-S HD Audio Controller"
+        },
+        {
+          "slot": "00:1f.4",
+          "class": "SMBus",
+          "vendor": "Intel Corporation",
+          "device": "Alder Lake-S PCH SMBus Controller",
+          "description": "Intel Corporation Alder Lake-S PCH SMBus Controller"
+        },
+        {
+          "slot": "00:1f.5",
+          "class": "Serial bus controller",
+          "vendor": "Intel Corporation",
+          "device": "Alder Lake-S PCH SPI Controller",
+          "description": "Intel Corporation Alder Lake-S PCH SPI Controller"
+        },
+        {
+          "slot": "00:1f.6",
+          "class": "Ethernet controller",
+          "vendor": "Intel Corporation",
+          "device": "Ethernet Connection (17) I219-LM",
+          "description": "Intel Corporation Ethernet Connection (17) I219-LM"
+        },
+        {
+          "slot": "01:00.0",
+          "class": "VGA compatible controller",
+          "vendor": "NVIDIA Corporation",
+          "device": "AD107 [GeForce RTX 4060]",
+          "description": "NVIDIA Corporation AD107 [GeForce RTX 4060]"
+        },
+        {
+          "slot": "01:00.1",
+          "class": "Audio device",
+          "vendor": "NVIDIA Corporation",
+          "device": "Device 22be",
+          "description": "NVIDIA Corporation Device 22be"
+        },
+        {
+          "slot": "02:00.0",
+          "class": "Non-Volatile memory controller",
+          "vendor": "Samsung Electronics Co Ltd",
+          "device": "NVMe SSD Controller PM9A1/PM9A3/980PRO",
+          "description": "Samsung Electronics Co Ltd NVMe SSD Controller PM9A1/PM9A3/980PRO"
+        },
+        {
+          "slot": "03:00.0",
+          "class": "Network controller",
+          "vendor": "Realtek Semiconductor Co., Ltd.",
+          "device": "RTL8852BE PCIe 802.11ax Wireless Network Controller",
+          "description": "Realtek Semiconductor Co., Ltd. RTL8852BE PCIe 802.11ax Wireless Network Controller"
+        }
+      ],
+      "usb": [
+        {
+          "bus": "001",
+          "device": "001",
+          "vendor_id": "1d6b",
+          "device_id": "0002",
+          "description": "Linux Foundation 2.0 root hub"
+        },
+        {
+          "bus": "001",
+          "device": "002",
+          "vendor_id": "17ef",
+          "device_id": "6099",
+          "description": "Lenovo Lenovo Traditional USB Keyboard"
+        },
+        {
+          "bus": "001",
+          "device": "003",
+          "vendor_id": "17ef",
+          "device_id": "608d",
+          "description": "Lenovo Optical Mouse"
+        },
+        {
+          "bus": "001",
+          "device": "004",
+          "vendor_id": "0bda",
+          "device_id": "887b",
+          "description": "Realtek Semiconductor Corp. Bluetooth Radio"
+        },
+        {
+          "bus": "002",
+          "device": "001",
+          "vendor_id": "1d6b",
+          "device_id": "0003",
+          "description": "Linux Foundation 3.0 root hub"
+        }
+      ]
+    },
+    "management": {
+      "bios_vendor": "LENOVO",
+      "bios_version": "S0IKT74A",
+      "bios_date": "05/14/2025",
+      "system_manufacturer": "LENOVO",
+      "system_product": "30FRS02N00",
+      "system_uuid": "a2e09d00-c16d-11ef-bc67-8643857f2b00",
+      "serial_number": "PG04SFBZ",
+      "chassis_type": "Desktop",
+      "chassis_manufacturer": "LENOVO"
+    }
+  },
+  "metrics": {
+    "timestamp": "2026-09-23T11:20:34.366983+00:00",
+    "system": {
+      "current_time": "2026-09-23T11:20:34.367348+00:00"
+    },
+    "cpu": {
+      "usage_percent": 0.39,
+      "idle_percent": 99.61,
+      "user_percent": 0.14,
+      "system_percent": 0.18,
+      "iowait_percent": 0.07,
+      "interrupts": 21411446,
+      "load_average": {
+        "1min": 0.78,
+        "5min": 0.74,
+        "15min": 0.8
+      },
+      "temperature_celsius": 46.0
+    },
+    "memory": {
+      "total_gb": 15.25,
+      "used_gb": 2.19,
+      "free_gb": 11.04,
+      "available_gb": 13.06,
+      "buffers_gb": 0.23,
+      "cached_gb": 2.0,
+      "usage_percent": 14.37,
+      "swap_total_gb": 4.0,
+      "swap_used_gb": 0.0,
+      "swap_free_gb": 4.0,
+      "swap_usage_percent": 0.0
+    },
+    "disk": {
+      "mounts": [
+        {
+          "source": "/dev/nvme0n1p6",
+          "mountpoint": "/",
+          "filesystem": "ext4",
+          "size_gb": 294.22,
+          "used_gb": 125.86,
+          "free_gb": 153.34,
+          "usage_percent": 46.0
+        },
+        {
+          "source": "/dev/nvme0n1p1",
+          "mountpoint": "/boot/efi",
+          "filesystem": "vfat",
+          "size_gb": 0.09,
+          "used_gb": 0.04,
+          "free_gb": 0.06,
+          "usage_percent": 39.0
+        }
+      ],
+      "smart": {
+        "nvme0n1": {
+          "health": "PASSED",
+          "temperature_celsius": 33
+        }
+      },
+      "performance": [
+        {
+          "device": "nvme0n1",
+          "transport": "nvme",
+          "removable": false,
+          "read_bytes_per_sec": 26034.18,
+          "write_bytes_per_sec": 735966.32,
+          "read_MB_per_sec": 0.025,
+          "write_MB_per_sec": 0.702,
+          "total_bytes_per_sec": 762000.51,
+          "total_MB_per_sec": 0.727,
+          "read_IOPS": 0.61,
+          "write_IOPS": 21.76,
+          "total_IOPS": 22.37,
+          "reads_per_sec": 0.61,
+          "writes_per_sec": 21.76,
+          "busy_percent": 3.47,
+          "average_read_latency_ms": 1.6,
+          "average_write_latency_ms": 3.107,
+          "average_latency_ms": 3.066,
+          "queue_depth": 0
+        }
+      ]
+    },
+    "gpu": [
+      {
+        "vendor": "NVIDIA",
+        "model": "NVIDIA GeForce RTX 4060",
+        "driver_version": "595.84",
+        "cuda_version": "13.2",
+        "pci_bus_id": "00000000:01:00.0",
+        "vram_total_mb": 8188.0,
+        "memory_used_mb": 186.0,
+        "memory_free_mb": 7614.0,
+        "gpu_utilization_percent": 0.0,
+        "memory_utilization_percent": 39.0,
+        "power_limit_watts": 115.0,
+        "temperature_celsius": 40.0,
+        "fan_speed_percent": 0.0,
+        "graphics_clock_mhz": 210.0,
+        "memory_clock_mhz": 405.0
+      }
+    ],
+    "nic": [
+      {
+        "name": "eno1",
+        "link_state": "up",
+        "speed": 1000.0,
+        "speed_str": "1000Mb/s",
+        "speed_mbps": 1000.0,
+        "duplex": "Full",
+        "rx_bytes": 610316,
+        "tx_bytes": 59795,
+        "rx_packets": 4905,
+        "tx_packets": 463,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 0,
+        "tx_dropped": 0,
+        "wireless": false,
+        "rx_bytes_per_sec": 31.28,
+        "tx_bytes_per_sec": 0.0,
+        "rx_MB_per_sec": 0.0,
+        "tx_MB_per_sec": 0.0,
+        "rx_mbps": 0,
+        "tx_mbps": 0,
+        "rx_packets_per_sec": 0.49,
+        "tx_packets_per_sec": 0.0,
+        "rx_utilization_percent": 0.0,
+        "tx_utilization_percent": 0.0,
+        "utilization_percent": 0.0,
+        "rx_drop_rate_percent": 0.0,
+        "tx_drop_rate_percent": 0.0,
+        "rx_error_rate_percent": 0.0,
+        "tx_error_rate_percent": 0.0,
+        "utilization_threshold_status": "healthy"
+      },
+      {
+        "name": "wlp3s0",
+        "link_state": "up",
+        "speed": 413.0,
+        "speed_str": "413Mb/s",
+        "speed_mbps": 413.0,
+        "rx_bytes": 129757380,
+        "tx_bytes": 2788124505,
+        "rx_packets": 369133,
+        "tx_packets": 1171970,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 0,
+        "tx_dropped": 0,
+        "wireless": true,
+        "rx_bytes_per_sec": 800.55,
+        "tx_bytes_per_sec": 25061.49,
+        "rx_MB_per_sec": 0.0008,
+        "tx_MB_per_sec": 0.0239,
+        "rx_mbps": 0.006,
+        "tx_mbps": 0.191,
+        "rx_packets_per_sec": 8.18,
+        "tx_packets_per_sec": 12.34,
+        "rx_utilization_percent": 0.002,
+        "tx_utilization_percent": 0.049,
+        "utilization_percent": 0.048,
+        "rx_drop_rate_percent": 0.0,
+        "tx_drop_rate_percent": 0.0,
+        "rx_error_rate_percent": 0.0,
+        "tx_error_rate_percent": 0.0,
+        "utilization_threshold_status": "healthy"
+      },
+      {
+        "name": "ztdiyrjs6s",
+        "link_state": "up",
+        "speed": 10000.0,
+        "speed_str": "10000Mb/s",
+        "speed_mbps": 10000.0,
+        "duplex": "Full",
+        "rx_bytes": 25982,
+        "tx_bytes": 8996,
+        "rx_packets": 67,
+        "tx_packets": 78,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 0,
+        "tx_dropped": 0,
+        "wireless": false,
+        "rx_bytes_per_sec": 0.0,
+        "tx_bytes_per_sec": 0.0,
+        "rx_MB_per_sec": 0.0,
+        "tx_MB_per_sec": 0.0,
+        "rx_mbps": 0,
+        "tx_mbps": 0,
+        "rx_packets_per_sec": 0.0,
+        "tx_packets_per_sec": 0.0,
+        "rx_utilization_percent": 0.0,
+        "tx_utilization_percent": 0.0,
+        "utilization_percent": 0.0,
+        "rx_drop_rate_percent": 0.0,
+        "tx_drop_rate_percent": 0.0,
+        "rx_error_rate_percent": 0.0,
+        "tx_error_rate_percent": 0.0,
+        "utilization_threshold_status": "healthy"
+      }
+    ],
+    "top_processes": {
+      "cpu": [
+        {
+          "pid": 3636,
+          "user": "rvu",
+          "cpu_percent": 2.0,
+          "memory_percent": 1.3,
+          "elapsed": "01:27:08",
+          "process": "python3",
+          "command": "python3 cm1.py"
+        },
+        {
+          "pid": 869,
+          "user": "root",
+          "cpu_percent": 1.6,
+          "memory_percent": 0.0,
+          "elapsed": "01:35:11",
+          "process": "irq/165-rtw89_p",
+          "command": "[irq/165-rtw89_pci]"
+        },
+        {
+          "pid": 2532,
+          "user": "rvu",
+          "cpu_percent": 1.1,
+          "memory_percent": 0.6,
+          "elapsed": "01:27:30",
+          "process": "Xorg",
+          "command": "/usr/lib/xorg/Xorg vt2 -displayfd 3 -auth /run/user/1000/gdm/Xauthority -nolisten tcp -background none -noreset -keeptty -novtswitch -verbose 3"
+        },
+        {
+          "pid": 2716,
+          "user": "rvu",
+          "cpu_percent": 1.0,
+          "memory_percent": 2.7,
+          "elapsed": "01:27:28",
+          "process": "gnome-shell",
+          "command": "/usr/bin/gnome-shell"
+        },
+        {
+          "pid": 2420,
+          "user": "rvu",
+          "cpu_percent": 0.9,
+          "memory_percent": 0.2,
+          "elapsed": "01:27:31",
+          "process": "pipewire-pulse",
+          "command": "/usr/bin/pipewire-pulse"
+        },
+        {
+          "pid": 2414,
+          "user": "rvu",
+          "cpu_percent": 0.8,
+          "memory_percent": 0.1,
+          "elapsed": "01:27:31",
+          "process": "pipewire",
+          "command": "/usr/bin/pipewire"
+        },
+        {
+          "pid": 3191,
+          "user": "rvu",
+          "cpu_percent": 0.6,
+          "memory_percent": 0.0,
+          "elapsed": "01:27:27",
+          "process": "speech-dispatch",
+          "command": "/usr/bin/speech-dispatcher -s -t 0"
+        },
+        {
+          "pid": 2901,
+          "user": "rvu",
+          "cpu_percent": 0.4,
+          "memory_percent": 0.4,
+          "elapsed": "01:27:28",
+          "process": "orca",
+          "command": "/usr/bin/python3 /usr/bin/orca"
+        },
+        {
+          "pid": 877,
+          "user": "root",
+          "cpu_percent": 0.4,
+          "memory_percent": 0.0,
+          "elapsed": "01:35:11",
+          "process": "nvidia-modeset/",
+          "command": "[nvidia-modeset/kthread_q]"
+        },
+        {
+          "pid": 3173,
+          "user": "rvu",
+          "cpu_percent": 0.2,
+          "memory_percent": 0.3,
+          "elapsed": "01:27:27",
+          "process": "tracker-miner-f",
+          "command": "/usr/libexec/tracker-miner-fs-3"
+        }
+      ],
+      "gpu": [
+        {
+          "gpu": 0,
+          "pid": 2532,
+          "process": "0 Xorg",
+          "type": "G",
+          "user": "rvu",
+          "cpu_percent": 1.1,
+          "memory_percent": 0.6,
+          "command": "vt2 -displayfd 3 -auth /run/user/1000/gdm/Xauthority -nolisten tcp -background none -noreset -keeptty -novtswitch -verbose 3"
+        },
+        {
+          "gpu": 0,
+          "pid": 2716,
+          "process": "0 gnome-shell",
+          "type": "G"
+        },
+        {
+          "gpu": 0,
+          "pid": 46498,
+          "process": "0 nautilus",
+          "type": "G",
+          "user": "rvu",
+          "cpu_percent": 0.1,
+          "memory_percent": 1.2,
+          "command": "--gapplication-service"
+        }
+      ],
+      "nic": [
+        {
+          "pid": 1651,
+          "program": "ssh",
+          "process": "ssh",
+          "command": "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups",
+          "sent_kbps": 0.0,
+          "received_kbps": 0.0,
+          "total_kbps": 0.0,
+          "rx_mbps": 0.0,
+          "tx_mbps": 0.0,
+          "total_mbps": 0.0,
+          "source": "pgrep",
+          "user": "root",
+          "cpu_percent": 0.0,
+          "memory_percent": 0.0
+        },
+        {
+          "pid": 2658,
+          "program": "ssh",
+          "process": "ssh",
+          "command": "/usr/libexec/gcr-ssh-agent --base-dir /run/user/1000/gcr",
+          "sent_kbps": 0.0,
+          "received_kbps": 0.0,
+          "total_kbps": 0.0,
+          "rx_mbps": 0.0,
+          "tx_mbps": 0.0,
+          "total_mbps": 0.0,
+          "source": "pgrep",
+          "user": "rvu",
+          "cpu_percent": 0.0,
+          "memory_percent": 0.0
+        }
+      ],
+      "network": [
+        {
+          "pid": 1651,
+          "user": "root",
+          "process": "ssh",
+          "command": "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups",
+          "rx_mbps": 0.0,
+          "tx_mbps": 0.0,
+          "total_mbps": 0.0
+        },
+        {
+          "pid": 2658,
+          "user": "rvu",
+          "process": "ssh",
+          "command": "/usr/libexec/gcr-ssh-agent --base-dir /run/user/1000/gcr",
+          "rx_mbps": 0.0,
+          "tx_mbps": 0.0,
+          "total_mbps": 0.0
+        }
+      ]
+    }
+  },
+  "link_health": {
+    "cpu": {
+      "inventory": {
+        "microcode_version": "0x133",
+        "max_mhz": 5400.0,
+        "min_mhz": 800.0,
+        "deepest_cstate": {
+          "deepest_state": "C3_ACPI",
+          "exit_latency_us": 1048
+        }
+      },
+      "health": {
+        "mce_errors": 0,
+        "corrected_errors": 0,
+        "fatal_errors": 0,
+        "thermal_throttling": {
+          "cpu0": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu1": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu10": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu11": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu12": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu13": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu14": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu15": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu16": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu17": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu18": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu19": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu2": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu20": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu21": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu22": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu23": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu24": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu25": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu26": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu27": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu3": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu4": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu5": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu6": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu7": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu8": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          },
+          "cpu9": {
+            "core_throttle_count": 0,
+            "package_throttle_count": 0
+          }
+        },
+        "thermal_throttling_total_core_count": 0,
+        "thermal_throttling_total_package_count": 0
+      }
+    },
+    "memory": {
+      "inventory": [
+        {
+          "locator": "Controller0-ChannelA-DIMM1",
+          "size": "16 GB",
+          "manufacturer": "SK Hynix",
+          "serial": "98319CB2",
+          "part_number": "HMCG78AGBUA081N",
+          "configured_speed": "4400 MT/s",
+          "max_speed": "5600 MT/s",
+          "rank": "1",
+          "ecc_supported": false
+        }
+      ],
+      "health": {
+        "supported": true,
+        "correctable_errors": 0,
+        "uncorrectable_errors": 0,
+        "memory_controller_errors": 0,
+        "controllers": [
+          {
+            "controller": "mc0",
+            "correctable_errors": 0,
+            "uncorrectable_errors": 0,
+            "correctable_errors_no_dimm_info": 0,
+            "uncorrectable_errors_no_dimm_info": 0
+          },
+          {
+            "controller": "mc1",
+            "correctable_errors": 0,
+            "uncorrectable_errors": 0,
+            "correctable_errors_no_dimm_info": 0,
+            "uncorrectable_errors_no_dimm_info": 0
+          }
+        ]
+      }
+    },
+    "gpu": [
+      {
+        "index": 0,
+        "model": "NVIDIA GeForce RTX 4060",
+        "pci_bus_id": "00000000:01:00.0",
+        "health": {
+          "temperature_celsius": 40.0,
+          "gpu_utilization_percent": 0.0,
+          "memory_utilization_percent": 12.0,
+          "power_limit_watts": 115.0,
+          "fan_speed_percent": 0.0,
+          "xid_errors": 0,
+          "reset_count": 0,
+          "replay_errors": 0,
+          "pcie_generation_current": 1,
+          "pcie_generation_max": 4,
+          "pcie_width_current": 8,
+          "pcie_width_max": 8,
+          "throttle_reasons": {
+            "HW Slowdown": false,
+            "HW Thermal Slowdown": false,
+            "HW Power Brake Slowdown": false,
+            "SW Thermal Slowdown": false
+          },
+          "link_status": "Power Saving"
+        }
+      }
+    ],
+    "pcie": [
+      {
+        "slot": "0000:00:01.0",
+        "description": "Intel Corporation Device a70d",
+        "kernel_driver": "pcieport",
+        "link_current_speed_gts": 2.5,
+        "link_max_speed_gts": 32.0,
+        "link_current_width": 8,
+        "link_max_width": 16,
+        "link_speed_below_max": true,
+        "link_width_below_max": true,
+        "aer": {
+          "total_errors": 0
+        },
+        "health": {
+          "status": "Healthy"
+        }
+      },
+      {
+        "slot": "0000:00:1a.0",
+        "description": "Intel Corporation Alder Lake-S PCH PCI Express Root Port #25",
+        "kernel_driver": "pcieport",
+        "link_current_speed_gts": 16.0,
+        "link_max_speed_gts": 16.0,
+        "link_current_width": 4,
+        "link_max_width": 4,
+        "link_speed_below_max": false,
+        "link_width_below_max": false,
+        "aer": {
+          "total_errors": 0
+        },
+        "health": {
+          "status": "Healthy"
+        }
+      },
+      {
+        "slot": "0000:00:1c.0",
+        "description": "Intel Corporation Alder Lake-S PCH PCI Express Root Port #8",
+        "kernel_driver": "pcieport",
+        "link_current_speed_gts": 2.5,
+        "link_max_speed_gts": 8.0,
+        "link_current_width": 1,
+        "link_max_width": 1,
+        "link_speed_below_max": true,
+        "link_width_below_max": false,
+        "aer": {
+          "total_errors": 0
+        },
+        "health": {
+          "status": "Healthy"
+        }
+      },
+      {
+        "slot": "0000:01:00.0",
+        "description": "NVIDIA Corporation AD107 [GeForce RTX 4060]",
+        "kernel_driver": "nvidia",
+        "link_current_speed_gts": 2.5,
+        "link_max_speed_gts": 16.0,
+        "link_current_width": 8,
+        "link_max_width": 8,
+        "link_speed_below_max": true,
+        "link_width_below_max": false,
+        "aer": {
+          "total_errors": 0
+        },
+        "health": {
+          "status": "Healthy"
+        }
+      },
+      {
+        "slot": "0000:01:00.1",
+        "description": "NVIDIA Corporation Device 22be",
+        "kernel_driver": "snd_hda_intel",
+        "link_current_speed_gts": 2.5,
+        "link_max_speed_gts": 16.0,
+        "link_current_width": 8,
+        "link_max_width": 8,
+        "link_speed_below_max": true,
+        "link_width_below_max": false,
+        "aer": {
+          "total_errors": 0
+        },
+        "health": {
+          "status": "Healthy"
+        }
+      },
+      {
+        "slot": "0000:02:00.0",
+        "description": "Samsung Electronics Co Ltd NVMe SSD Controller PM9A1/PM9A3/980PRO",
+        "kernel_driver": "nvme",
+        "link_current_speed_gts": 16.0,
+        "link_max_speed_gts": 16.0,
+        "link_current_width": 4,
+        "link_max_width": 4,
+        "link_speed_below_max": false,
+        "link_width_below_max": false,
+        "aer": {
+          "total_errors": 0
+        },
+        "health": {
+          "status": "Healthy"
+        }
+      },
+      {
+        "slot": "0000:03:00.0",
+        "description": "Realtek Semiconductor Co., Ltd. RTL8852BE PCIe 802.11ax Wireless Network Controller",
+        "kernel_driver": "rtw89_8852be",
+        "link_current_speed_gts": 2.5,
+        "link_max_speed_gts": 2.5,
+        "link_current_width": 1,
+        "link_max_width": 1,
+        "link_speed_below_max": false,
+        "link_width_below_max": false,
+        "aer": {
+          "total_errors": 0
+        },
+        "health": {
+          "status": "Healthy"
+        }
+      }
+    ],
+    "nvme": [
+      {
+        "device": "/dev/nvme0",
+        "critical_warning": 0,
+        "temperature": 33,
+        "available_spare": 100,
+        "available_spare_threshold": 10,
+        "percentage_used": 0,
+        "data_units_read": 9797281,
+        "data_units_written": 18808540,
+        "host_reads": 367900850,
+        "host_writes": 414935032,
+        "controller_busy_time": 436,
+        "power_cycles": 356,
+        "power_on_hours": 106,
+        "unsafe_shutdowns": 113,
+        "media_errors": 0,
+        "num_err_log_entries": 0,
+        "warning_temp_time": 0,
+        "critical_comp_time": 0,
+        "smart_status_passed": true,
+        "firmware_version": "7L2QGXD7"
+      }
+    ],
+    "usb": {
+      "devices": [
+        {
+          "device": "1-14",
+          "product": "Bluetooth Radio",
+          "usb_version": "1.00",
+          "negotiated_speed_mbps": 12
+        },
+        {
+          "device": "1-6",
+          "product": "Lenovo Traditional USB Keyboard",
+          "usb_version": "2.00"
+        },
+        {
+          "device": "1-7",
+          "product": "Lenovo USB Optical Mouse",
+          "usb_version": "2.00"
+        },
+        {
+          "device": "usb1",
+          "product": "xHCI Host Controller",
+          "usb_version": "2.00",
+          "negotiated_speed_mbps": 480
+        },
+        {
+          "device": "usb2",
+          "product": "xHCI Host Controller",
+          "usb_version": "3.10",
+          "negotiated_speed_mbps": 20000
+        }
+      ],
+      "health": {
+        "disconnect_events": 0,
+        "reset_events": 0,
+        "enumeration_failures": 0,
+        "descriptor_read_failures": 0,
+        "over_current_events": 0,
+        "hub_errors": 0,
+        "port_reset_failures": 0
+      }
+    },
+    "nic": [
+      {
+        "interface": "eno1",
+        "health": {
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_dropped": 0,
+          "tx_dropped": 0,
+          "collisions": 0,
+          "rx_crc_errors": 0,
+          "rx_frame_errors": 0,
+          "rx_no_buffer_count": 0,
+          "rx_missed_errors": 0,
+          "tx_carrier_errors": 0,
+          "tx_fifo_errors": 0,
+          "rx_align_errors": 0
+        }
+      },
+      {
+        "interface": "wlp3s0",
+        "health": {
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_dropped": 0,
+          "tx_dropped": 0,
+          "collisions": 0
+        }
+      },
+      {
+        "interface": "ztdiyrjs6s",
+        "health": {
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_dropped": 0,
+          "tx_dropped": 0,
+          "collisions": 0
+        }
+      }
+    ],
+    "iommu": {
+      "enabled": true,
+      "group_count": 12,
+      "device_count": 19
+    },
+    "motherboard": {
+      "acpi_errors": 0,
+      "thermal_zone_errors": 0,
+      "power_faults": 0,
+      "pcie_errors": {
+        "critical_links": 0,
+        "warning_links": 0
+      },
+      "chipset_errors": 0
+    },
+    "bios": {
+      "firmware_revision": "1.36",
+      "bios_version": "S0IKT74A",
+      "bios_release_date": "05/14/2025",
+      "uefi_mode": true,
+      "secure_boot_enabled": true
+    },
+    "ipmi": {
+      "supported": false
+    },
+    "hwmon": [
+      {
+        "chip": "acpitz",
+        "temperatures": [
+          {
+            "label": "temp1",
+            "celsius": 27.8
+          }
+        ]
+      },
+      {
+        "chip": "nvme",
+        "temperatures": [
+          {
+            "label": "Composite",
+            "celsius": 32.9
+          },
+          {
+            "label": "Sensor 1",
+            "celsius": 32.9
+          },
+          {
+            "label": "Sensor 2",
+            "celsius": 32.9
+          }
+        ]
+      },
+      {
+        "chip": "coretemp",
+        "temperatures": [
+          {
+            "label": "Core 8",
+            "celsius": 45.0
+          },
+          {
+            "label": "Core 12",
+            "celsius": 44.0
+          },
+          {
+            "label": "Core 16",
+            "celsius": 47.0
+          },
+          {
+            "label": "Package id 0",
+            "celsius": 48.0
+          },
+          {
+            "label": "Core 20",
+            "celsius": 42.0
+          },
+          {
+            "label": "Core 24",
+            "celsius": 45.0
+          },
+          {
+            "label": "Core 0",
+            "celsius": 45.0
+          },
+          {
+            "label": "Core 28",
+            "celsius": 45.0
+          },
+          {
+            "label": "Core 32",
+            "celsius": 45.0
+          },
+          {
+            "label": "Core 33",
+            "celsius": 45.0
+          },
+          {
+            "label": "Core 34",
+            "celsius": 45.0
+          },
+          {
+            "label": "Core 35",
+            "celsius": 45.0
+          },
+          {
+            "label": "Core 36",
+            "celsius": 44.0
+          },
+          {
+            "label": "Core 37",
+            "celsius": 45.0
+          },
+          {
+            "label": "Core 38",
+            "celsius": 45.0
+          },
+          {
+            "label": "Core 39",
+            "celsius": 45.0
+          },
+          {
+            "label": "Core 40",
+            "celsius": 44.0
+          },
+          {
+            "label": "Core 41",
+            "celsius": 44.0
+          },
+          {
+            "label": "Core 42",
+            "celsius": 44.0
+          },
+          {
+            "label": "Core 43",
+            "celsius": 44.0
+          },
+          {
+            "label": "Core 4",
+            "celsius": 45.0
+          }
+        ]
+      }
+    ],
+    "functional_blocks": {
+      "CPU": {
+        "DDR5 Memory Bus": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "dmidecode memory type/speed",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0028, DMI type 16, 23 bytes\nPhysical Memory Array\n\tLocation: System Board Or Motherboard\n\tUse: System Memory\n\tError Correction Type: None\n\tMaximum Capacity: 128 GB\n\tError Information Handle: Not Provided\n\tNumber Of Devices: 4\n\nHandle 0x0029, DMI type 17, 92 bytes\nMemory Device\n\tArray Handle: 0x0028\n\tError Information Handle: Not Provided\n\tTotal Width: Unknown\n\tData Width: Unknown\n\tSize: No Module Installed\n\tForm Factor: Unknown\n\tSet: None\n\tLocator: Controller0-ChannelA-DIMM0\n\tBank Locator: BANK 0\n\tType: Unknown\n\tType Detail: None\n\nHandle 0x002A, DMI type 17, 92 bytes\nMemory Device\n\tArray Handle: 0x0028\n\tError Information Handle: Not Provided\n\tTotal Width: 64 bits\n\tData Width: 64 bits\n\tSize: 16 GB\n\tForm Factor: DIMM\n\tSet: None\n\tLocator: Controller0-ChannelA-DIMM1\n\tBank Locator: BANK 0\n\tType: DDR5\n\tType Detail: Synchronous\n\tSpeed: 5600 MT/s\n\tManufacturer: SK Hynix\n\tSerial Number: 98319CB2\n\tAsset Tag: 9876543210\n\tPart Number: HMCG78AGBUA081N     \n\tRank: 1\n\tConfigured Memory Speed: 4400 MT/s\n\tMinimum Voltage: 1.1 V\n\tMaximum Voltage: 1.1 V\n\tConfigured Voltage: 1.1 V\n\tMemory Technology: DRAM\n\tMemory Operating Mode Capability: Volatile memory\n\tFirmware Version: Not Specified\n\tModule Manufacturer ID: Bank 1, Hex 0xAD\n\tModule Product ID: Unknown\n\tMemory Subsystem Controller Manufacturer ID: Unknown\n\tMe"
+            }
+          ]
+        },
+        "Multi-Channel Memory Controller": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "memory channel layout",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0028, DMI type 16, 23 bytes\nPhysical Memory Array\n\tLocation: System Board Or Motherboard\n\tUse: System Memory\n\tError Correction Type: None\n\tMaximum Capacity: 128 GB\n\tError Information Handle: Not Provided\n\tNumber Of Devices: 4"
+            }
+          ]
+        },
+        "PCIe Gen5 x16": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "PCIe link speed/width (CPU root port)",
+              "status": "ok",
+              "output": "LnkCap:\tPort #2, Speed 32GT/s, Width x16, ASPM L1, Exit Latency L1 <16us\n\t\tLnkSta:\tSpeed 2.5GT/s, Width x8\n\t\tLnkCap:\tPort #25, Speed 16GT/s, Width x4, ASPM L1, Exit Latency L1 <64us\n\t\tLnkSta:\tSpeed 16GT/s, Width x4\n\t\tLnkCap:\tPort #8, Speed 8GT/s, Width x1, ASPM L1, Exit Latency L1 <64us\n\t\tLnkSta:\tSpeed 2.5GT/s, Width x1"
+            }
+          ]
+        },
+        "PCIe x8/x16": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "PCIe link speed/width (all devices)",
+              "status": "ok",
+              "output": "LnkCap:\tPort #2, Speed 32GT/s, Width x16, ASPM L1, Exit Latency L1 <16us\n\t\tLnkSta:\tSpeed 2.5GT/s, Width x8\n\t\tLnkCap2: Supported Link Speeds: 2.5-32GT/s, Crosslink- Retimer+ 2Retimers+ DRS-\n\t\tLnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete+ EqualizationPhase1+\n\t\tLnkCap:\tPort #25, Speed 16GT/s, Width x4, ASPM L1, Exit Latency L1 <64us\n\t\tLnkSta:\tSpeed 16GT/s, Width x4\n\t\tLnkCap2: Supported Link Speeds: 2.5-16GT/s, Crosslink- Retimer+ 2Retimers+ DRS-\n\t\tLnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete+ EqualizationPhase1+\n\t\tLnkCap:\tPort #8, Speed 8GT/s, Width x1, ASPM L1, Exit Latency L1 <64us\n\t\tLnkSta:\tSpeed 2.5GT/s, Width x1\n\t\tLnkCap2: Supported Link Speeds: 2.5-8GT/s, Crosslink- Retimer+ 2Retimers+ DRS-\n\t\tLnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-\n\t\tLnkCap:\tPort #0, Speed 16GT/s, Width x8, ASPM L1, Exit Latency L1 <4us\n\t\tLnkSta:\tSpeed 2.5GT/s (downgraded), Width x8\n\t\tLnkCap2: Supported Link Speeds: 2.5-16GT/s, Crosslink- Retimer+ 2Retimers+ DRS-\n\t\tLnkSta2: Current De-emphasis Level: -6dB, EqualizationComplete+ EqualizationPhase1+\n\t\tLnkCap:\tPort #0, Speed 16GT/s, Width x8, ASPM L1, Exit Latency L1 <4us\n\t\tLnkSta:\tSpeed 2.5GT/s (downgraded), Width x8\n\t\tLnkSta2: Current De-emphasis Level: -6dB, EqualizationComplete- EqualizationPhase1-\n\t\tLnkCap:\tPort #0, Speed 16GT/s, Width x4, ASPM L1, Exit Latency L1 <64us\n\t\tLnkSta:\tSpeed 16GT/s, Width x4\n\t\tLnkCap2: Supported Link Speeds: 2.5-16GT/s, Crosslink- Retimer+ 2R"
+            }
+          ]
+        },
+        "PCIe/NVMe Interface": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "NVMe devices over PCIe",
+              "status": "ok",
+              "output": "02:00.0 Non-Volatile memory controller: Samsung Electronics Co Ltd NVMe SSD Controller PM9A1/PM9A3/980PRO"
+            }
+          ]
+        },
+        "DMI (Direct Media Interface)": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "PCI topology / chipset link",
+              "status": "ok",
+              "output": "-[0000:00]-+-00.0  Intel Corporation Device a740\n           +-01.0-[01]--+-00.0  NVIDIA Corporation AD107 [GeForce RTX 4060]\n           |            \\-00.1  NVIDIA Corporation Device 22be\n           +-04.0  Intel Corporation Raptor Lake Dynamic Platform and Thermal Framework Processor Participant\n           +-14.0  Intel Corporation Alder Lake-S PCH USB 3.2 Gen 2x2 XHCI Controller\n           +-14.2  Intel Corporation Alder Lake-S PCH Shared SRAM\n           +-16.0  Intel Corporation Alder Lake-S PCH HECI Controller #1\n           +-16.3  Intel Corporation Device 7aeb\n           +-17.0  Intel Corporation Alder Lake-S PCH SATA Controller [AHCI Mode]\n           +-1a.0-[02]----00.0  Samsung Electronics Co Ltd NVMe SSD Controller PM9A1/PM9A3/980PRO\n           +-1c.0-[03]----00.0  Realtek Semiconductor Co., Ltd. RTL8852BE PCIe 802.11ax Wireless Network Controller\n           +-1f.0  Intel Corporation Device 7a88\n           +-1f.3  Intel Corporation Alder Lake-S HD Audio Controller\n           +-1f.4  Intel Corporation Alder Lake-S PCH SMBus Controller\n           +-1f.5  Intel Corporation Alder Lake-S PCH SPI Controller\n           \\-1f.6  Intel Corporation Ethernet Connection (17) I219-LM"
+            }
+          ]
+        },
+        "VRM Power Rail": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "voltage rails via sensors",
+              "status": "ok",
+              "output": "coretemp-isa-0000\nAdapter: ISA adapter\nPackage id 0:  +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 0:        +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 4:        +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 8:        +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 12:       +43.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 16:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 20:       +43.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 24:       +43.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 28:       +43.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 32:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 33:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 34:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 35:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 36:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 37:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 38:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 39:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 40:       +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 41:       +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 42:       +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 43:       +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\n\nacpitz-acpi-0\nAdapter: ACPI interface\ntemp1:        +27.8\u00b0C  \n\nnvme-pci-0200\nAdapter: PCI adapter\nComposite:    +32.9\u00b0C  (low  = -273.1\u00b0C, high = +82.8\u00b0C)\n                       (crit = +84.8\u00b0C)\nSensor 1:     +32.9\u00b0C  (low  = -273.1\u00b0C, high ="
+            }
+          ]
+        },
+        "CPU Vcore VRM": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "CPU core voltage",
+              "status": "no_data"
+            },
+            {
+              "label": "hwmon voltage inputs (Vcore fallback)",
+              "status": "ok",
+              "output": "incident_scripts inventory.json:  mV"
+            },
+            {
+              "label": "SMBIOS voltage probe (DMI type 26)",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0013, DMI type 26, 22 bytes\nVoltage Probe\n\tDescription: Voltage Probe #1\n\tLocation: Motherboard\n\tStatus: OK\n\tMaximum Value: Unknown\n\tMinimum Value: Unknown\n\tResolution: Unknown\n\tTolerance: Unknown\n\tAccuracy: Unknown\n\tOEM-specific Information: 0x00000000\n\tNominal Value: Unknown\n\nHandle 0x0014, DMI type 26, 22 bytes\nVoltage Probe\n\tDescription: Voltage Probe #2\n\tLocation: Motherboard\n\tStatus: OK\n\tMaximum Value: Unknown\n\tMinimum Value: Unknown\n\tResolution: Unknown\n\tTolerance: Unknown\n\tAccuracy: Unknown\n\tOEM-specific Information: 0x00000000\n\tNominal Value: Unknown"
+            },
+            {
+              "label": "Intel MSR core voltage -- IA32_PERF_STATUS bits 47:32, 1/8192 V units (requires msr-tools + msr module)",
+              "status": "no_data"
+            }
+          ]
+        },
+        "EPS 12V": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "12V rail via sensors/IPMI",
+              "status": "no_data"
+            },
+            {
+              "label": "SMBIOS voltage probe (DMI type 26)",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0013, DMI type 26, 22 bytes\nVoltage Probe\n\tDescription: Voltage Probe #1\n\tLocation: Motherboard\n\tStatus: OK\n\tMaximum Value: Unknown\n\tMinimum Value: Unknown\n\tResolution: Unknown\n\tTolerance: Unknown\n\tAccuracy: Unknown\n\tOEM-specific Information: 0x00000000\n\tNominal Value: Unknown\n\nHandle 0x0014, DMI type 26, 22 bytes\nVoltage Probe\n\tDescription: Voltage Probe #2\n\tLocation: Motherboard\n\tStatus: OK\n\tMaximum Value: Unknown\n\tMinimum Value: Unknown\n\tResolution: Unknown\n\tTolerance: Unknown\n\tAccuracy: Unknown\n\tOEM-specific Information: 0x00000000\n\tNominal Value: Unknown"
+            },
+            {
+              "label": "System Power Supply record cross-reference (DMI type 39 -- links to the Input Voltage Probe Handle feeding this rail)",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0023, DMI type 39, 22 bytes\nSystem Power Supply\n\tPower Unit Group: 1\n\tLocation: Default string\n\tName: Default string\n\tManufacturer: Default string\n\tSerial Number: Default string\n\tAsset Tag: Default string\n\tModel Part Number: Default string\n\tRevision: Default string\n\tMax Power Capacity: Unknown\n\tStatus: Present, OK\n\tType: Switching\n\tInput Voltage Range Switching: Auto-switch\n\tPlugged: Yes\n\tHot Replaceable: No\n\tInput Voltage Probe Handle: 0x0013\n\tCooling Device Handle: 0x0015\n\tInput Current Probe Handle: 0x0020\n\nHandle 0x0024, DMI type 39, 22 bytes\nSystem Power Supply\n\tPower Unit Group: 1\n\tLocation: Default string\n\tName: Default string\n\tManufacturer: Default string\n\tSerial Number: Default string\n\tAsset Tag: Default string\n\tModel Part Number: Default string\n\tRevision: Default string\n\tMax Power Capacity: Unknown\n\tStatus: Present, OK\n\tType: Switching\n\tInput Voltage Range Switching: Auto-switch\n\tPlugged: Yes\n\tHot Replaceable: No\n\tInput Voltage Probe Handle: 0x0014\n\tCooling Device Handle: 0x0016\n\tInput Current Probe Handle: 0x001F\n\nHandle 0x0025, DMI type 39, 22 bytes\nSystem Power Supply\n\tPower Unit Group: 1\n\tLocation: Default string\n\tName: Default string\n\tManufacturer: Default string\n\tSerial Number: Default string\n\tAsset Tag: Default string\n\tModel Part Number: Default string\n\tRevision: Default strin"
+            }
+          ]
+        },
+        "SMBus": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "SMBus controller/adapters",
+              "status": "ok",
+              "output": "00:1f.4 SMBus: Intel Corporation Alder Lake-S PCH SMBus Controller (rev 11)\ni2c-0\tunknown   \tSMBus I801 adapter at 0000:00:1f.4\tN/A\ni2c-1\tunknown   \tNVIDIA i2c adapter 1 at 1:00.0  \tN/A\ni2c-2\tunknown   \tNVIDIA i2c adapter 2 at 1:00.0  \tN/A\ni2c-3\tunknown   \tNVIDIA i2c adapter 3 at 1:00.0  \tN/A\ni2c-4\tunknown   \tNVIDIA i2c adapter 4 at 1:00.0  \tN/A\ni2c-5\tunknown   \tNVIDIA i2c adapter 5 at 1:00.0  \tN/A\ni2c-6\tunknown   \tNVIDIA i2c adapter 6 at 1:00.0  \tN/A"
+            }
+          ]
+        },
+        "LPC Bus": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "LPC/ISA bridge",
+              "status": "ok",
+              "output": "00:1f.0 ISA bridge [0601]: Intel Corporation Device [8086:7a88] (rev 11)"
+            }
+          ]
+        },
+        "eSPI Bus": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "eSPI (rarely OS-visible)",
+              "status": "no_data"
+            },
+            {
+              "label": "eSPI in kernel ring buffer (journalctl fallback)",
+              "status": "no_data"
+            },
+            {
+              "label": "LPC/ISA bridge fallback -- pre-eSPI/legacy platforms surface the same low-pin-count bus as an ISA bridge device",
+              "status": "ok",
+              "output": "00:1f.0 ISA bridge [0601]: Intel Corporation Device [8086:7a88] (rev 11)"
+            }
+          ]
+        }
+      },
+      "Disk": {
+        "PCIe/NVMe Interface": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "NVMe controllers",
+              "status": "ok",
+              "output": "Node                  Generic               SN                   Model                                    Namespace  Usage                      Format           FW Rev  \n--------------------- --------------------- -------------------- ---------------------------------------- ---------- -------------------------- ---------------- --------\n/dev/nvme0n1          /dev/ng0n1            S75YNE0X300019       SAMSUNG MZVL21T0HDLU-00BLL               0x1        421.65  GB /   1.02  TB    512   B +  0 B   7L2QGXD7"
+            }
+          ]
+        },
+        "NVMe Command Queue": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "NVMe queue count/depth",
+              "status": "no_data"
+            },
+            {
+              "label": "sysfs queue depth (nr_requests) fallback",
+              "status": "ok",
+              "output": "/sys/block/nvme0n1/queue/nr_requests: 1023"
+            },
+            {
+              "label": "controller register queue capabilities -- CAP.MQES (max queue entries supported)",
+              "status": "ok",
+              "output": "== /dev/nvme0 ==\n== /dev/nvme0n1p1 ==\n== /dev/nvme0n1p2 ==\n== /dev/nvme0n1p3 ==\n== /dev/nvme0n1p4 ==\n== /dev/nvme0n1p5 ==\n== /dev/nvme0n1p6 =="
+            }
+          ]
+        },
+        "GPU Direct Storage (GDS)": {
+          "status": "unavailable",
+          "commands": [
+            {
+              "label": "nvidia-fs kernel module",
+              "status": "no_data"
+            }
+          ]
+        },
+        "DMA Engine": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "legacy DMA channels",
+              "status": "ok",
+              "output": "4: cascade"
+            }
+          ]
+        },
+        "DMA Transfers": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "block device I/O stats",
+              "status": "ok",
+              "output": "Linux 7.0.0-31-generic (rvu-ThinkStation-P2-Tower) \t09/23/2026 \t_x86_64_\t(28 CPU)\n\navg-cpu:  %user   %nice %system %iowait  %steal   %idle\n           1.19    0.01    0.51    0.11    0.00   98.19\n\nDevice            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util\nloop0            0.00      0.00     0.00   0.00    0.00     1.21    0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.00   0.00\nloop1            0.01      0.19     0.00   0.00    0.11    19.32    0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.00   0.00\nloop10           0.01      0.06     0.00   0.00    0.09     7.72    0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.00   0.00\nloop11           0.01      0.19     0.00   0.00    0.16    18.70    0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.00   0.00\nloop12           0.34      7.00     0.00   0.00    0.06    20.87    0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.00   0.00\nloop13           0.01      0.19     0.00   0.00    0.17    19.85    0.00      0.00     0.00   0.00    0.00     0.00 "
+            }
+          ]
+        },
+        "SATA Controller": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "SATA/AHCI controller",
+              "status": "ok",
+              "output": "00:17.0 SATA controller [0106]: Intel Corporation Alder Lake-S PCH SATA Controller [AHCI Mode] [8086:7ae2] (rev 11)\n\tDeviceName: Onboard - SATA\n\tSubsystem: Lenovo Alder Lake-S PCH SATA Controller [AHCI Mode] [17aa:1064]"
+            }
+          ]
+        },
+        "SAS Controller": {
+          "status": "unavailable",
+          "commands": [
+            {
+              "label": "SAS HBA controller",
+              "status": "no_data"
+            }
+          ]
+        },
+        "SATA Port": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "ATA port list",
+              "status": "ok",
+              "output": "ata1\nata2\nata3\nata4\nata5\nata6\nata7\nata8"
+            }
+          ]
+        },
+        "SAS Port": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "SAS device list",
+              "status": "ok",
+              "output": "[N:0:6:1]    disk    SAMSUNG MZVL21T0HDLU-00BLL__1              /dev/nvme0n1"
+            }
+          ]
+        },
+        "SATA Power": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "drive power/standby state",
+              "status": "ok",
+              "output": "/dev/sd?:"
+            }
+          ]
+        },
+        "Molex Power": {
+          "status": "not_queryable",
+          "commands": [
+            {
+              "label": "physical connector",
+              "status": "not_queryable",
+              "note": "NOT OS-QUERYABLE (physical connector/rail -- no software interface exists)"
+            }
+          ]
+        },
+        "SMART Interface": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "SMART-capable devices",
+              "status": "ok",
+              "output": "/dev/nvme0 -d nvme # /dev/nvme0, NVMe device"
+            }
+          ]
+        }
+      },
+      "GPU": {
+        "PCIe Gen5 x16": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "GPU link speed/width",
+              "status": "ok",
+              "output": "01:00.0 VGA compatible controller: NVIDIA Corporation AD107 [GeForce RTX 4060] (rev a1) (prog-if 00 [VGA controller])\n\tSubsystem: Shenzhen Colorful Yugong Technology and Development Co. AD107 [GeForce RTX 4060]\n\tControl: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+\n\tStatus: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-\n\tLatency: 0\n\tInterrupt: pin A routed to IRQ 166\n\tIOMMU group: 9\n\tRegion 0: Memory at 81000000 (32-bit, non-prefetchable) [size=16M]\n\tRegion 1: Memory at 4000000000 (64-bit, prefetchable) [size=8G]\n\tRegion 3: Memory at 4200000000 (64-bit, prefetchable) [size=32M]\n\tRegion 5: I/O ports at 4000 [size=128]\n\tExpansion ROM at 82000000 [virtual] [disabled] [size=512K]\n\tCapabilities: <access denied>\n\tKernel driver in use: nvidia\n\tKernel modules: nvidiafb, nouveau, nvidia_drm, nvidia"
+            }
+          ]
+        },
+        "PCIe Switch Fabric": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "PCIe topology tree",
+              "status": "ok",
+              "output": "-[0000:00]-+-00.0  Intel Corporation Device a740\n           +-01.0-[01]--+-00.0  NVIDIA Corporation AD107 [GeForce RTX 4060]\n           |            \\-00.1  NVIDIA Corporation Device 22be\n           +-04.0  Intel Corporation Raptor Lake Dynamic Platform and Thermal Framework Processor Participant\n           +-14.0  Intel Corporation Alder Lake-S PCH USB 3.2 Gen 2x2 XHCI Controller\n           +-14.2  Intel Corporation Alder Lake-S PCH Shared SRAM\n           +-16.0  Intel Corporation Alder Lake-S PCH HECI Controller #1\n           +-16.3  Intel Corporation Device 7aeb\n           +-17.0  Intel Corporation Alder Lake-S PCH SATA Controller [AHCI Mode]\n           +-1a.0-[02]----00.0  Samsung Electronics Co Ltd NVMe SSD Controller PM9A1/PM9A3/980PRO\n           +-1c.0-[03]----00.0  Realtek Semiconductor Co., Ltd. RTL8852BE PCIe 802.11ax Wireless Network Controller\n           +-1f.0  Intel Corporation Device 7a88\n           +-1f.3  Intel Corporation Alder Lake-S HD Audio Controller\n           +-1f.4  Intel Corporation Alder Lake-S PCH SMBus Controller\n           +-1f.5  Intel Corporation Alder Lake-S PCH SPI Controller\n           \\-1f.6  Intel Corporation Ethernet Connection (17) I219-LM"
+            }
+          ]
+        },
+        "PCIe Power (6-pin/8-pin)": {
+          "status": "not_queryable",
+          "commands": [
+            {
+              "label": "physical connector",
+              "status": "not_queryable",
+              "note": "NOT OS-QUERYABLE (physical connector/rail -- no software interface exists)"
+            }
+          ]
+        },
+        "12VHPWR Power": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "draw only, not connector type",
+              "status": "ok",
+              "output": "==============NVSMI LOG==============\n\nTimestamp                                              : Wed Sep 23 16:50:39 2026\nDriver Version                                         : 595.84\nCUDA Version                                           : 13.2\n\nAttached GPUs                                          : 1\nGPU 00000000:01:00.0\n    GPU Power Readings\n        Average Power Draw                             : N/A\n        Instantaneous Power Draw                       : N/A\n        Current Power Limit                            : 115.00 W\n        Requested Power Limit                          : 115.00 W\n        Default Power Limit                            : 115.00 W\n        Min Power Limit                                : 90.00 W\n        Max Power Limit                                : 125.00 W\n    Power Samples\n        Duration                                       : 10.50 sec\n        Number of Samples                              : 119\n        Max                                            : 53.07 W\n        Min                                            : 52.07 W\n        Avg                                            : 52.13 W\n    GPU Memory Power Readings \n        Average Power Draw                             : N/A\n        Instantaneous Power Draw                       : N/A\n    Module Power Readings\n        Average Power Draw                             : N/A\n        Instantaneous Power Draw                       : N/A\n        Current Power Limit                            :"
+            },
+            {
+              "label": "direct instantaneous/average power draw query (bypasses the full -q dump)",
+              "status": "ok",
+              "output": "[N/A], [N/A], [N/A], 115.00 W"
+            }
+          ]
+        },
+        "GPU Direct Storage (GDS)": {
+          "status": "unavailable",
+          "commands": [
+            {
+              "label": "nvidia-fs module",
+              "status": "no_data"
+            }
+          ]
+        },
+        "PCIe DMA": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "DMA capability in PCIe config space",
+              "status": "no_data"
+            },
+            {
+              "label": "IOMMU/DMAR fault or remapping log entries referencing the GPU's PCI bus address",
+              "status": "ok",
+              "output": "Sep 23 15:15:23 rvu-ThinkStation-P2-Tower kernel: ACPI: DMAR 0x0000000070A2E000 000050 (v01 LENOVO TC-S0I   00001740      01000013)\nSep 23 15:15:23 rvu-ThinkStation-P2-Tower kernel: ACPI: Reserving DMAR table memory at [mem 0x70a2e000-0x70a2e04f]\nSep 23 15:15:23 rvu-ThinkStation-P2-Tower kernel: DMAR: Host address width 39\nSep 23 15:15:23 rvu-ThinkStation-P2-Tower kernel: DMAR: DRHD base: 0x000000fed91000 flags: 0x1\nSep 23 15:15:23 rvu-ThinkStation-P2-Tower kernel: DMAR: dmar0: reg_base_addr fed91000 ver 5:0 cap d2008c40660462 ecap f050da\nSep 23 15:15:23 rvu-ThinkStation-P2-Tower kernel: DMAR-IR: IOAPIC id 2 under DRHD base  0xfed91000 IOMMU 0\nSep 23 15:15:23 rvu-ThinkStation-P2-Tower kernel: DMAR-IR: HPET id 0 under DRHD base 0xfed91000\nSep 23 15:15:23 rvu-ThinkStation-P2-Tower kernel: DMAR-IR: Queued invalidation will be enabled to support x2apic and Intr-remapping.\nSep 23 15:15:23 rvu-ThinkStation-P2-Tower kernel: DMAR-IR: Enabled IRQ remapping in x2apic mode\nSep 23 15:15:23 rvu-ThinkStation-P2-Tower kernel: pci 0000:01:00.0: [10de:2882] type 00 class 0x030000 PCIe Legacy Endpoint\nSep 23 15:15:23 rvu-ThinkStation-P2-Tower kernel: pci 0000:01:00.0: BAR 0 [mem 0x81000000-0x81ffffff]\nSep 23 15:15:23 rvu-ThinkStation-P2-Tower kernel: pci 0000:01:00.0: BAR 1 [mem 0x4000000000-0x41ffffffff 64bit pref]\nSep 23 15:15:23 rvu-ThinkStation-P2-Tower kernel: pci 0000:01:00.0: BAR 3 [mem 0x4200000000-0x4201ffffff 64bit pref]\nSep 23 15:15:23 rvu-ThinkStation-P2-Tower kernel: pci 0000:01:0"
+            }
+          ]
+        },
+        "BAR Registers (MMIO BAR)": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "PCI BAR memory regions",
+              "status": "ok",
+              "output": "Region 0: Memory at 81000000 (32-bit, non-prefetchable) [size=16M]\n\tRegion 1: Memory at 4000000000 (64-bit, prefetchable) [size=8G]\n\tRegion 3: Memory at 4200000000 (64-bit, prefetchable) [size=32M]\n\tRegion 5: I/O ports at 4000 [size=128]"
+            }
+          ]
+        },
+        "RDMA": {
+          "status": "unavailable",
+          "commands": [
+            {
+              "label": "RDMA devices",
+              "status": "no_data"
+            }
+          ]
+        },
+        "GPU Direct RDMA": {
+          "status": "unavailable",
+          "commands": [
+            {
+              "label": "nvidia_peermem module",
+              "status": "no_data"
+            }
+          ]
+        },
+        "I2C Bus": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "I2C adapters",
+              "status": "ok",
+              "output": "i2c-0\tunknown   \tSMBus I801 adapter at 0000:00:1f.4\tN/A\ni2c-1\tunknown   \tNVIDIA i2c adapter 1 at 1:00.0  \tN/A\ni2c-2\tunknown   \tNVIDIA i2c adapter 2 at 1:00.0  \tN/A\ni2c-3\tunknown   \tNVIDIA i2c adapter 3 at 1:00.0  \tN/A\ni2c-4\tunknown   \tNVIDIA i2c adapter 4 at 1:00.0  \tN/A\ni2c-5\tunknown   \tNVIDIA i2c adapter 5 at 1:00.0  \tN/A\ni2c-6\tunknown   \tNVIDIA i2c adapter 6 at 1:00.0  \tN/A"
+            }
+          ]
+        },
+        "Thermal Sensors": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "GPU temperature",
+              "status": "ok",
+              "output": "==============NVSMI LOG==============\n\nTimestamp                                              : Wed Sep 23 16:50:39 2026\nDriver Version                                         : 595.84\nCUDA Version                                           : 13.2\n\nAttached GPUs                                          : 1\nGPU 00000000:01:00.0\n    Temperature\n        GPU Current Temp                               : 40 C\n        GPU T.Limit Temp                               : 43 C\n        GPU Shutdown T.Limit Temp                      : -7 C\n        GPU Slowdown T.Limit Temp                      : -2 C\n        GPU Max Operating T.Limit Temp                 : 0 C\n        GPU Target Temperature                         : 83 C\n        Memory Current Temp                            : N/A\n        Memory Max Operating T.Limit Temp              : N/A\n\ncoretemp-isa-0000\nAdapter: ISA adapter\nPackage id 0:  +48.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 0:        +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 4:        +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 8:        +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 12:       +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 16:       +47.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 20:       +42.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 24:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 28:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 32:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 33:       +45.0\u00b0C  (high = +80.0\u00b0C, cr"
+            }
+          ]
+        },
+        "TPM Interface": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "TPM device node",
+              "status": "ok",
+              "output": "crw-rw---- 1 tss root  10,   224 Sep 23 15:15 /dev/tpm0\ncrw-rw---- 1 tss tss  252, 65536 Sep 23 15:15 /dev/tpmrm0"
+            }
+          ]
+        }
+      },
+      "IO_Controller": {
+        "PCIe Switch Fabric": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "PCIe topology tree",
+              "status": "ok",
+              "output": "-[0000:00]-+-00.0  Intel Corporation Device a740\n           +-01.0-[01]--+-00.0  NVIDIA Corporation AD107 [GeForce RTX 4060]\n           |            \\-00.1  NVIDIA Corporation Device 22be\n           +-04.0  Intel Corporation Raptor Lake Dynamic Platform and Thermal Framework Processor Participant\n           +-14.0  Intel Corporation Alder Lake-S PCH USB 3.2 Gen 2x2 XHCI Controller\n           +-14.2  Intel Corporation Alder Lake-S PCH Shared SRAM\n           +-16.0  Intel Corporation Alder Lake-S PCH HECI Controller #1\n           +-16.3  Intel Corporation Device 7aeb\n           +-17.0  Intel Corporation Alder Lake-S PCH SATA Controller [AHCI Mode]\n           +-1a.0-[02]----00.0  Samsung Electronics Co Ltd NVMe SSD Controller PM9A1/PM9A3/980PRO\n           +-1c.0-[03]----00.0  Realtek Semiconductor Co., Ltd. RTL8852BE PCIe 802.11ax Wireless Network Controller\n           +-1f.0  Intel Corporation Device 7a88\n           +-1f.3  Intel Corporation Alder Lake-S HD Audio Controller\n           +-1f.4  Intel Corporation Alder Lake-S PCH SMBus Controller\n           +-1f.5  Intel Corporation Alder Lake-S PCH SPI Controller\n           \\-1f.6  Intel Corporation Ethernet Connection (17) I219-LM"
+            }
+          ]
+        },
+        "PCIe Lanes": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "link width/speed per device",
+              "status": "ok",
+              "output": "LnkCap:\tPort #2, Speed 32GT/s, Width x16, ASPM L1, Exit Latency L1 <16us\n\t\tLnkSta:\tSpeed 2.5GT/s, Width x8\n\t\tLnkCap2: Supported Link Speeds: 2.5-32GT/s, Crosslink- Retimer+ 2Retimers+ DRS-\n\t\tLnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete+ EqualizationPhase1+\n\t\tLnkCap:\tPort #25, Speed 16GT/s, Width x4, ASPM L1, Exit Latency L1 <64us\n\t\tLnkSta:\tSpeed 16GT/s, Width x4\n\t\tLnkCap2: Supported Link Speeds: 2.5-16GT/s, Crosslink- Retimer+ 2Retimers+ DRS-\n\t\tLnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete+ EqualizationPhase1+\n\t\tLnkCap:\tPort #8, Speed 8GT/s, Width x1, ASPM L1, Exit Latency L1 <64us\n\t\tLnkSta:\tSpeed 2.5GT/s, Width x1\n\t\tLnkCap2: Supported Link Speeds: 2.5-8GT/s, Crosslink- Retimer+ 2Retimers+ DRS-\n\t\tLnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-\n\t\tLnkCap:\tPort #0, Speed 16GT/s, Width x8, ASPM L1, Exit Latency L1 <4us\n\t\tLnkSta:\tSpeed 2.5GT/s (downgraded), Width x8\n\t\tLnkCap2: Supported Link Speeds: 2.5-16GT/s, Crosslink- Retimer+ 2Retimers+ DRS-\n\t\tLnkSta2: Current De-emphasis Level: -6dB, EqualizationComplete+ EqualizationPhase1+\n\t\tLnkCap:\tPort #0, Speed 16GT/s, Width x8, ASPM L1, Exit Latency L1 <4us\n\t\tLnkSta:\tSpeed 2.5GT/s (downgraded), Width x8\n\t\tLnkSta2: Current De-emphasis Level: -6dB, EqualizationComplete- EqualizationPhase1-\n\t\tLnkCap:\tPort #0, Speed 16GT/s, Width x4, ASPM L1, Exit Latency L1 <64us\n\t\tLnkSta:\tSpeed 16GT/s, Width x4\n\t\tLnkCap2: Supported Link Speeds: 2.5-16GT/s, Crosslink- Retimer+ 2R"
+            }
+          ]
+        },
+        "MMIO Mapping": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "system memory-mapped I/O map",
+              "status": "ok",
+              "output": "00000000-00000000 : Reserved\n00000000-00000000 : System RAM\n00000000-00000000 : Reserved\n00000000-00000000 : System RAM\n00000000-00000000 : Reserved\n  00000000-00000000 : PCI Bus 0000:00\n  00000000-00000000 : PCI Bus 0000:00\n  00000000-00000000 : System ROM\n00000000-00000000 : System RAM\n00000000-00000000 : Reserved\n00000000-00000000 : System RAM\n00000000-00000000 : Reserved\n00000000-00000000 : System RAM\n00000000-00000000 : Reserved\n00000000-00000000 : ACPI Tables\n00000000-00000000 : ACPI Non-volatile Storage\n00000000-00000000 : Reserved\n00000000-00000000 : System RAM\n00000000-00000000 : Reserved\n00000000-00000000 : Reserved\n00000000-00000000 : PCI Bus 0000:00\n  00000000-00000000 : 0000:00:1f.5\n    00000000-00000000 : spi_intel_pci\n  00000000-00000000 : PCI Bus 0000:01\n    00000000-00000000 : 0000:01:00.0\n      00000000-00000000 : nvidia\n    00000000-00000000 : 0000:01:00.0\n    00000000-00000000 : 0000:01:00.1\n      00000000-00000000 : ICH HD audio\n  00000000-00000000 : PCI Bus 0000:03\n    00000000-00000000 : 0000:03:00.0\n      00000000-00000000 : rtw89_pci\n  00000000-00000000 : PCI Bus 0000:02\n    00000000-00000000 : 0000:02:00.0\n      00000000-00000000 : nvme\n  00000000-00000000 : 0000:00:1f.6\n    00000000-00000000 : e1000e\n  00000000-00000000 : 0000:00:17.0\n    00000000-00000000 : ahci\n  00000000-00000000 : 0000:00:17.0\n    00000000-00000000 : ahci\n  00000000-00000000 : 0000:00:17.0\n    00000000-00000000 : ahci\n  00000000-00000000 : 0000:00:16.3\n00000000-00000000 : PCI EC"
+            }
+          ]
+        },
+        "BAR Registers (MMIO BAR)": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "all device BARs",
+              "status": "ok",
+              "output": "Region 0: Memory at 4202100000 (64-bit, non-prefetchable) [size=128K]\n\tRegion 0: Memory at 4202120000 (64-bit, non-prefetchable) [size=64K]\n\tRegion 0: Memory at 4202134000 (64-bit, non-prefetchable) [disabled] [size=16K]\n\tRegion 2: Memory at 420213a000 (64-bit, non-prefetchable) [disabled] [size=4K]\n\tRegion 0: Memory at 4202139000 (64-bit, non-prefetchable) [size=4K]\n\tRegion 1: Memory at 82324000 (32-bit, non-prefetchable) [size=4K]\n\tRegion 0: Memory at 82320000 (32-bit, non-prefetchable) [size=8K]\n\tRegion 1: Memory at 82323000 (32-bit, non-prefetchable) [size=256]\n\tRegion 5: Memory at 82322000 (32-bit, non-prefetchable) [size=2K]\n\tRegion 0: Memory at 4202130000 (64-bit, non-prefetchable) [size=16K]\n\tRegion 4: Memory at 4202000000 (64-bit, non-prefetchable) [size=1M]\n\tRegion 0: Memory at 4202138000 (64-bit, non-prefetchable) [size=256]\n\tRegion 0: Memory at 80800000 (32-bit, non-prefetchable) [size=4K]\n\tRegion 0: Memory at 82300000 (32-bit, non-prefetchable) [size=128K]\n\tRegion 0: Memory at 81000000 (32-bit, non-prefetchable) [size=16M]\n\tRegion 1: Memory at 4000000000 (64-bit, prefetchable) [size=8G]\n\tRegion 3: Memory at 4200000000 (64-bit, prefetchable) [size=32M]\n\tRegion 0: Memory at 82080000 (32-bit, non-prefetchable) [size=16K]\n\tRegion 0: Memory at 82200000 (64-bit, non-prefetchable) [size=16K]\n\tRegion 2: Memory at 82100000 (64-bit, non-prefetchable) [size=1M]"
+            }
+          ]
+        },
+        "DMI (Direct Media Interface)": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "chipset/root complex link",
+              "status": "ok",
+              "output": "-[0000:00]-+-00.0  Intel Corporation Device a740\n           +-01.0-[01]--+-00.0  NVIDIA Corporation AD107 [GeForce RTX 4060]\n           |            \\-00.1  NVIDIA Corporation Device 22be\n           +-04.0  Intel Corporation Raptor Lake Dynamic Platform and Thermal Framework Processor Participant\n           +-14.0  Intel Corporation Alder Lake-S PCH USB 3.2 Gen 2x2 XHCI Controller\n           +-14.2  Intel Corporation Alder Lake-S PCH Shared SRAM\n           +-16.0  Intel Corporation Alder Lake-S PCH HECI Controller #1\n           +-16.3  Intel Corporation Device 7aeb\n           +-17.0  Intel Corporation Alder Lake-S PCH SATA Controller [AHCI Mode]\n           +-1a.0-[02]----00.0  Samsung Electronics Co Ltd NVMe SSD Controller PM9A1/PM9A3/980PRO\n           +-1c.0-[03]----00.0  Realtek Semiconductor Co., Ltd. RTL8852BE PCIe 802.11ax Wireless Network Controller\n           +-1f.0  Intel Corporation Device 7a88\n           +-1f.3  Intel Corporation Alder Lake-S HD Audio Controller\n           +-1f.4  Intel Corporation Alder Lake-S PCH SMBus Controller\n           +-1f.5  Intel Corporation Alder Lake-S PCH SPI Controller\n           \\-1f.6  Intel Corporation Ethernet Connection (17) I219-LM"
+            }
+          ]
+        },
+        "SATA Controller": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "SATA controller in chipset",
+              "status": "ok",
+              "output": "00:17.0 SATA controller [0106]: Intel Corporation Alder Lake-S PCH SATA Controller [AHCI Mode] [8086:7ae2] (rev 11)\n\tDeviceName: Onboard - SATA\n\tSubsystem: Lenovo Alder Lake-S PCH SATA Controller [AHCI Mode] [17aa:1064]"
+            }
+          ]
+        },
+        "SAS Controller": {
+          "status": "unavailable",
+          "commands": [
+            {
+              "label": "SAS controller",
+              "status": "no_data"
+            },
+            {
+              "label": "SAS HBA via PCI class code 0107 (cleaner detection than name grep -- catches HBAs whose string ID omits 'SAS')",
+              "status": "no_data"
+            }
+          ]
+        },
+        "Chipset Power Rail": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "chipset voltage via sensors (if exposed)",
+              "status": "ok",
+              "output": "coretemp-isa-0000\nAdapter: ISA adapter\nPackage id 0:  +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 0:        +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 4:        +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 8:        +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 12:       +43.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 16:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 20:       +43.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 24:       +43.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 28:       +43.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 32:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 33:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 34:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 35:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 36:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 37:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 38:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 39:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 40:       +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 41:       +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 42:       +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 43:       +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\n\nacpitz-acpi-0\nAdapter: ACPI interface\ntemp1:        +27.8\u00b0C  \n\nnvme-pci-0200\nAdapter: PCI adapter\nComposite:    +32.9\u00b0C  (low  = -273.1\u00b0C, high = +82.8\u00b0C)\n                       (crit = +84.8\u00b0C)\nSensor 1:     +32.9\u00b0C  (low  = -273.1\u00b0C, high ="
+            },
+            {
+              "label": "SMBIOS voltage probe (DMI type 26)",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0013, DMI type 26, 22 bytes\nVoltage Probe\n\tDescription: Voltage Probe #1\n\tLocation: Motherboard\n\tStatus: OK\n\tMaximum Value: Unknown\n\tMinimum Value: Unknown\n\tResolution: Unknown\n\tTolerance: Unknown\n\tAccuracy: Unknown\n\tOEM-specific Information: 0x00000000\n\tNominal Value: Unknown\n\nHandle 0x0014, DMI type 26, 22 bytes\nVoltage Probe\n\tDescription: Voltage Probe #2\n\tLocation: Motherboard\n\tStatus: OK\n\tMaximum Value: Unknown\n\tMinimum Value: Unknown\n\tResolution: Unknown\n\tTolerance: Unknown\n\tAccuracy: Unknown\n\tOEM-specific Information: 0x00000000\n\tNominal Value: Unknown"
+            }
+          ]
+        },
+        "eSPI Bus": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "eSPI trace in kernel log",
+              "status": "no_data"
+            },
+            {
+              "label": "eSPI in kernel ring buffer (journalctl fallback)",
+              "status": "no_data"
+            },
+            {
+              "label": "LPC/ISA bridge fallback -- pre-eSPI/legacy platforms surface the same low-pin-count bus as an ISA bridge device",
+              "status": "ok",
+              "output": "00:1f.0 ISA bridge [0601]: Intel Corporation Device [8086:7a88] (rev 11)"
+            }
+          ]
+        },
+        "BIOS Region": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "BIOS/firmware info",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0000, DMI type 0, 26 bytes\nBIOS Information\n\tVendor: LENOVO\n\tVersion: S0IKT74A\n\tRelease Date: 05/14/2025\n\tAddress: 0xF0000\n\tRuntime Size: 64 kB\n\tROM Size: 0 MB\n\tCharacteristics:\n\t\tPCI is supported\n\t\tBIOS is upgradeable\n\t\tBIOS shadowing is allowed\n\t\tBoot from CD is supported\n\t\tSelectable boot is supported\n\t\tBIOS ROM is socketed\n\t\tEDD is supported\n\t\tACPI is supported\n\t\tBIOS boot specification is supported\n\t\tTargeted content distribution is supported\n\t\tUEFI is supported\n\tBIOS Revision: 1.116\n\tFirmware Revision: 1.36\n\nHandle 0x0011, DMI type 13, 22 bytes\nBIOS Language Information\n\tLanguage Description Format: Long\n\tInstallable Languages: 4\n\t\ten|US|iso8859-1\n\t\tfr|FR|iso8859-1\n\t\tru|RU|iso8859-5\n\t\tzh|CN|unicode\n\tCurrently Installed Language: en|US|iso8859-1"
+            }
+          ]
+        },
+        "Chassis State (DMI)": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "chassis boot-up/power/thermal state",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0003, DMI type 3, 22 bytes\nChassis Information\n\tManufacturer: LENOVO\n\tType: Desktop\n\tLock: Not Present\n\tVersion: None\n\tSerial Number: PG04SFBZ\n\tAsset Tag:  \n\tBoot-up State: Safe\n\tPower Supply State: Safe\n\tThermal State: Safe\n\tSecurity Status: None\n\tOEM Information: 0x00000000\n\tHeight: Unspecified\n\tNumber Of Power Cords: 1\n\tContained Elements: 0\n\tSKU Number: Default string"
+            }
+          ]
+        }
+      },
+      "MGMT": {
+        "SMBus": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "SMBus/I2C adapters",
+              "status": "ok",
+              "output": "i2c-0\tunknown   \tSMBus I801 adapter at 0000:00:1f.4\tN/A\ni2c-1\tunknown   \tNVIDIA i2c adapter 1 at 1:00.0  \tN/A\ni2c-2\tunknown   \tNVIDIA i2c adapter 2 at 1:00.0  \tN/A\ni2c-3\tunknown   \tNVIDIA i2c adapter 3 at 1:00.0  \tN/A\ni2c-4\tunknown   \tNVIDIA i2c adapter 4 at 1:00.0  \tN/A\ni2c-5\tunknown   \tNVIDIA i2c adapter 5 at 1:00.0  \tN/A\ni2c-6\tunknown   \tNVIDIA i2c adapter 6 at 1:00.0  \tN/A"
+            }
+          ]
+        },
+        "SPI Flash": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "SPI bus devices",
+              "status": "ok",
+              "output": "spi0.0"
+            }
+          ]
+        },
+        "I2C Bus": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "I2C adapters",
+              "status": "ok",
+              "output": "i2c-0\tunknown   \tSMBus I801 adapter at 0000:00:1f.4\tN/A\ni2c-1\tunknown   \tNVIDIA i2c adapter 1 at 1:00.0  \tN/A\ni2c-2\tunknown   \tNVIDIA i2c adapter 2 at 1:00.0  \tN/A\ni2c-3\tunknown   \tNVIDIA i2c adapter 3 at 1:00.0  \tN/A\ni2c-4\tunknown   \tNVIDIA i2c adapter 4 at 1:00.0  \tN/A\ni2c-5\tunknown   \tNVIDIA i2c adapter 5 at 1:00.0  \tN/A\ni2c-6\tunknown   \tNVIDIA i2c adapter 6 at 1:00.0  \tN/A"
+            }
+          ]
+        },
+        "I2C Thermal Bus": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "sensors over I2C",
+              "status": "ok",
+              "output": "coretemp-isa-0000\nAdapter: ISA adapter\nPackage id 0:  +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 0:        +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 4:        +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 8:        +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 12:       +43.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 16:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 20:       +43.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 24:       +43.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 28:       +43.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 32:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 33:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 34:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 35:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 36:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 37:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 38:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 39:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 40:       +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 41:       +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 42:       +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 43:       +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\n\nacpitz-acpi-0\nAdapter: ACPI interface\ntemp1:        +27.8\u00b0C  \n\nnvme-pci-0200\nAdapter: PCI adapter\nComposite:    +32.9\u00b0C  (low  = -273.1\u00b0C, high = +82.8\u00b0C)\n                       (crit = +84.8\u00b0C)\nSensor 1:     +32.9\u00b0C  (low  = -273.1\u00b0C, high ="
+            }
+          ]
+        },
+        "LPC Bus": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "LPC/ISA bridge",
+              "status": "ok",
+              "output": "00:1f.0 ISA bridge [0601]: Intel Corporation Device [8086:7a88] (rev 11)"
+            }
+          ]
+        },
+        "PMBus": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "PMBus devices via I2C / IPMI",
+              "status": "ok",
+              "output": "i2c-0\tunknown   \tSMBus I801 adapter at 0000:00:1f.4\tN/A\ni2c-1\tunknown   \tNVIDIA i2c adapter 1 at 1:00.0  \tN/A\ni2c-2\tunknown   \tNVIDIA i2c adapter 2 at 1:00.0  \tN/A\ni2c-3\tunknown   \tNVIDIA i2c adapter 3 at 1:00.0  \tN/A\ni2c-4\tunknown   \tNVIDIA i2c adapter 4 at 1:00.0  \tN/A\ni2c-5\tunknown   \tNVIDIA i2c adapter 5 at 1:00.0  \tN/A\ni2c-6\tunknown   \tNVIDIA i2c adapter 6 at 1:00.0  \tN/A"
+            },
+            {
+              "label": "bound pmbus kernel driver check -- confirms whether any device is actually claimed by the pmbus hwmon driver",
+              "status": "no_data"
+            }
+          ]
+        },
+        "Thermal Sensors": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "all thermal sensors",
+              "status": "ok",
+              "output": "coretemp-isa-0000\nAdapter: ISA adapter\nPackage id 0:  +48.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 0:        +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 4:        +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 8:        +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 12:       +43.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 16:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 20:       +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 24:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 28:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 32:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 33:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 34:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 35:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 36:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 37:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 38:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 39:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 40:       +47.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 41:       +47.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 42:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 43:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\n\nacpitz-acpi-0\nAdapter: ACPI interface\ntemp1:        +27.8\u00b0C  \n\nnvme-pci-0200\nAdapter: PCI adapter\nComposite:    +32.9\u00b0C  (low  = -273.1\u00b0C, high = +82.8\u00b0C)\n                       (crit = +84.8\u00b0C)\nSensor 1:     +32.9\u00b0C  (low  = -273.1\u00b0C, high ="
+            }
+          ]
+        },
+        "TPM Sensor": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "TPM presence/capabilities",
+              "status": "ok",
+              "output": "crw-rw---- 1 tss root  10,   224 Sep 23 15:15 /dev/tpm0\ncrw-rw---- 1 tss tss  252, 65536 Sep 23 15:15 /dev/tpmrm0"
+            }
+          ]
+        },
+        "Dedicated IPMI Port": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "BMC LAN configuration",
+              "status": "no_data"
+            },
+            {
+              "label": "IPMI device presence per SMBIOS (DMI type 38) regardless of driver binding -- confirms hardware absence vs. just no driver",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode."
+            }
+          ]
+        },
+        "Firmware Flash": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "firmware/BIOS info + updatable devices",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0000, DMI type 0, 26 bytes\nBIOS Information\n\tVendor: LENOVO\n\tVersion: S0IKT74A\n\tRelease Date: 05/14/2025\n\tAddress: 0xF0000\n\tRuntime Size: 64 kB\n\tROM Size: 0 MB\n\tCharacteristics:\n\t\tPCI is supported\n\t\tBIOS is upgradeable\n\t\tBIOS shadowing is allowed\n\t\tBoot from CD is supported\n\t\tSelectable boot is supported\n\t\tBIOS ROM is socketed\n\t\tEDD is supported\n\t\tACPI is supported\n\t\tBIOS boot specification is supported\n\t\tTargeted content distribution is supported\n\t\tUEFI is supported\n\tBIOS Revision: 1.116\n\tFirmware Revision: 1.36\n\nHandle 0x0011, DMI type 13, 22 bytes\nBIOS Language Information\n\tLanguage Description Format: Long\n\tInstallable Languages: 4\n\t\ten|US|iso8859-1\n\t\tfr|FR|iso8859-1\n\t\tru|RU|iso8859-5\n\t\tzh|CN|unicode\n\tCurrently Installed Language: en|US|iso8859-1\n\nLENOVO 30FRS02N00\n\u2502\n\u251c\u2500AD107 [GeForce RTX 4060]:\n\u2502     Device ID:          ce4c74a5188d5b9cdb1e72ed32dad2d313c1c999\n\u2502     Current version:    a1\n\u2502     Vendor:             NVIDIA Corporation (PCI:0x10DE, PCI:0x8086)\n\u2502     GUIDs:              e6c03665-6711-5534-a6b4-5acf82735510 \u2190 PCI\\VEN_10DE&DEV_2882\n\u2502                         9662bfb1-fa1d-525d-b45d-2cf2729a39e9 \u2190 PCI\\VEN_10DE&DEV_2882&SUBSYS_73772100\n\u2502                         ce3effe2-609e-5118-9430-9dd9c19c492a \u2190 PCI\\VEN_8086&DEV_A70D\n\u2502                         0da38c5b-0fa9-51d0-aa3b-de4a5d552e7"
+            }
+          ]
+        },
+        "Chassis State (DMI)": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "chassis boot-up/power/thermal/security state",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0003, DMI type 3, 22 bytes\nChassis Information\n\tManufacturer: LENOVO\n\tType: Desktop\n\tLock: Not Present\n\tVersion: None\n\tSerial Number: PG04SFBZ\n\tAsset Tag:  \n\tBoot-up State: Safe\n\tPower Supply State: Safe\n\tThermal State: Safe\n\tSecurity Status: None\n\tOEM Information: 0x00000000\n\tHeight: Unspecified\n\tNumber Of Power Cords: 1\n\tContained Elements: 0\n\tSKU Number: Default string"
+            }
+          ]
+        },
+        "Cooling Device (DMI)": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "SMBIOS fan/cooling probes incl. nominal RPM",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0015, DMI type 27, 15 bytes\nCooling Device\n\tTemperature Probe Handle: 0x0000\n\tType: Power Supply Fan\n\tStatus: OK\n\tOEM-specific Information: 0x00000000\n\tNominal Speed: Unknown Or Non-rotating\n\tDescription: Cooling device #1\n\nHandle 0x0016, DMI type 27, 15 bytes\nCooling Device\n\tTemperature Probe Handle: 0x0000\n\tType: Power Supply Fan\n\tStatus: OK\n\tOEM-specific Information: 0x00000000\n\tNominal Speed: Unknown Or Non-rotating\n\tDescription: Cooling device #2\n\nHandle 0x0017, DMI type 27, 15 bytes\nCooling Device\n\tTemperature Probe Handle: 0x0000\n\tType: Unknown\n\tStatus: OK\n\tOEM-specific Information: 0x00000000\n\tNominal Speed: Unknown Or Non-rotating\n\tDescription: Cooling device #3"
+            }
+          ]
+        }
+      },
+      "NIC": {
+        "PCIe x8/x16": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "NIC link speed/width",
+              "status": "ok",
+              "output": "LnkCap:\tPort #0, Speed 2.5GT/s, Width x1, ASPM L0s L1, Exit Latency L0s <4us, L1 <64us\n\t\tLnkSta:\tSpeed 2.5GT/s, Width x1\n\t\tLnkCap2: Supported Link Speeds: 2.5GT/s, Crosslink- Retimer- 2Retimers- DRS-\n\t\tLnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-"
+            }
+          ]
+        },
+        "PCIe Lanes": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "same as above, all NICs",
+              "status": "ok",
+              "output": "LnkCap:\tPort #0, Speed 2.5GT/s, Width x1, ASPM L0s L1, Exit Latency L0s <4us, L1 <64us\n\t\tLnkCtl:\tASPM L1 Enabled; RCB 64 bytes, Disabled- CommClk+\n\t\tLnkSta:\tSpeed 2.5GT/s, Width x1\n\t\tLnkCap2: Supported Link Speeds: 2.5GT/s, Crosslink- Retimer- 2Retimers- DRS-\n\t\tLnkCtl2: Target Link Speed: 5GT/s, EnterCompliance- SpeedDis-\n\t\tLnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-"
+            }
+          ]
+        },
+        "PCIe Slot": {
+          "status": "unavailable",
+          "commands": [
+            {
+              "label": "physical slot ID for NIC (matched by PCI bus address, not name)",
+              "status": "no_data"
+            },
+            {
+              "label": "physical slot reported directly by the device's own PCIe capability (lspci 'Physical Slot' field) -- works even for on-package/soldered NICs absent from the DMI slot table",
+              "status": "no_data"
+            }
+          ]
+        },
+        "PCIe Slot Power": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "slot power budget (dmidecode)",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0009, DMI type 9, 17 bytes\nSystem Slot Information\n\tDesignation: Slot 1\n\tType: 32-bit PCI Express x1\n\tCurrent Usage: Available\n\tLength: Short\n\tID: 1\n\tCharacteristics:\n\t\t3.3 V is provided\n\t\tPME signal is supported\n\tBus Address: 0000:00:00.0\n\nHandle 0x000A, DMI type 9, 17 bytes\nSystem Slot Information\n\tDesignation: Slot 2\n\tType: 32-bit PCI Express x1\n\tCurrent Usage: Available\n\tLength: Short\n\tID: 1\n\tCharacteristics:\n\t\t3.3 V is provided\n\t\tPME signal is supported\n\tBus Address: 0000:00:00.0\n\nHandle 0x000B, DMI type 9, 17 bytes\nSystem Slot Information\n\tDesignation: Slot 3\n\tType: 32-bit PCI Express x1\n\tCurrent Usage: Available\n\tLength: Short\n\tID: 1\n\tCharacteristics:\n\t\t3.3 V is provided\n\t\tPME signal is supported\n\tBus Address: 0000:00:00.0\n\nHandle 0x000C, DMI type 9, 17 bytes\nSystem Slot Information\n\tDesignation: Slot 4\n\tType: 32-bit PCI Express x1\n\tCurrent Usage: Available\n\tLength: Short\n\tID: 1\n\tCharacteristics:\n\t\t3.3 V is provided\n\t\tPME signal is supported\n\tBus Address: 0000:00:00.0\n\nHandle 0x000D, DMI type 9, 17 bytes\nSystem Slot Information\n\tDesignation: Slot 5\n\tType: 32-bit PCI Express x1\n\tCurrent Usage: Available\n\tLength: Short\n\tID: 1\n\tCharacteristics:\n\t\t3.3 V is provided\n\t\tPME signal is supported\n\tBus Address: 0000:00:00.0"
+            }
+          ]
+        },
+        "DMA Ring Buffers": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "NIC ring buffer sizes (per interface)",
+              "status": "ok",
+              "output": "== eno1 ==\nRing parameters for eno1:\nPre-set maximums:\nRX:\t\t\t4096\nRX Mini:\t\tn/a\nRX Jumbo:\t\tn/a\nTX:\t\t\t4096\nTX push buff len:\tn/a\nCurrent hardware settings:\nRX:\t\t\t256\nRX Mini:\t\tn/a\nRX Jumbo:\t\tn/a\nTX:\t\t\t256\nRX Buf Len:\t\tn/a\nCQE Size:\t\tn/a\nTX Push:\t\toff\nRX Push:\t\toff\nTX push buff len:\tn/a\nTCP data split:\t\tn/a\n== wlp3s0 ==\nRing parameters for wlp3s0:\nPre-set maximums:\nRX:\t\t\tn/a\nRX Mini:\t\tn/a\nRX Jumbo:\t\tn/a\nTX:\t\t\tn/a\nTX push buff len:\tn/a\nCurrent hardware settings:\nRX:\t\t\tn/a\nRX Mini:\t\tn/a\nRX Jumbo:\t\tn/a\nTX:\t\t\tn/a\nRX Buf Len:\t\tn/a\nCQE Size:\t\tn/a\nTX Push:\t\toff\nRX Push:\t\toff\nTX push buff len:\tn/a\nTCP data split:\t\tn/a\n== ztdiyrjs6s =="
+            }
+          ]
+        },
+        "RDMA": {
+          "status": "unavailable",
+          "commands": [
+            {
+              "label": "RDMA-capable NICs",
+              "status": "no_data"
+            }
+          ]
+        },
+        "GPU Direct RDMA": {
+          "status": "unavailable",
+          "commands": [
+            {
+              "label": "peermem module for GPUDirect",
+              "status": "no_data"
+            }
+          ]
+        },
+        "BMC Shared NIC": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "check if a NIC is shared with BMC",
+              "status": "no_data"
+            },
+            {
+              "label": "IPMI/BMC presence per SMBIOS (DMI type 38) + LAN channel config -- confirms hardware absence vs. just no driver/no BMC configured",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode."
+            }
+          ]
+        },
+        "Dedicated IPMI Port": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "dedicated mgmt interface",
+              "status": "ok",
+              "output": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n2: eno1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000\n    link/ether d8:43:ae:e1:8b:24 brd ff:ff:ff:ff:ff:ff\n    altname enp0s31f6\n3: wlp3s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DORMANT group default qlen 1000\n    link/ether 44:fa:66:77:39:4d brd ff:ff:ff:ff:ff:ff\n4: ztdiyrjs6s: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2800 qdisc fq_codel state UNKNOWN mode DEFAULT group default qlen 1000\n    link/ether 92:1f:23:e1:95:0f brd ff:ff:ff:ff:ff:ff"
+            },
+            {
+              "label": "IPMI device presence per SMBIOS (DMI type 38) regardless of driver binding -- confirms hardware absence vs. just no driver",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode."
+            }
+          ]
+        }
+      },
+      "PSU": {
+        "PCIe Slot Power": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "max power per slot",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0009, DMI type 9, 17 bytes\nSystem Slot Information\n\tDesignation: Slot 1\n\tType: 32-bit PCI Express x1\n\tCurrent Usage: Available\n\tLength: Short\n\tID: 1\n\tCharacteristics:\n\t\t3.3 V is provided\n\t\tPME signal is supported\n\tBus Address: 0000:00:00.0\n\nHandle 0x000A, DMI type 9, 17 bytes\nSystem Slot Information\n\tDesignation: Slot 2\n\tType: 32-bit PCI Express x1\n\tCurrent Usage: Available\n\tLength: Short\n\tID: 1\n\tCharacteristics:\n\t\t3.3 V is provided\n\t\tPME signal is supported\n\tBus Address: 0000:00:00.0\n\nHandle 0x000B, DMI type 9, 17 bytes\nSystem Slot Information\n\tDesignation: Slot 3\n\tType: 32-bit PCI Express x1\n\tCurrent Usage: Available\n\tLength: Short\n\tID: 1\n\tCharacteristics:\n\t\t3.3 V is provided\n\t\tPME signal is supported\n\tBus Address: 0000:00:00.0\n\nHandle 0x000C, DMI type 9, 17 bytes\nSystem Slot Information\n\tDesignation: Slot 4\n\tType: 32-bit PCI Express x1\n\tCurrent Usage: Available\n\tLength: Short\n\tID: 1\n\tCharacteristics:\n\t\t3.3 V is provided\n\t\tPME signal is supported\n\tBus Address: 0000:00:00.0\n\nHandle 0x000D, DMI type 9, 17 bytes\nSystem Slot Information\n\tDesignation: Slot 5\n\tType: 32-bit PCI Express x1\n\tCurrent Usage: Available\n\tLength: Short\n\tID: 1\n\tCharacteristics:\n\t\t3.3 V is provided\n\t\tPME signal is supported\n\tBus Address: 0000:00:00.0"
+            }
+          ]
+        },
+        "12VHPWR Power": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "draw only, not wiring",
+              "status": "ok",
+              "output": "==============NVSMI LOG==============\n\nTimestamp                                              : Wed Sep 23 16:50:39 2026\nDriver Version                                         : 595.84\nCUDA Version                                           : 13.2\n\nAttached GPUs                                          : 1\nGPU 00000000:01:00.0\n    GPU Power Readings\n        Average Power Draw                             : N/A\n        Instantaneous Power Draw                       : N/A\n        Current Power Limit                            : 115.00 W\n        Requested Power Limit                          : 115.00 W\n        Default Power Limit                            : 115.00 W\n        Min Power Limit                                : 90.00 W\n        Max Power Limit                                : 125.00 W\n    Power Samples\n        Duration                                       : 10.50 sec\n        Number of Samples                              : 119\n        Max                                            : 53.07 W\n        Min                                            : 52.07 W\n        Avg                                            : 52.13 W\n    GPU Memory Power Readings \n        Average Power Draw                             : N/A\n        Instantaneous Power Draw                       : N/A\n    Module Power Readings\n        Average Power Draw                             : N/A\n        Instantaneous Power Draw                       : N/A\n        Current Power Limit                            :"
+            },
+            {
+              "label": "direct instantaneous/average power draw query (bypasses the full -q dump)",
+              "status": "ok",
+              "output": "[N/A], [N/A], [N/A], 115.00 W"
+            }
+          ]
+        },
+        "Molex Power": {
+          "status": "not_queryable",
+          "commands": [
+            {
+              "label": "physical connector",
+              "status": "not_queryable",
+              "note": "NOT OS-QUERYABLE (physical connector/rail -- no software interface exists)"
+            }
+          ]
+        },
+        "EPS 12V": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "12V rail via sensors/IPMI",
+              "status": "no_data"
+            },
+            {
+              "label": "SMBIOS voltage probe (DMI type 26)",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0013, DMI type 26, 22 bytes\nVoltage Probe\n\tDescription: Voltage Probe #1\n\tLocation: Motherboard\n\tStatus: OK\n\tMaximum Value: Unknown\n\tMinimum Value: Unknown\n\tResolution: Unknown\n\tTolerance: Unknown\n\tAccuracy: Unknown\n\tOEM-specific Information: 0x00000000\n\tNominal Value: Unknown\n\nHandle 0x0014, DMI type 26, 22 bytes\nVoltage Probe\n\tDescription: Voltage Probe #2\n\tLocation: Motherboard\n\tStatus: OK\n\tMaximum Value: Unknown\n\tMinimum Value: Unknown\n\tResolution: Unknown\n\tTolerance: Unknown\n\tAccuracy: Unknown\n\tOEM-specific Information: 0x00000000\n\tNominal Value: Unknown"
+            },
+            {
+              "label": "System Power Supply record cross-reference (DMI type 39 -- links to the Input Voltage Probe Handle feeding this rail)",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0023, DMI type 39, 22 bytes\nSystem Power Supply\n\tPower Unit Group: 1\n\tLocation: Default string\n\tName: Default string\n\tManufacturer: Default string\n\tSerial Number: Default string\n\tAsset Tag: Default string\n\tModel Part Number: Default string\n\tRevision: Default string\n\tMax Power Capacity: Unknown\n\tStatus: Present, OK\n\tType: Switching\n\tInput Voltage Range Switching: Auto-switch\n\tPlugged: Yes\n\tHot Replaceable: No\n\tInput Voltage Probe Handle: 0x0013\n\tCooling Device Handle: 0x0015\n\tInput Current Probe Handle: 0x0020\n\nHandle 0x0024, DMI type 39, 22 bytes\nSystem Power Supply\n\tPower Unit Group: 1\n\tLocation: Default string\n\tName: Default string\n\tManufacturer: Default string\n\tSerial Number: Default string\n\tAsset Tag: Default string\n\tModel Part Number: Default string\n\tRevision: Default string\n\tMax Power Capacity: Unknown\n\tStatus: Present, OK\n\tType: Switching\n\tInput Voltage Range Switching: Auto-switch\n\tPlugged: Yes\n\tHot Replaceable: No\n\tInput Voltage Probe Handle: 0x0014\n\tCooling Device Handle: 0x0016\n\tInput Current Probe Handle: 0x001F\n\nHandle 0x0025, DMI type 39, 22 bytes\nSystem Power Supply\n\tPower Unit Group: 1\n\tLocation: Default string\n\tName: Default string\n\tManufacturer: Default string\n\tSerial Number: Default string\n\tAsset Tag: Default string\n\tModel Part Number: Default string\n\tRevision: Default strin"
+            }
+          ]
+        },
+        "ATX12V": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "12V rail via sensors/IPMI",
+              "status": "no_data"
+            },
+            {
+              "label": "SMBIOS voltage probe (DMI type 26)",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0013, DMI type 26, 22 bytes\nVoltage Probe\n\tDescription: Voltage Probe #1\n\tLocation: Motherboard\n\tStatus: OK\n\tMaximum Value: Unknown\n\tMinimum Value: Unknown\n\tResolution: Unknown\n\tTolerance: Unknown\n\tAccuracy: Unknown\n\tOEM-specific Information: 0x00000000\n\tNominal Value: Unknown\n\nHandle 0x0014, DMI type 26, 22 bytes\nVoltage Probe\n\tDescription: Voltage Probe #2\n\tLocation: Motherboard\n\tStatus: OK\n\tMaximum Value: Unknown\n\tMinimum Value: Unknown\n\tResolution: Unknown\n\tTolerance: Unknown\n\tAccuracy: Unknown\n\tOEM-specific Information: 0x00000000\n\tNominal Value: Unknown"
+            },
+            {
+              "label": "System Power Supply record cross-reference (DMI type 39 -- links to the Input Voltage Probe Handle feeding this rail)",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0023, DMI type 39, 22 bytes\nSystem Power Supply\n\tPower Unit Group: 1\n\tLocation: Default string\n\tName: Default string\n\tManufacturer: Default string\n\tSerial Number: Default string\n\tAsset Tag: Default string\n\tModel Part Number: Default string\n\tRevision: Default string\n\tMax Power Capacity: Unknown\n\tStatus: Present, OK\n\tType: Switching\n\tInput Voltage Range Switching: Auto-switch\n\tPlugged: Yes\n\tHot Replaceable: No\n\tInput Voltage Probe Handle: 0x0013\n\tCooling Device Handle: 0x0015\n\tInput Current Probe Handle: 0x0020\n\nHandle 0x0024, DMI type 39, 22 bytes\nSystem Power Supply\n\tPower Unit Group: 1\n\tLocation: Default string\n\tName: Default string\n\tManufacturer: Default string\n\tSerial Number: Default string\n\tAsset Tag: Default string\n\tModel Part Number: Default string\n\tRevision: Default string\n\tMax Power Capacity: Unknown\n\tStatus: Present, OK\n\tType: Switching\n\tInput Voltage Range Switching: Auto-switch\n\tPlugged: Yes\n\tHot Replaceable: No\n\tInput Voltage Probe Handle: 0x0014\n\tCooling Device Handle: 0x0016\n\tInput Current Probe Handle: 0x001F\n\nHandle 0x0025, DMI type 39, 22 bytes\nSystem Power Supply\n\tPower Unit Group: 1\n\tLocation: Default string\n\tName: Default string\n\tManufacturer: Default string\n\tSerial Number: Default string\n\tAsset Tag: Default string\n\tModel Part Number: Default string\n\tRevision: Default strin"
+            }
+          ]
+        },
+        "Motherboard 24-pin ATX": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "system power supply info",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0023, DMI type 39, 22 bytes\nSystem Power Supply\n\tPower Unit Group: 1\n\tLocation: Default string\n\tName: Default string\n\tManufacturer: Default string\n\tSerial Number: Default string\n\tAsset Tag: Default string\n\tModel Part Number: Default string\n\tRevision: Default string\n\tMax Power Capacity: Unknown\n\tStatus: Present, OK\n\tType: Switching\n\tInput Voltage Range Switching: Auto-switch\n\tPlugged: Yes\n\tHot Replaceable: No\n\tInput Voltage Probe Handle: 0x0013\n\tCooling Device Handle: 0x0015\n\tInput Current Probe Handle: 0x0020\n\nHandle 0x0024, DMI type 39, 22 bytes\nSystem Power Supply\n\tPower Unit Group: 1\n\tLocation: Default string\n\tName: Default string\n\tManufacturer: Default string\n\tSerial Number: Default string\n\tAsset Tag: Default string\n\tModel Part Number: Default string\n\tRevision: Default string\n\tMax Power Capacity: Unknown\n\tStatus: Present, OK\n\tType: Switching\n\tInput Voltage Range Switching: Auto-switch\n\tPlugged: Yes\n\tHot Replaceable: No\n\tInput Voltage Probe Handle: 0x0014\n\tCooling Device Handle: 0x0016\n\tInput Current Probe Handle: 0x001F\n\nHandle 0x0025, DMI type 39, 22 bytes\nSystem Power Supply\n\tPower Unit Group: 1\n\tLocation: Default string\n\tName: Default string\n\tManufacturer: Default string\n\tSerial Number: Default string\n\tAsset Tag: Default string\n\tModel Part Number: Default string\n\tRevision: Default strin"
+            }
+          ]
+        },
+        "Standby 5VSB": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "5V standby rail",
+              "status": "no_data"
+            },
+            {
+              "label": "AC adapter / mains online state (laptop 5VSB proxy)",
+              "status": "no_data"
+            },
+            {
+              "label": "ACPI sleep-state / wake-source support as an indirect standby-rail activity indicator (desktops without a dedicated 5VSB sensor)",
+              "status": "ok",
+              "output": "s2idle [deep]\nDevice\tS-state\t  Status   Sysfs node\nPEG1\t  S4\t*enabled   pci:0000:00:01.0\nPEGP\t  S4\t*disabled  pci:0000:01:00.0\nPEG2\t  S4\t*disabled\nPEGP\t  S4\t*disabled\nPEG0\t  S4\t*disabled\nPEGP\t  S4\t*disabled\nSIO1\t  S3\t*disabled\nPS2K\t  S3\t*disabled\nPS2M\t  S3\t*disabled\nRP09\t  S4\t*disabled\nPXSX\t  S4\t*disabled\nRP10\t  S4\t*disabled\nPXSX\t  S4\t*disabled\nRP11\t  S4\t*disabled\nPXSX\t  S4\t*disabled\nRP12\t  S4\t*disabled\nPXSX\t  S4\t*disabled\nRP13\t  S4\t*disabled\nPXSX\t  S4\t*disabled"
+            }
+          ]
+        },
+        "PMBus": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "PMBus devices",
+              "status": "ok",
+              "output": "i2c-0\tunknown   \tSMBus I801 adapter at 0000:00:1f.4\tN/A\ni2c-1\tunknown   \tNVIDIA i2c adapter 1 at 1:00.0  \tN/A\ni2c-2\tunknown   \tNVIDIA i2c adapter 2 at 1:00.0  \tN/A\ni2c-3\tunknown   \tNVIDIA i2c adapter 3 at 1:00.0  \tN/A\ni2c-4\tunknown   \tNVIDIA i2c adapter 4 at 1:00.0  \tN/A\ni2c-5\tunknown   \tNVIDIA i2c adapter 5 at 1:00.0  \tN/A\ni2c-6\tunknown   \tNVIDIA i2c adapter 6 at 1:00.0  \tN/A"
+            },
+            {
+              "label": "bound pmbus kernel driver check -- confirms whether any device is actually claimed by the pmbus hwmon driver",
+              "status": "no_data"
+            }
+          ]
+        },
+        "PMBus Alerts": {
+          "status": "unavailable",
+          "commands": [
+            {
+              "label": "power-related events in system event log",
+              "status": "no_data"
+            },
+            {
+              "label": "PMBus fault/alarm flags directly from a bound pmbus hwmon device, if one exists",
+              "status": "no_data"
+            }
+          ]
+        },
+        "Voltage Probes (DMI)": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "SMBIOS voltage rail probes",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0013, DMI type 26, 22 bytes\nVoltage Probe\n\tDescription: Voltage Probe #1\n\tLocation: Motherboard\n\tStatus: OK\n\tMaximum Value: Unknown\n\tMinimum Value: Unknown\n\tResolution: Unknown\n\tTolerance: Unknown\n\tAccuracy: Unknown\n\tOEM-specific Information: 0x00000000\n\tNominal Value: Unknown\n\nHandle 0x0014, DMI type 26, 22 bytes\nVoltage Probe\n\tDescription: Voltage Probe #2\n\tLocation: Motherboard\n\tStatus: OK\n\tMaximum Value: Unknown\n\tMinimum Value: Unknown\n\tResolution: Unknown\n\tTolerance: Unknown\n\tAccuracy: Unknown\n\tOEM-specific Information: 0x00000000\n\tNominal Value: Unknown"
+            }
+          ]
+        },
+        "Cooling Device (DMI)": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "SMBIOS fan/cooling probes incl. nominal RPM",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0015, DMI type 27, 15 bytes\nCooling Device\n\tTemperature Probe Handle: 0x0000\n\tType: Power Supply Fan\n\tStatus: OK\n\tOEM-specific Information: 0x00000000\n\tNominal Speed: Unknown Or Non-rotating\n\tDescription: Cooling device #1\n\nHandle 0x0016, DMI type 27, 15 bytes\nCooling Device\n\tTemperature Probe Handle: 0x0000\n\tType: Power Supply Fan\n\tStatus: OK\n\tOEM-specific Information: 0x00000000\n\tNominal Speed: Unknown Or Non-rotating\n\tDescription: Cooling device #2\n\nHandle 0x0017, DMI type 27, 15 bytes\nCooling Device\n\tTemperature Probe Handle: 0x0000\n\tType: Unknown\n\tStatus: OK\n\tOEM-specific Information: 0x00000000\n\tNominal Speed: Unknown Or Non-rotating\n\tDescription: Cooling device #3"
+            }
+          ]
+        },
+        "Battery": {
+          "status": "unavailable",
+          "commands": [
+            {
+              "label": "battery presence/charge/health (/sys/class/power_supply)",
+              "status": "no_data"
+            }
+          ]
+        }
+      },
+      "RAM": {
+        "DDR5 Memory Bus": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "memory type/speed",
+              "status": "ok",
+              "output": "# dmidecode 3.5\nGetting SMBIOS data from sysfs.\nSMBIOS 3.6.0 present.\n# SMBIOS implementations newer than version 3.5.0 are not\n# fully supported by this version of dmidecode.\n\nHandle 0x0028, DMI type 16, 23 bytes\nPhysical Memory Array\n\tLocation: System Board Or Motherboard\n\tUse: System Memory\n\tError Correction Type: None\n\tMaximum Capacity: 128 GB\n\tError Information Handle: Not Provided\n\tNumber Of Devices: 4\n\nHandle 0x0029, DMI type 17, 92 bytes\nMemory Device\n\tArray Handle: 0x0028\n\tError Information Handle: Not Provided\n\tTotal Width: Unknown\n\tData Width: Unknown\n\tSize: No Module Installed\n\tForm Factor: Unknown\n\tSet: None\n\tLocator: Controller0-ChannelA-DIMM0\n\tBank Locator: BANK 0\n\tType: Unknown\n\tType Detail: None\n\nHandle 0x002A, DMI type 17, 92 bytes\nMemory Device\n\tArray Handle: 0x0028\n\tError Information Handle: Not Provided\n\tTotal Width: 64 bits\n\tData Width: 64 bits\n\tSize: 16 GB\n\tForm Factor: DIMM\n\tSet: None\n\tLocator: Controller0-ChannelA-DIMM1\n\tBank Locator: BANK 0\n\tType: DDR5\n\tType Detail: Synchronous\n\tSpeed: 5600 MT/s\n\tManufacturer: SK Hynix\n\tSerial Number: 98319CB2\n\tAsset Tag: 9876543210\n\tPart Number: HMCG78AGBUA081N     \n\tRank: 1\n\tConfigured Memory Speed: 4400 MT/s\n\tMinimum Voltage: 1.1 V\n\tMaximum Voltage: 1.1 V\n\tConfigured Voltage: 1.1 V\n\tMemory Technology: DRAM\n\tMemory Operating Mode Capability: Volatile memory\n\tFirmware Version: Not Specified\n\tModule Manufacturer ID: Bank 1, Hex 0xAD\n\tModule Product ID: Unknown\n\tMemory Subsystem Controller Manufacturer ID: Unknown\n\tMe"
+            }
+          ]
+        },
+        "NVMe BAR Region": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "NVMe device memory regions",
+              "status": "ok",
+              "output": "Region 0: Memory at 82080000 (32-bit, non-prefetchable) [size=16K]\n\tRegion 0: Memory at 82200000 (64-bit, non-prefetchable) [size=16K]"
+            }
+          ]
+        },
+        "DMA Engine": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "legacy DMA channels",
+              "status": "ok",
+              "output": "4: cascade"
+            }
+          ]
+        },
+        "DMA Ring Buffers": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "NIC ring buffers (memory-backed)",
+              "status": "ok",
+              "output": "Ring parameters for eno1:\nPre-set maximums:\nRX:\t\t\t4096\nRX Mini:\t\tn/a\nRX Jumbo:\t\tn/a\nTX:\t\t\t4096\nTX push buff len:\tn/a\nCurrent hardware settings:\nRX:\t\t\t256\nRX Mini:\t\tn/a\nRX Jumbo:\t\tn/a\nTX:\t\t\t256\nRX Buf Len:\t\tn/a\nCQE Size:\t\tn/a\nTX Push:\t\toff\nRX Push:\t\toff\nTX push buff len:\tn/a\nTCP data split:\t\tn/a\nRing parameters for wlp3s0:\nPre-set maximums:\nRX:\t\t\tn/a\nRX Mini:\t\tn/a\nRX Jumbo:\t\tn/a\nTX:\t\t\tn/a\nTX push buff len:\tn/a\nCurrent hardware settings:\nRX:\t\t\tn/a\nRX Mini:\t\tn/a\nRX Jumbo:\t\tn/a\nTX:\t\t\tn/a\nRX Buf Len:\t\tn/a\nCQE Size:\t\tn/a\nTX Push:\t\toff\nRX Push:\t\toff\nTX push buff len:\tn/a\nTCP data split:\t\tn/a"
+            }
+          ]
+        },
+        "MMIO Mapping": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "system memory map",
+              "status": "ok",
+              "output": "00000000-00000000 : Reserved\n00000000-00000000 : System RAM\n00000000-00000000 : Reserved\n00000000-00000000 : System RAM\n00000000-00000000 : Reserved\n  00000000-00000000 : PCI Bus 0000:00\n  00000000-00000000 : PCI Bus 0000:00\n  00000000-00000000 : System ROM\n00000000-00000000 : System RAM\n00000000-00000000 : Reserved\n00000000-00000000 : System RAM\n00000000-00000000 : Reserved\n00000000-00000000 : System RAM\n00000000-00000000 : Reserved\n00000000-00000000 : ACPI Tables\n00000000-00000000 : ACPI Non-volatile Storage\n00000000-00000000 : Reserved\n00000000-00000000 : System RAM\n00000000-00000000 : Reserved\n00000000-00000000 : Reserved\n00000000-00000000 : PCI Bus 0000:00\n  00000000-00000000 : 0000:00:1f.5\n    00000000-00000000 : spi_intel_pci\n  00000000-00000000 : PCI Bus 0000:01\n    00000000-00000000 : 0000:01:00.0\n      00000000-00000000 : nvidia\n    00000000-00000000 : 0000:01:00.0\n    00000000-00000000 : 0000:01:00.1\n      00000000-00000000 : ICH HD audio\n  00000000-00000000 : PCI Bus 0000:03\n    00000000-00000000 : 0000:03:00.0\n      00000000-00000000 : rtw89_pci\n  00000000-00000000 : PCI Bus 0000:02\n    00000000-00000000 : 0000:02:00.0\n      00000000-00000000 : nvme\n  00000000-00000000 : 0000:00:1f.6\n    00000000-00000000 : e1000e\n  00000000-00000000 : 0000:00:17.0\n    00000000-00000000 : ahci\n  00000000-00000000 : 0000:00:17.0\n    00000000-00000000 : ahci\n  00000000-00000000 : 0000:00:17.0\n    00000000-00000000 : ahci\n  00000000-00000000 : 0000:00:16.3\n00000000-00000000 : PCI EC"
+            }
+          ]
+        },
+        "BAR0/BAR1/BAR2 Mapping": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "device BAR mappings",
+              "status": "ok",
+              "output": "Region 0: Memory at 4202100000 (64-bit, non-prefetchable) [size=128K]\n\tRegion 0: Memory at 4202120000 (64-bit, non-prefetchable) [size=64K]\n\tRegion 0: Memory at 4202134000 (64-bit, non-prefetchable) [disabled] [size=16K]\n\tRegion 2: Memory at 420213a000 (64-bit, non-prefetchable) [disabled] [size=4K]\n\tRegion 0: Memory at 4202139000 (64-bit, non-prefetchable) [size=4K]\n\tRegion 0: I/O ports at 5060 [size=8]\n\tRegion 1: Memory at 82324000 (32-bit, non-prefetchable) [size=4K]\n\tRegion 0: Memory at 82320000 (32-bit, non-prefetchable) [size=8K]\n\tRegion 1: Memory at 82323000 (32-bit, non-prefetchable) [size=256]\n\tRegion 2: I/O ports at 5050 [size=8]\n\tRegion 3: I/O ports at 5040 [size=4]\n\tRegion 4: I/O ports at 5020 [size=32]\n\tRegion 5: Memory at 82322000 (32-bit, non-prefetchable) [size=2K]\n\tRegion 0: Memory at 4202130000 (64-bit, non-prefetchable) [size=16K]\n\tRegion 4: Memory at 4202000000 (64-bit, non-prefetchable) [size=1M]\n\tRegion 0: Memory at 4202138000 (64-bit, non-prefetchable) [size=256]\n\tRegion 4: I/O ports at efa0 [size=32]\n\tRegion 0: Memory at 80800000 (32-bit, non-prefetchable) [size=4K]\n\tRegion 0: Memory at 82300000 (32-bit, non-prefetchable) [size=128K]\n\tRegion 0: Memory at 81000000 (32-bit, non-prefetchable) [size=16M]\n\tRegion 1: Memory at 4000000000 (64-bit, prefetchable) [size=8G]\n\tRegion 3: Memory at 4200000000 (64-bit, prefetchable) [size=32M]\n\tRegion 5: I/O ports at 4000 [size=128]\n\tRegion 0: Memory at 82080000 (32-bit, non-prefetchable) [size=16K]\n\tRegion 0: Memory"
+            }
+          ]
+        },
+        "VRM Power Rail": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "voltage rails",
+              "status": "ok",
+              "output": "coretemp-isa-0000\nAdapter: ISA adapter\nPackage id 0:  +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 0:        +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 4:        +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 8:        +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 12:       +43.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 16:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 20:       +43.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 24:       +43.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 28:       +43.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 32:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 33:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 34:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 35:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 36:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 37:       +45.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 38:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 39:       +46.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 40:       +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 41:       +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 42:       +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\nCore 43:       +44.0\u00b0C  (high = +80.0\u00b0C, crit = +100.0\u00b0C)\n\nacpitz-acpi-0\nAdapter: ACPI interface\ntemp1:        +27.8\u00b0C  \n\nnvme-pci-0200\nAdapter: PCI adapter\nComposite:    +32.9\u00b0C  (low  = -273.1\u00b0C, high = +82.8\u00b0C)\n                       (crit = +84.8\u00b0C)\nSensor 1:     +32.9\u00b0C  (low  = -273.1\u00b0C, high ="
+            }
+          ]
+        },
+        "SPI / I2C": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "I2C adapters (SPD bus)",
+              "status": "ok",
+              "output": "i2c-0\tunknown   \tSMBus I801 adapter at 0000:00:1f.4\tN/A\ni2c-1\tunknown   \tNVIDIA i2c adapter 1 at 1:00.0  \tN/A\ni2c-2\tunknown   \tNVIDIA i2c adapter 2 at 1:00.0  \tN/A\ni2c-3\tunknown   \tNVIDIA i2c adapter 3 at 1:00.0  \tN/A\ni2c-4\tunknown   \tNVIDIA i2c adapter 4 at 1:00.0  \tN/A\ni2c-5\tunknown   \tNVIDIA i2c adapter 5 at 1:00.0  \tN/A\ni2c-6\tunknown   \tNVIDIA i2c adapter 6 at 1:00.0  \tN/A"
+            }
+          ]
+        },
+        "SPD EEPROM": {
+          "status": "ok",
+          "commands": [
+            {
+              "label": "module manufacturer/part/serial from SPD",
+              "status": "ok",
+              "output": "Manufacturer: SK Hynix\n\tSerial Number: 98319CB2\n\tPart Number: HMCG78AGBUA081N     \n\tModule Manufacturer ID: Bank 1, Hex 0xAD\n\tMemory Subsystem Controller Manufacturer ID: Unknown"
+            }
+          ]
+        }
+      }
+    },
+    "chassis": {
+      "manufacturer": "LENOVO",
+      "chassis_type": "Desktop",
+      "serial_number": "PG04SFBZ",
+      "boot_up_state": "Safe",
+      "power_supply_state": "Safe",
+      "thermal_state": "Safe",
+      "security_status": "None",
+      "height": "Unspecified",
+      "number_of_power_cords": "1"
+    },
+    "voltage_probes": [
+      {
+        "location": "Motherboard",
+        "status": "OK"
+      },
+      {
+        "location": "Motherboard",
+        "status": "OK"
+      }
+    ],
+    "cooling_devices": [
+      {
+        "description": "Cooling device #1",
+        "device_type": "Power Supply Fan",
+        "status": "OK",
+        "nominal_speed_rpm": "Unknown Or Non-rotating"
+      },
+      {
+        "description": "Cooling device #2",
+        "device_type": "Power Supply Fan",
+        "status": "OK",
+        "nominal_speed_rpm": "Unknown Or Non-rotating"
+      },
+      {
+        "description": "Cooling device #3",
+        "status": "OK",
+        "nominal_speed_rpm": "Unknown Or Non-rotating"
+      }
+    ],
+    "battery": {
+      "present": false
+    },
+    "health_summary": {
+      "overall_health": "Healthy",
+      "score": 100,
+      "informational": [
+        "[nvme] /dev/nvme0 unsafe shutdowns recorded",
+        "[gpu] GPU 0 operating in ASPM power saving state"
+      ],
+      "components_checked": 16,
+      "components_with_warnings": 0,
+      "components_with_errors": 0
+    }
+  }
+}
